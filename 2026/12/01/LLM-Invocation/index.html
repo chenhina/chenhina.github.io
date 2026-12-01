@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>LLM Invocation | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>LLM Invocation</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/1
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #03a9f4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>使用 HTTP 请求调用大模型</p>
+<span id="more"></span>
+
+<h2 id="概念"><a href="#概念" class="headerlink" title="概念"></a>概念</h2><p>一次最简单的大模型调用只有四个关键部分：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>示例</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>URL</td>
+<td><code>https://open.bigmodel.cn/api/paas/v4/chat/completions</code></td>
+<td>指定聊天补全端点</td>
+</tr>
+<tr>
+<td>鉴权</td>
+<td><code>Authorization: Bearer $LLM_API_KEY</code></td>
+<td>证明调用方身份</td>
+</tr>
+<tr>
+<td>请求体</td>
+<td><code>model</code>、<code>messages</code>、<code>stream</code></td>
+<td>指定模型、对话消息和响应方式</td>
+</tr>
+<tr>
+<td>响应体</td>
+<td><code>choices</code>、<code>usage</code></td>
+<td>返回模型回答和 token 用量</td>
+</tr>
+</tbody></table>
+<h2 id="HTTP-请求"><a href="#HTTP-请求" class="headerlink" title="HTTP 请求"></a>HTTP 请求</h2><p>OpenAI 兼容接口使用 HTTP <code>POST</code> 请求。完整请求可以先用 <code>curl</code> 观察：</p>
+<pre><code class="bash">curl --request POST \
+  --url https://open.bigmodel.cn/api/paas/v4/chat/completions \
+  --header &#39;Authorization: Bearer &lt;token&gt;&#39; \
+  --header &#39;Content-Type: application/json&#39; \
+  --data &#39;
+&#123;
+  &quot;model&quot;: &quot;glm-5.3&quot;,
+  &quot;messages&quot;: [
+    &#123;
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;你是编程助手，擅长写简洁高效的代码。&quot;
+    &#125;,
+    &#123;
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;写一个 Python 函数，计算斐波那契数列第 n 项。&quot;
+    &#125;
+  ],
+  &quot;stream&quot;: false,
+  &quot;temperature&quot;: 1
+&#125;
+&#39;
+</code></pre>
+<p>请求体中的四个字段分别表示：</p>
+<ul>
+<li><code>model</code>：本次调用使用的模型；</li>
+<li><code>messages</code>：对话历史，每条消息包含角色 <code>role</code> 和内容 <code>content</code>；</li>
+<li><code>stream: false</code>：等待模型生成完成后，一次性返回完整 JSON；</li>
+<li><code>temperature: 1</code>：采样温度，控制输出的随机性，值越大回答越发散。</li>
+</ul>
+<p>成功时会收到类似下面的响应。真实响应会包含更多字段，<code>content</code> 里是大段 Markdown 正文，这里做了截断，只保留本章需要关注的部分：</p>
+<pre><code class="json">&#123;
+  &quot;choices&quot;: [
+    &#123;
+      &quot;finish_reason&quot;: &quot;stop&quot;,
+      &quot;index&quot;: 0,
+      &quot;message&quot;: &#123;
+        &quot;content&quot;: &quot;# 迭代法（推荐）\n\n```python\ndef fibonacci(n: int) -&gt; int:\n    if n &lt; 0:\n        raise ValueError(\&quot;n 不能为负数\&quot;)\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\n- **时间复杂度**：O(n)\n- **空间复杂度**：O(1)\n\n（篇幅所限，此处省略模型的完整回答）&quot;,
+        &quot;role&quot;: &quot;assistant&quot;
+      &#125;
+    &#125;
+  ],
+  &quot;created&quot;: 1796141569,
+  &quot;id&quot;: &quot;2026120200124060326b4d8a3b4b84&quot;,
+  &quot;model&quot;: &quot;glm-5.3&quot;,
+  &quot;object&quot;: &quot;chat.completion&quot;,
+  &quot;request_id&quot;: &quot;2026120200124060326b4d8a3b4b84&quot;,
+  &quot;usage&quot;: &#123;
+    &quot;completion_tokens&quot;: 1157,
+    &quot;completion_tokens_details&quot;: &#123;
+      &quot;reasoning_tokens&quot;: 757
+    &#125;,
+    &quot;prompt_tokens&quot;: 41,
+    &quot;prompt_tokens_details&quot;: &#123;
+      &quot;cached_tokens&quot;: 0
+    &#125;,
+    &quot;total_tokens&quot;: 1198
+  &#125;
+&#125;
+</code></pre>
+<p>模型回答位于 <code>choices[0].message.content</code>，token 用量位于 <code>usage</code>。后面的 Go 代码本质上只是完成四件事：构造这段 JSON、添加鉴权 Header、发送 HTTP 请求、解析响应 JSON。</p>
+<h2 id="用-Go-完成大模型调用"><a href="#用-Go-完成大模型调用" class="headerlink" title="用 Go 完成大模型调用"></a>用 Go 完成大模型调用</h2><p>在写代码之前，先把 API Key 保存到环境变量中：</p>
+<pre><code class="bash">export LLM_API_KEY=&quot;替换成你的 API Key&quot;
+</code></pre>
+<p>下面的 Go 代码完整实现了这次调用：</p>
+<pre><code class="go">package main
+
+import (
+    &quot;bytes&quot;
+    &quot;context&quot;
+    &quot;encoding/json&quot;
+    &quot;fmt&quot;
+    &quot;io&quot;
+    &quot;log&quot;
+    &quot;net/http&quot;
+    &quot;os&quot;
+    &quot;strings&quot;
+    &quot;time&quot;
+)
+
+const (
+    baseURL  = &quot;https://open.bigmodel.cn/api/paas/v4&quot;
+    model    = &quot;glm-5.3&quot;
+    pathChat = &quot;/chat/completions&quot;
+)
+
+type Message struct &#123;
+    Role    string `json:&quot;role&quot;`
+    Content string `json:&quot;content&quot;`
+&#125;
+
+type ChatResponse struct &#123;
+    ID        string `json:&quot;id&quot;`
+    RequestID string `json:&quot;request_id&quot;`
+    Created   int    `json:&quot;created&quot;`
+    Model     string `json:&quot;model&quot;`
+    Choices   []struct &#123;
+        Index   int `json:&quot;index&quot;`
+        Message struct &#123;
+            Role    string `json:&quot;role&quot;`
+            Content string `json:&quot;content&quot;`
+        &#125; `json:&quot;message&quot;`
+        FinishReason string `json:&quot;finish_reason&quot;`
+    &#125; `json:&quot;choices&quot;`
+    Usage struct &#123;
+        PromptTokens        int `json:&quot;prompt_tokens&quot;`
+        CompletionTokens    int `json:&quot;completion_tokens&quot;`
+        PromptTokensDetails struct &#123;
+            CachedTokens int `json:&quot;cached_tokens&quot;`
+        &#125; `json:&quot;prompt_tokens_details&quot;`
+        TotalTokens int `json:&quot;total_tokens&quot;`
+    &#125; `json:&quot;usage&quot;`
+&#125;
+
+type ChatRequest struct &#123;
+    Model       string    `json:&quot;model&quot;`
+    Messages    []Message `json:&quot;messages&quot;`
+    Stream      bool      `json:&quot;stream&quot;`
+    Temperature float64   `json:&quot;temperature&quot;`
+&#125;
+
+func main() &#123;
+    apiKey := os.Getenv(&quot;LLM_API_KEY&quot;)
+    if apiKey == &quot;&quot; &#123;
+        log.Fatal(&quot;请先设置环境变量 LLM_API_KEY&quot;)
+    &#125;
+    question := &quot;解释一下什么是 AI Agent&quot;
+    if len(os.Args) &gt; 1 &#123;
+        question = strings.Join(os.Args[1:], &quot; &quot;)
+    &#125;
+    payload := ChatRequest&#123;
+        Model: model,
+        Messages: []Message&#123;
+            &#123;Role: &quot;user&quot;, Content: question&#125;,
+        &#125;,
+        Temperature: 1,
+    &#125;
+    body, err := json.Marshal(payload)
+    if err != nil &#123;
+        log.Fatal(err)
+    &#125;
+    ctx, cancel := context.WithTimeout(context.Background(), time.Minute*2)
+    defer cancel()
+    req, err := http.NewRequestWithContext(ctx, http.MethodPost, baseURL+pathChat, bytes.NewReader(body))
+    if err != nil &#123;
+        log.Fatal(err)
+    &#125;
+    req.Header.Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+    req.Header.Set(&quot;Authorization&quot;, &quot;Bearer &quot;+apiKey)
+    resp, err := http.DefaultClient.Do(req)
+    if err != nil &#123;
+        log.Fatal(err)
+    &#125;
+    defer resp.Body.Close()
+
+    if resp.StatusCode != http.StatusOK &#123;
+        raw, _ := io.ReadAll(io.LimitReader(resp.Body, 8&lt;&lt;10))
+        log.Fatalf(&quot;request failed: %s, body: %s&quot;, resp.Status, raw)
+    &#125;
+    var result ChatResponse
+    if err := json.NewDecoder(resp.Body).Decode(&amp;result); err != nil &#123;
+        log.Fatal(err)
+    &#125;
+    if len(result.Choices) == 0 &#123;
+        log.Fatal(&quot;No choices found&quot;)
+    &#125;
+    fmt.Println(&quot;Choices:&quot;, result.Choices[0].Message.Content)
+    fmt.Printf(
+        &quot;token: input:%d, cache:%d, output:%d total:%d\n&quot;,
+        result.Usage.PromptTokens,
+        result.Usage.PromptTokensDetails.CachedTokens,
+        result.Usage.CompletionTokens,
+        result.Usage.TotalTokens,
+    )
+&#125;
+</code></pre>
+<p>运行程序：</p>
+<pre><code class="bash">go run main.go &quot;为什么 Go 适合开发 AI Agent？&quot;
+</code></pre>
+<p>到这里，我们已经完成了一次真实模型调用，但这段代码还只是“能跑”：</p>
+<ul>
+<li><code>main</code> 函数同时负责配置、请求、解析和输出，职责混在一起；</li>
+<li>直接使用 <code>http.DefaultClient</code>，没有统一的连接池、重试和限流策略；</li>
+<li>请求和响应类型绑定在单一协议上，还不能切换其他 Provider；</li>
+<li>只能等待完整响应，暂时不能逐步打印模型生成内容；</li>
+<li>代码依赖真实 API，不便于编写稳定的自动化测试。</li>
+</ul>
+<p>这些不足正好是后续章节的路线图：先引入流式输出，让模型生成的内容逐步打印出来；再把 HTTP 细节抽象成统一的客户端接口，方便切换不同厂商；最后补上连接池、重试、限流和自动化测试，让这段代码从“能跑”走向“可用”。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
