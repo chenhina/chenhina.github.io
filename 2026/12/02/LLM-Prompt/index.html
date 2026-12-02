@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>LLM Prompt | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>LLM Prompt</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/2
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #03a9f4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>发给任意 AI 都可以，问对才能得到对的答案。</p>
+<span id="more"></span>
+
+<p>模板中的 [方括号] 是占位符，替换成你的具体情况后直接发送即可。</p>
+<h2 id="1-思考伙伴"><a href="#1-思考伙伴" class="headerlink" title="1. 思考伙伴"></a>1. 思考伙伴</h2><blockquote>
+<p>不要立即回答我的问题。首先，识别我真正想要解决的问题。向我提出 3 个最重要的能帮助你给出更好回答的问题。</p>
+</blockquote>
+<h2 id="2-毫不留情的批评者"><a href="#2-毫不留情的批评者" class="headerlink" title="2. 毫不留情的批评者"></a>2. 毫不留情的批评者</h2><blockquote>
+<p>我要给你一个想法。你的任务不是认同我。找出它的 5 个最大弱点，质疑我的假设，指出我忽略的地方，并告诉我什么可能让它失败。</p>
+</blockquote>
+<h2 id="3-逆向工程"><a href="#3-逆向工程" class="headerlink" title="3. 逆向工程"></a>3. 逆向工程</h2><blockquote>
+<p>我想要实现[具体结果]。从目标结果出发，逆向追溯。精确识别实现它的必要步骤、技能、工具、决策和里程碑。向我解释最有效的路径。</p>
+</blockquote>
+<h2 id="4-专家模拟器"><a href="#4-专家模拟器" class="headerlink" title="4. 专家模拟器"></a>4. 专家模拟器</h2><blockquote>
+<p>像[领域]中排名前 1% 的专家一样行事。评估我当前的做法，找出初学者容易误解的地方，解释经验丰富的专业人士如何做不同，并向我展示如何以高级水平进行推理。</p>
+</blockquote>
+<h2 id="5-决策架构师"><a href="#5-决策架构师" class="headerlink" title="5. 决策架构师"></a>5. 决策架构师</h2><blockquote>
+<p>我在[选项A]和[选项B]之间犹豫不决。请构建一个决策矩阵，根据我的优先事项、风险、机会成本和长期后果来比较这两个选项。找出最有可能带来最佳结果的选项。</p>
+</blockquote>
+<h2 id="6-机会猎手"><a href="#6-机会猎手" class="headerlink" title="6. 机会猎手"></a>6. 机会猎手</h2><blockquote>
+<p>分析[行业、技能或业务]。找出 10 个被大多数人忽视的机会。解释每个机会为何存在、谁愿意为此付费，以及我具体可以如何利用这些机会。</p>
+</blockquote>
+<h2 id="7-学习加速器"><a href="#7-学习加速器" class="headerlink" title="7. 学习加速器"></a>7. 学习加速器</h2><blockquote>
+<p>我想要尽可能高效地掌握[技能]。为我构建一个基于刻意练习、主动回忆、间隔重复和具体项目的学习系统。专注于提供最大实用优势的知识。</p>
+</blockquote>
+<h2 id="8-系统构建者"><a href="#8-系统构建者" class="headerlink" title="8. 系统构建者"></a>8. 系统构建者</h2><blockquote>
+<p>帮助我以规律的方式实现[目标]。与其给我随机的动力或建议，不如设计一个可重复的系统，包括日常行动、触发器、检查点、反馈循环和可衡量的进展。</p>
+</blockquote>
+<h2 id="9-知识提取器"><a href="#9-知识提取器" class="headerlink" title="9. 知识提取器"></a>9. 知识提取器</h2><blockquote>
+<p>我将给你[文章、书籍、转录或文档]。不要仅仅满足于总结它。从中提取最宝贵的经验教训、隐含的假设、实际应用、反直觉的教训以及我可以立即应用的观点。</p>
+</blockquote>
+<h2 id="10-战略顾问"><a href="#10-战略顾问" class="headerlink" title="10. 战略顾问"></a>10. 战略顾问</h2><blockquote>
+<p>请扮演我的战略顾问。以下是我目前的情况：[背景]。以下是我想达成的目标：[目标]。请找出对我影响最大的关键因素、最具成效的行动、我应该停止做的事情，以及接下来最能推动我前进的三步行动。</p>
+</blockquote>
+<p>不再零散提问，用精准 prompt 把 AI 变成你的私人智囊 📝</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
