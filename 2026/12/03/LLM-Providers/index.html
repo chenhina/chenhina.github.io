@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>LLM Providers | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>LLM Providers</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/3
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ffa2c4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>OpenAI、Anthropic、Gemini 三家的 API 协议在端点、消息、流式和工具调用上都有根本差异。这一篇把差异收敛到 Provider 层：统一请求与响应、OpenAI 兼容层复用、Claude 适配器、SSE 流式解析，最后落在一个可降级的多模型路由网关上。</p>
+<span id="more"></span>
+
+<h2 id="LLM-API-协议家族"><a href="#LLM-API-协议家族" class="headerlink" title="LLM API 协议家族"></a>LLM API 协议家族</h2><p>目前市面上主流厂商的 LLM API 各不相同：OpenAI、Anthropic、Gemini 三家协议在端点结构、消息格式、流式事件和工具调用上都有根本差异。理解了这些协议层的差异，后面对接 OpenAI 兼容平台、Claude、Ollama 时，才知道哪些地方应该复用，哪些地方必须适配。</p>
+<h3 id="为什么需要统一接口"><a href="#为什么需要统一接口" class="headerlink" title="为什么需要统一接口"></a>为什么需要统一接口</h3><p>很多项目第一次接 LLM 时，会直接写一段 HTTP 请求，拿到 JSON 后解析。只有一个 Provider 时，这样做没有问题；一旦接入第二家、第三家，代码很快会失控：</p>
+<ul>
+<li>OpenAI、豆包、Qwen 的路径与模型名各不相同；</li>
+<li>Claude 的请求结构与 OpenAI 风格不同；</li>
+<li>Gemini 的 <code>contents</code>、<code>parts</code>、<code>systemInstruction</code> 又是另一套表达；</li>
+<li>有的场景要同步返回，有的要流式输出；</li>
+<li>某家限流或超时时，需要自动切到别家。</li>
+</ul>
+<p>没有统一抽象，业务层会塞满 <code>if provider == ...</code> 的分支。LLM 接入层要先把差异收敛到 Provider 内部，让上层只依赖“能不能 Chat、能不能流式、支持哪些能力”。</p>
+<h3 id="主流协议对比"><a href="#主流协议对比" class="headerlink" title="主流协议对比"></a>主流协议对比</h3><p>截至 2026-06-02，LLM API 主要可以分成三类协议家族：OpenAI 兼容协议、Anthropic Messages 协议、Google Gemini 协议。下面按端点、消息、流式和工具四个维度看差异。</p>
+<h4 id="端点结构"><a href="#端点结构" class="headerlink" title="端点结构"></a>端点结构</h4><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenAI 兼容</th>
+<th>Anthropic</th>
+<th>Google Gemini</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base URL</td>
+<td><code>https://api.openai.com/v1</code></td>
+<td><code>https://api.anthropic.com</code></td>
+<td><code>https://generativelanguage.googleapis.com/v1beta</code></td>
+</tr>
+<tr>
+<td>聊天端点</td>
+<td><code>/chat/completions</code></td>
+<td><code>/v1/messages</code></td>
+<td><code>/models/&#123;model&#125;:generateContent</code></td>
+</tr>
+<tr>
+<td>流式端点</td>
+<td>同上，设置 <code>stream: true</code></td>
+<td>同上，设置 <code>stream: true</code></td>
+<td><code>/models/&#123;model&#125;:streamGenerateContent</code></td>
+</tr>
+<tr>
+<td>鉴权</td>
+<td><code>Authorization: Bearer &#123;key&#125;</code></td>
+<td><code>x-api-key: &#123;key&#125;</code> + <code>anthropic-version</code></td>
+<td><code>x-goog-api-key</code> 或 OAuth2</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td><code>/embeddings</code></td>
+<td>无独立 embedding 端点</td>
+<td><code>/models/&#123;model&#125;:embedContent</code></td>
+</tr>
+</tbody></table>
+<p>仅鉴权方式就有三种写法。OpenAI 兼容协议使用 Bearer token，Anthropic 使用自定义 header 和 API 版本号，Gemini REST 示例常用 <code>x-goog-api-key</code>。</p>
+<h4 id="消息格式"><a href="#消息格式" class="headerlink" title="消息格式"></a>消息格式</h4><p>请求体里消息历史的结构差异最大。</p>
+<pre><code class="jsonc">// OpenAI：messages 数组，system 是一种 role
+&#123;
+  &quot;model&quot;: &quot;gpt-5&quot;,
+  &quot;messages&quot;: [
+    &#123;&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是助手&quot;&#125;,
+    &#123;&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;&#125;
+  ]
+&#125;
+
+// Anthropic：system 是顶层字段，messages 只有 user/assistant
+&#123;
+  &quot;model&quot;: &quot;claude-sonnet-4-20250514&quot;,
+  &quot;system&quot;: &quot;你是助手&quot;,
+  &quot;messages&quot;: [
+    &#123;&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;&#125;
+  ],
+  &quot;max_tokens&quot;: 1024
+&#125;
+
+// Gemini：contents 数组，role 使用 &quot;model&quot;，systemInstruction 单独配置
+&#123;
+  &quot;contents&quot;: [
+    &#123;&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [&#123;&quot;text&quot;: &quot;你好&quot;&#125;]&#125;
+  ],
+  &quot;systemInstruction&quot;: &#123;
+    &quot;parts&quot;: [&#123;&quot;text&quot;: &quot;你是助手&quot;&#125;]
+  &#125;
+&#125;
+</code></pre>
+<p>几个必须关注的差异点：</p>
+<ol>
+<li><code>system</code> 的位置不同。OpenAI 把 system 作为 messages 中的一项；Anthropic 使用顶层 <code>system</code> 字段；Gemini 使用 <code>systemInstruction</code>。</li>
+<li>role 命名不同。OpenAI 和 Anthropic 使用 <code>assistant</code>；Gemini 使用 <code>model</code> 表示模型回复。</li>
+<li>content 形态不同。OpenAI 常见是 string，也支持多模态数组；Anthropic 使用 string 或 content blocks；Gemini 使用 <code>parts</code> 数组。</li>
+<li><code>max_tokens</code> 要求不同。Anthropic Messages API 要求请求中带 <code>max_tokens</code>；OpenAI 兼容协议通常可选。</li>
+</ol>
+<h4 id="流式约定"><a href="#流式约定" class="headerlink" title="流式约定"></a>流式约定</h4><p>三家都可以走 SSE，但事件结构不同。</p>
+<pre><code class="text">OpenAI:
+data: &#123;&quot;choices&quot;:[&#123;&quot;delta&quot;:&#123;&quot;content&quot;:&quot;H&quot;&#125;&#125;]&#125;
+data: &#123;&quot;choices&quot;:[&#123;&quot;delta&quot;:&#123;&quot;content&quot;:&quot;i&quot;&#125;&#125;]&#125;
+data: [DONE]
+
+Anthropic:
+event: message_start
+data: &#123;&quot;type&quot;:&quot;message_start&quot;, ...&#125;
+event: content_block_delta
+data: &#123;&quot;type&quot;:&quot;content_block_delta&quot;,&quot;delta&quot;:&#123;&quot;type&quot;:&quot;text_delta&quot;,&quot;text&quot;:&quot;H&quot;&#125;&#125;
+event: message_stop
+data: &#123;&quot;type&quot;:&quot;message_stop&quot;&#125;
+
+Gemini:
+data: &#123;&quot;candidates&quot;:[&#123;&quot;content&quot;:&#123;&quot;parts&quot;:[&#123;&quot;text&quot;:&quot;H&quot;&#125;]&#125;&#125;]&#125;
+data: &#123;&quot;candidates&quot;:[&#123;&quot;content&quot;:&#123;&quot;parts&quot;:[&#123;&quot;text&quot;:&quot;i&quot;&#125;]&#125;&#125;]&#125;
+</code></pre>
+<p>每家的事件名、字段名和结束标记都不同。</p>
+<h4 id="工具调用"><a href="#工具调用" class="headerlink" title="工具调用"></a>工具调用</h4><ul>
+<li>OpenAI 使用 <code>tools[].function</code> 与 <code>tool_calls[]</code></li>
+<li>Anthropic 使用 content block 中的 <code>tool_use</code> &#x2F; <code>tool_result</code></li>
+<li>Gemini 使用 <code>function_declarations</code> 与 <code>functionCall</code>。</li>
+</ul>
+<p>因此工具调用协议也不能直接暴露给业务层。</p>
+<h4 id="综合对比"><a href="#综合对比" class="headerlink" title="综合对比"></a>综合对比</h4><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+<th>Gemini</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设计风格</td>
+<td>平铺、history-driven</td>
+<td>content blocks 统一抽象</td>
+<td>Proto 风格、强类型</td>
+</tr>
+<tr>
+<td>system 处理</td>
+<td><code>role=system</code></td>
+<td>顶层 <code>system</code> 字段</td>
+<td><code>systemInstruction</code></td>
+</tr>
+<tr>
+<td>role 命名</td>
+<td><code>user</code> &#x2F; <code>assistant</code></td>
+<td><code>user</code> &#x2F; <code>assistant</code></td>
+<td><code>user</code> &#x2F; <code>model</code></td>
+</tr>
+<tr>
+<td>content</td>
+<td>string 或多模态数组</td>
+<td>string 或 content blocks</td>
+<td><code>parts</code> 数组</td>
+</tr>
+<tr>
+<td>流式结束</td>
+<td><code>data: [DONE]</code></td>
+<td><code>message_stop</code> 事件</td>
+<td>通常随 HTTP 流结束</td>
+</tr>
+<tr>
+<td>工具协议</td>
+<td><code>tools[].function</code></td>
+<td><code>tools[].input_schema</code></td>
+<td><code>function_declarations</code></td>
+</tr>
+<tr>
+<td>多模态承载</td>
+<td><code>content</code> 中的 <code>image_url</code></td>
+<td>content block 中的 <code>image</code></td>
+<td><code>parts</code> 中的 <code>inline_data</code></td>
+</tr>
+<tr>
+<td>鉴权</td>
+<td>Bearer token</td>
+<td><code>x-api-key</code> + version</td>
+<td>API key header 或 OAuth</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td><code>/embeddings</code></td>
+<td>不提供</td>
+<td><code>embedContent</code></td>
+</tr>
+</tbody></table>
+<h3 id="OpenAI-兼容协议"><a href="#OpenAI-兼容协议" class="headerlink" title="OpenAI 兼容协议"></a>OpenAI 兼容协议</h3><p>国内外很多模型服务都提供 OpenAI 兼容接口。原因很直接：围绕 OpenAI SDK 和 Chat Completions 协议已经形成了大量工具、框架和集成方式。一个平台只要兼容 <code>/chat/completions</code> 的核心请求和响应结构，用户通常只需要改 <code>base_url</code>、API Key 和模型名就能接入。</p>
+<p>这带来很大的工程红利：同一协议族的平台，可以复用一套基础实现，只把 <code>baseURL</code>、<code>apiKey</code> 和默认模型名作为配置项。</p>
+<p>下面是常见 OpenAI 兼容平台的地址示例。厂商 API 地址会变化，实际项目以官方文档为准。</p>
+<table>
+<thead>
+<tr>
+<th>厂商</th>
+<th>OpenAI 兼容 baseURL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenAI</td>
+<td><code>https://api.openai.com/v1</code></td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td><code>https://api.deepseek.com</code></td>
+</tr>
+<tr>
+<td>豆包（火山方舟）</td>
+<td><code>https://ark.cn-beijing.volces.com/api/v3</code></td>
+</tr>
+<tr>
+<td>Qwen（DashScope 兼容模式）</td>
+<td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td>
+</tr>
+<tr>
+<td>Kimi（月之暗面）</td>
+<td><code>https://api.moonshot.cn/v1</code></td>
+</tr>
+<tr>
+<td>GLM（智谱）</td>
+<td><code>https://open.bigmodel.cn/api/paas/v4</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>说明</strong></p>
+<p>OpenAI 兼容通常指核心 Chat Completions 协议兼容，不代表扩展能力完全一致。工具调用细节、流式特殊字段、reasoning 内容、多模态格式、错误体和 <code>usage</code> 字段都可能有差异。</p>
+</blockquote>
+<h3 id="Provider-接口"><a href="#Provider-接口" class="headerlink" title="Provider 接口"></a>Provider 接口</h3><p>三家协议差异这么大，业务代码不能直接绑定某家 JSON 结构。上层只关心模型调用能力，具体协议由各 Provider 实现。</p>
+<pre><code class="go">package llm
+
+// Provider 是所有大模型供应商的统一抽象。上层只关心能否调用和能否流式，
+// 不关心某家把 system 放哪、请求头怎么拼。
+type Provider interface &#123;
+    Name() string
+    Capabilities() Capability // 声明当前统一接口真正支持的能力，路由时使用
+    Chat(ctx context.Context, req ChatRequest) (*ChatResponse, error)
+    ChatStream(ctx context.Context, req ChatRequest) (&lt;-chan StreamChunk, error)
+&#125;
+
+// Capability 描述一个 Provider 的能力。
+// 当前统一请求只实现普通对话和流式输出，因此 Provider 只把 Streaming 设为 true。
+// Thinking、Tools 字段预留给后续章节；统一请求结构尚未补齐前不能提前声明支持。
+type Capability struct &#123;
+    Streaming bool
+    Thinking  bool
+    Tools     bool
+&#125;
+</code></pre>
+<p><img src="/images/provider-architecture.webp" alt="Provider 接入架构"></p>
+<p>这里有两个取舍。</p>
+<p>第一，<code>Chat</code> 和 <code>ChatStream</code> 一开始都放进接口。终端工具、网页聊天、SSE 转发都需要流式，流式不是可有可无的附加能力。</p>
+<p>第二，接口统一的是能力，不是协议细节。工具调用、多模态等能力等真正用到时再扩展，不在这一版一次性做大接口。</p>
+<h4 id="为什么不直接用-OpenAI-官方-Go-SDK"><a href="#为什么不直接用-OpenAI-官方-Go-SDK" class="headerlink" title="为什么不直接用 OpenAI 官方 Go SDK"></a>为什么不直接用 OpenAI 官方 Go SDK</h4><p>如果大多数平台都 OpenAI 兼容，为什么不直接使用 OpenAI SDK？</p>
+<p>第一，Claude、Gemini、Ollama 等平台并不都能完全用 OpenAI SDK 覆盖。业务层仍然会出现分支。</p>
+<p>第二，SDK 调用方式会把具体协议和 SDK 类型暴露给业务代码。以后换 SDK、换协议或接入异构平台时，影响范围会扩大。</p>
+<p>第三，项目需要自己的横切能力：统一重试和限流、多 Provider 路由、成本统计、观测埋点。这些能力更适合收敛在自己的 Provider 层。</p>
+<p>因此，我们自己写一个薄的抽象层。Provider 内部可以复用 SDK 或手写 HTTP，但业务层只依赖 <code>llm.Provider</code>。</p>
+<h2 id="统一请求与响应结构"><a href="#统一请求与响应结构" class="headerlink" title="统一请求与响应结构"></a>统一请求与响应结构</h2><p>为了让多个 Provider 复用同一套上层逻辑，需要一套项目内部统一的请求和响应结构。它不必和某家协议完全一致，只要能表达上层真正需要的字段即可。</p>
+<pre><code class="go">package llm
+
+type Role string
+
+const (
+    RoleSystem    Role = &quot;system&quot;
+    RoleUser      Role = &quot;user&quot;
+    RoleAssistant Role = &quot;assistant&quot;
+    RoleTool      Role = &quot;tool&quot;
+)
+
+type Message struct &#123;
+    Role    Role   `json:&quot;role&quot;`
+    Content string `json:&quot;content&quot;`
+&#125;
+
+type ChatRequest struct &#123;
+    Model       string     `json:&quot;model&quot;`
+    Messages    []Message  `json:&quot;messages&quot;`
+    Temperature *float64   `json:&quot;temperature,omitempty&quot;`
+    MaxTokens   int        `json:&quot;max_tokens,omitempty&quot;`
+    Stream      bool       `json:&quot;stream,omitempty&quot;`
+&#125;
+
+type ChatResponse struct &#123;
+    Content      string
+    InputTokens  int
+    OutputTokens int
+&#125;
+</code></pre>
+<p>接入不同平台时，再把这套结构复用或转换成各家真正的请求体。OpenAI 兼容协议和它基本同形，可以直接序列化；Anthropic 和 Gemini 则需要适配器。</p>
+<p><code>Temperature</code> 使用指针，是为了区分“没有设置”与“显式设置为 0”。如果使用 <code>float64</code> 配合 <code>omitempty</code>，合法值 <code>0</code> 会被当成空值省略，服务端实际收到的是自己的默认温度。<code>RoleTool</code> 先保留给后续章节扩展，但当前 Provider 在尚未具备工具调用 ID 和 content block 等字段时，必须拒绝它，不能直接发给上游。</p>
+<p><code>NewChatRequest</code> 使用函数式选项模式，保持调用简洁的同时能向后兼容，避免字段一多就难用。</p>
+<pre><code class="go">func NewChatRequest(model string, messages []Message, opts ...Option) ChatRequest &#123;
+    req := ChatRequest&#123;Model: model, Messages: messages&#125;
+    for _, opt := range opts &#123;
+        opt(&amp;req)
+    &#125;
+    return req
+&#125;
+
+type Option func(*ChatRequest)
+
+func WithTemperature(t float64) Option &#123;
+    return func(r *ChatRequest) &#123; r.Temperature = &amp;t &#125;
+&#125;
+
+func WithMaxTokens(n int) Option &#123;
+    return func(r *ChatRequest) &#123; r.MaxTokens = n &#125;
+&#125;
+</code></pre>
+<p>这部分只负责“消息发出去、结果收回来”。如何把消息写好、组织 few-shot 和约束结构化输出，属于提示词设计的问题，下一篇展开。</p>
+<h2 id="OpenAI-风格客户端"><a href="#OpenAI-风格客户端" class="headerlink" title="OpenAI 风格客户端"></a>OpenAI 风格客户端</h2><p>OpenAI 风格接口是行业事实标准，适合作为第一版统一实现。客户端本身保持很薄，连接池、超时、重试和退避由 <code>transport.Client</code> 负责。</p>
+<pre><code class="go">package openai
+
+type Provider struct &#123;
+    name    string
+    baseURL string
+    apiKey  string
+    client  *transport.Client // 上一章的生产级客户端
+&#125;
+
+// Config 收拢 Provider 构造参数。
+// 三个字段都是 string，如果用位置参数容易把 baseURL 和 apiKey 写反。
+type Config struct &#123;
+    Name    string // Provider 标识，如 &quot;deepseek&quot;
+    BaseURL string // 形如 https://api.deepseek.com
+    APIKey  string
+&#125;
+
+// New 创建一个 OpenAI 兼容 Provider。
+func New(cfg Config) *Provider &#123;
+    return &amp;Provider&#123;
+        name:    cfg.Name,
+        baseURL: cfg.BaseURL,
+        apiKey:  cfg.APIKey,
+        client:  transport.NewClient(),
+    &#125;
+&#125;
+
+func (p *Provider) Name() string &#123; return p.name &#125;
+
+func (p *Provider) Capabilities() llm.Capability &#123;
+    return llm.Capability&#123;Streaming: true&#125;
+&#125;
+
+func (p *Provider) validateMessages(messages []llm.Message) error &#123;
+    // 当前的 Message 还不能表达 OpenAI 工具结果要求的 tool_call_id，
+    // 因此不能把 RoleTool 直接序列化后发给接口。
+    for _, m := range messages &#123;
+        if m.Role == llm.RoleTool &#123;
+            return fmt.Errorf(&quot;%s: 尚未实现 tool message 协议&quot;, p.name)
+        &#125;
+    &#125;
+    return nil
+&#125;
+
+func (p *Provider) Chat(ctx context.Context, req llm.ChatRequest) (*llm.ChatResponse, error) &#123;
+    if err := p.validateMessages(req.Messages); err != nil &#123;
+        return nil, err
+    &#125;
+    body, err := json.Marshal(req) // 后续接工具时会进一步细化请求体
+    if err != nil &#123;
+        return nil, fmt.Errorf(&quot;%s: 序列化请求: %w&quot;, p.name, err)
+    &#125;
+    httpReq, err := http.NewRequestWithContext(
+        ctx,
+        http.MethodPost,
+        p.baseURL+&quot;/chat/completions&quot;,
+        bytes.NewReader(body),
+    )
+    if err != nil &#123;
+        return nil, err
+    &#125;
+    httpReq.Header.Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+    httpReq.Header.Set(&quot;Authorization&quot;, &quot;Bearer &quot;+p.apiKey)
+
+    resp, err := p.client.Do(httpReq)
+    if err != nil &#123;
+        return nil, err
+    &#125;
+    defer resp.Body.Close()
+    if resp.StatusCode != http.StatusOK &#123;
+        return nil, fmt.Errorf(&quot;%s: %s&quot;, p.name, parseAPIError(resp))
+    &#125;
+
+    var out struct &#123;
+        Choices []struct &#123;
+            Message struct &#123;
+                Content string `json:&quot;content&quot;`
+            &#125; `json:&quot;message&quot;`
+        &#125; `json:&quot;choices&quot;`
+        Usage struct &#123;
+            PromptTokens     int `json:&quot;prompt_tokens&quot;`
+            CompletionTokens int `json:&quot;completion_tokens&quot;`
+        &#125; `json:&quot;usage&quot;`
+    &#125;
+    if err := json.NewDecoder(resp.Body).Decode(&amp;out); err != nil &#123;
+        return nil, err
+    &#125;
+    if len(out.Choices) == 0 &#123;
+        return nil, fmt.Errorf(&quot;%s: 空响应&quot;, p.name)
+    &#125;
+    return &amp;llm.ChatResponse&#123;
+        Content:      out.Choices[0].Message.Content,
+        InputTokens:  out.Usage.PromptTokens,
+        OutputTokens: out.Usage.CompletionTokens,
+    &#125;, nil
+&#125;
+</code></pre>
+<p>这段代码有三个值得提一下的好习惯。</p>
+<p>第一，<code>baseURL</code> 不写死。接入兼容平台时只换配置，不需要复制客户端。</p>
+<p>第二，错误处理要尽量完整。网络错误、Key 配错、上下文过长、参数非法、429 限流、5xx 上游异常都需要在错误信息中体现。示例里的 <code>parseAPIError</code> 可以按各家错误体进一步实现。</p>
+<p>第三，用 <code>httptest</code> 测客户端。上一章已经演示过“先 429 再成功”的测试方式，这里可以继续扩展成功响应、非法 JSON、空 choices、401&#x2F;400 错误体等用例。</p>
+<p>流式 <code>ChatStream</code> 放到统一处理。</p>
+<h2 id="兼容层复用"><a href="#兼容层复用" class="headerlink" title="兼容层复用"></a>兼容层复用</h2><p>接入第二家厂商时，不应该复制一份新客户端代码。国内主流模型服务大多提供 OpenAI 兼容接口，接入它们时不需要重写请求逻辑，只需要复用上面的 <code>openai.Provider</code>，预置不同的 <code>baseURL</code>、<code>apiKey</code> 和名称。</p>
+<pre><code class="go">package openai
+
+// 复用第三节的 Provider，只是预置各家的 baseURL。
+
+func NewOpenAI(apiKey string) llm.Provider &#123;
+    return New(Config&#123;Name: &quot;openai&quot;, BaseURL: &quot;https://api.openai.com/v1&quot;, APIKey: apiKey&#125;)
+&#125;
+
+// NewDeepSeek DeepSeek Provider
+func NewDeepSeek(apiKey string) llm.Provider &#123;
+    return New(Config&#123;Name: &quot;deepseek&quot;, BaseURL: &quot;https://api.deepseek.com&quot;, APIKey: apiKey&#125;)
+&#125;
+
+// NewDoubao 豆包 Provider
+func NewDoubao(apiKey string) llm.Provider &#123;
+    return New(Config&#123;Name: &quot;doubao&quot;, BaseURL: &quot;https://ark.cn-beijing.volces.com/api/v3&quot;, APIKey: apiKey&#125;)
+&#125;
+
+// NewQwen 千问 Provider
+func NewQwen(apiKey string) llm.Provider &#123;
+    return New(Config&#123;Name: &quot;qwen&quot;, BaseURL: &quot;https://dashscope.aliyuncs.com/compatible-mode/v1&quot;, APIKey: apiKey&#125;)
+&#125;
+
+// Kimi、GLM 同理：换 baseURL 即可。具体模型名按次通过 ChatRequest.Model 传入。
+</code></pre>
+<p>如果某个平台不返回 <code>usage</code>、错误体格式不同、流式字段有扩展，可以单独在小补丁里适配。主路径仍然复用 OpenAI 兼容实现，不要每接一家复制一套客户端。</p>
+<h2 id="Claude-适配器"><a href="#Claude-适配器" class="headerlink" title="Claude 适配器"></a>Claude 适配器</h2><p>不是所有平台都适合复用 OpenAI 兼容层。Claude 使用 Anthropic Messages API，和 OpenAI 风格有几处明显差异：</p>
+<ul>
+<li><code>system</code> 是顶层字段，不放进 <code>messages</code>；</li>
+<li><code>max_tokens</code> 必填；</li>
+<li>鉴权使用 <code>x-api-key</code> 和 <code>anthropic-version</code>；</li>
+<li>响应 <code>content</code> 是内容块数组，可能包含 <code>text</code> 块、thinking 块或工具相关块。</li>
+</ul>
+<p>更好的做法是保留统一 <code>ChatRequest</code>，在 Claude Provider 内部完成协议转换。</p>
+<pre><code class="go">package claude
+
+import &quot;fmt&quot; // 教学骨架 Chat 占位用，真实实现还会引入 context、encoding/json 等
+
+func New(apiKey string) *Provider &#123;
+    /* baseURL=https://api.anthropic.com/v1，复用 transport */
+&#125;
+
+func (p *Provider) Name() string &#123; return &quot;claude&quot; &#125;
+
+func (p *Provider) Capabilities() llm.Capability &#123;
+    return llm.Capability&#123;Streaming: true&#125;
+&#125;
+
+// adaptRequest 把统一的 ChatRequest 翻译成 Anthropic 请求体。
+func (p *Provider) adaptRequest(req llm.ChatRequest) (map[string]any, error) &#123;
+    var system string
+    msgs := make([]map[string]string, 0, len(req.Messages))
+    for _, m := range req.Messages &#123;
+        if m.Role == llm.RoleSystem &#123;
+            system += m.Content
+            continue
+        &#125;
+        if m.Role != llm.RoleUser &amp;&amp; m.Role != llm.RoleAssistant &#123;
+            return nil, fmt.Errorf(&quot;claude: 尚未实现 role %q 的协议转换&quot;, m.Role)
+        &#125;
+        msgs = append(msgs, map[string]string&#123;
+            &quot;role&quot;:    string(m.Role),
+            &quot;content&quot;: m.Content,
+        &#125;)
+    &#125;
+    maxTokens := req.MaxTokens
+    if maxTokens == 0 &#123;
+        maxTokens = 1024 // Anthropic 要求 max_tokens 必填
+    &#125;
+    body := map[string]any&#123;
+        &quot;model&quot;:      req.Model,
+        &quot;messages&quot;:   msgs,
+        &quot;max_tokens&quot;: maxTokens,
+    &#125;
+    if system != &quot;&quot; &#123;
+        body[&quot;system&quot;] = system
+    &#125;
+    if req.Temperature != nil &#123;
+        body[&quot;temperature&quot;] = *req.Temperature
+    &#125;
+    return body, nil
+&#125;
+
+func (p *Provider) Chat(ctx context.Context, req llm.ChatRequest) (*llm.ChatResponse, error) &#123;
+    // 教学骨架，完整实现见配套练习。
+    // 真实写法：
+    //   1) body, err := adaptRequest(req)，并处理转换错误
+    //   2) 带 x-api-key / anthropic-version 头通过 p.client.Do 发请求
+    //   3) 解析 content 块数组，拼接所有 type==&quot;text&quot; 的块
+    //   4) 用 usage.input_tokens / output_tokens 填 ChatResponse
+    return nil, fmt.Errorf(&quot;anthropic.Provider.Chat: 教学骨架，完整实现见配套练习&quot;)
+&#125;
+</code></pre>
+<p>这段代码的重点是 <code>adaptRequest</code>。上层业务不知道 Claude 把 system 放在哪里，也不知道响应是 content blocks，只需要调用统一的 <code>Chat</code>。</p>
+<p>总之，兼容层主要用来复用实现，适配器主要用来转换协议。</p>
+<p>Claude 还有两个特性值得提前知道：</p>
+<ul>
+<li>Prompt Caching 可以让稳定前缀命中缓存</li>
+<li>Extended Thinking 会让模型先产出 thinking block，再给答案，适合困难任务但更慢更贵。</li>
+</ul>
+<h2 id="流式输出"><a href="#流式输出" class="headerlink" title="流式输出"></a>流式输出</h2><p>聊天窗口、终端工具和实时响应都需要流式。OpenAI 兼容接口在 <code>stream=true</code> 时返回 SSE，一行行 <code>data: &#123;...&#125;</code>，以空行分隔事件，OpenAI 风格通常用 <code>data: [DONE]</code> 收尾。</p>
+<p>解析流式响应的流程要分成两层：</p>
+<ul>
+<li>第一层只负责读 SSE 线协议，按条拿到 <code>data</code>；</li>
+<li>第二层由各 Provider 提供事件解析器，OpenAI 风格平台共用一套，Claude 用自己的解析器。</li>
+</ul>
+<p><img src="/images/sse-two-layer.webp" alt="SSE 两层解析"></p>
+<p>先看典型的 SSE 数据。</p>
+<pre><code class="text">data: &#123;&quot;choices&quot;:[&#123;&quot;delta&quot;:&#123;&quot;content&quot;:&quot;你&quot;&#125;&#125;]&#125;
+
+data: &#123;&quot;choices&quot;:[&#123;&quot;delta&quot;:&#123;&quot;content&quot;:&quot;好&quot;&#125;&#125;]&#125;
+
+data: [DONE]
+</code></pre>
+<p>第一层是读取数据，放在 <code>internal/transport</code>。</p>
+<pre><code class="go">package transport
+
+import (
+    &quot;bufio&quot;
+    &quot;io&quot;
+    &quot;strings&quot;
+)
+
+// ParseSSE 按空行聚合一个完整 SSE 事件，再把该事件的 data 交给 onData。
+// 同一事件可以包含多行 data，规范要求使用换行符连接，不能逐行回调。
+// onData 返回非 nil error 时提前终止；读到 EOF 时结束。
+// [DONE]、message_stop 等协议结束标记由各 Provider 解析，通用层不擅自吞掉。
+func ParseSSE(r io.Reader, onData func(data []byte) error) error &#123;
+    scanner := bufio.NewScanner(r)
+    // 单条 SSE 数据可能很长，调大缓冲区上限。
+    scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+
+    var dataLines []string
+    dispatch := func() error &#123;
+        if len(dataLines) == 0 &#123;
+            return nil
+        &#125;
+        data := strings.Join(dataLines, &quot;\n&quot;)
+        dataLines = dataLines[:0]
+        return onData([]byte(data))
+    &#125;
+
+    for scanner.Scan() &#123;
+        line := strings.TrimSuffix(scanner.Text(), &quot;\r&quot;)
+        if line == &quot;&quot; &#123;
+            if err := dispatch(); err != nil &#123;
+                return err
+            &#125;
+            continue
+        &#125;
+        if strings.HasPrefix(line, &quot;:&quot;) &#123;
+            continue // SSE 注释/心跳
+        &#125;
+
+        field, value, found := strings.Cut(line, &quot;:&quot;)
+        if !found &#123;
+            field, value = line, &quot;&quot;
+        &#125; else &#123;
+            value = strings.TrimPrefix(value, &quot; &quot;)
+        &#125;
+        if field == &quot;data&quot; &#123;
+            dataLines = append(dataLines, value)
+        &#125;
+    &#125;
+    // SSE 规范规定：连接在空行前结束时，未完成的事件不派发。
+    return scanner.Err()
+&#125;
+</code></pre>
+<p>这里有三个常见的坑。</p>
+<ul>
+<li>第一，<code>bufio.Scanner</code> 默认 token 上限较小，SSE 中的 JSON 数据可能更长，需要调大缓冲区；</li>
+<li>第二，一个事件可以有多行 <code>data:</code>，要等空行出现后再聚合派发；</li>
+<li>第三，连接如果在事件分隔空行前结束，该事件是不完整事件，不应该交给上层解析。</li>
+</ul>
+<p>第二层是 OpenAI 事件解析器。它只声明关心的字段，其余字段忽略。</p>
+<pre><code class="go">func parseOpenAIDelta(data []byte) (delta string, done bool, err error) &#123;
+    if string(data) == &quot;[DONE]&quot; &#123;
+        return &quot;&quot;, true, nil
+    &#125;
+    var chunk struct &#123;
+        Choices []struct &#123;
+            Delta struct &#123;
+                Content string `json:&quot;content&quot;`
+            &#125; `json:&quot;delta&quot;`
+        &#125; `json:&quot;choices&quot;`
+    &#125;
+    if err := json.Unmarshal(data, &amp;chunk); err != nil &#123;
+        return &quot;&quot;, false, fmt.Errorf(&quot;解析 OpenAI 流事件: %w&quot;, err)
+    &#125;
+    if len(chunk.Choices) == 0 &#123;
+        return &quot;&quot;, false, nil // 可能是只携带 usage 的结束事件
+    &#125;
+    return chunk.Choices[0].Delta.Content, false, nil
+&#125;
+</code></pre>
+<p>把两层结合起来，OpenAI 的 <code>ChatStream</code> 就把增量塞进 channel。这里不要忘了上一章强调过的铁律：生产者执行 <code>defer close()</code>，并且发送时要监听 <code>ctx.Done()</code>。</p>
+<pre><code class="go">func (p *Provider) ChatStream(ctx context.Context, req llm.ChatRequest) (&lt;-chan llm.StreamChunk, error) &#123;
+    if err := p.validateMessages(req.Messages); err != nil &#123;
+        return nil, err
+    &#125;
+    req.Stream = true
+    resp, err := p.doRequest(ctx, req) // 同 Chat 的发请求样板，略
+    if err != nil &#123;
+        return nil, err
+    &#125;
+    out := make(chan llm.StreamChunk)
+    go func() &#123;
+        defer close(out)
+        defer resp.Body.Close()
+        sawDone := false
+        streamErr := transport.ParseSSE(resp.Body, func(data []byte) error &#123;
+            delta, done, err := parseOpenAIDelta(data)
+            if err != nil &#123;
+                return err
+            &#125;
+            if done &#123;
+                sawDone = true
+                return nil
+            &#125;
+            if delta == &quot;&quot; &#123;
+                return nil
+            &#125;
+            select &#123;
+            case &lt;-ctx.Done():
+                return ctx.Err()
+            case out &lt;- llm.StreamChunk&#123;Content: delta&#125;:
+                return nil
+            &#125;
+        &#125;)
+        if streamErr == nil &amp;&amp; !sawDone &#123;
+            streamErr = fmt.Errorf(&quot;OpenAI 流在 [DONE] 前结束&quot;)
+        &#125;
+        if streamErr != nil &#123;
+            select &#123;
+            case &lt;-ctx.Done():
+            case out &lt;- llm.StreamChunk&#123;Err: streamErr&#125;:
+            &#125;
+        &#125;
+    &#125;()
+    return out, nil
+&#125;
+</code></pre>
+<p>Claude 的 SSE 事件结构不同，文本增量藏在 <code>content_block_delta</code> 事件里。第一层 <code>ParseSSE</code> 可以复用，只需要换第二层解析器。</p>
+<pre><code class="go">// parseClaudeDelta 只从文本增量块里抽出 delta.text；
+// message_start / content_block_stop 等事件返回空串，message_stop 返回 done=true。
+func parseClaudeDelta(data []byte) (delta string, done bool, err error) &#123;
+    var ev struct &#123;
+        Type  string `json:&quot;type&quot;`
+        Delta struct &#123;
+            Type string `json:&quot;type&quot;`
+            Text string `json:&quot;text&quot;`
+        &#125; `json:&quot;delta&quot;`
+    &#125;
+    if err := json.Unmarshal(data, &amp;ev); err != nil &#123;
+        return &quot;&quot;, false, fmt.Errorf(&quot;解析 Claude 流事件: %w&quot;, err)
+    &#125;
+    if ev.Type == &quot;message_stop&quot; &#123;
+        return &quot;&quot;, true, nil
+    &#125;
+    if ev.Type == &quot;content_block_delta&quot; &amp;&amp; ev.Delta.Type == &quot;text_delta&quot; &#123;
+        return ev.Delta.Text, false, nil
+    &#125;
+    return &quot;&quot;, false, nil
+&#125;
+</code></pre>
+<p>这样，Claude 的 <code>ChatStream</code> 骨架和 OpenAI 版本基本一致：请求体换成 <code>adaptRequest</code>，解析函数换成 <code>parseClaudeDelta</code>，并记录是否收到 <code>message_stop</code>。读流层共享，Provider 只负责解析自己的事件结构。两种实现都必须把 <code>ParseSSE</code>、事件 JSON 解析错误，以及未收到协议结束标记就 EOF 的情况通过 <code>StreamChunk.Err</code> 传给调用方，不能把异常断流伪装成正常结束。</p>
+<h2 id="JSON-Schema-自动生成"><a href="#JSON-Schema-自动生成" class="headerlink" title="JSON Schema 自动生成"></a>JSON Schema 自动生成</h2><p>在真实业务中的很多场景下（意图识别、任务规划、路由决策、工具调用参数），我们并不希望模型返回自然语言结果，而是希望拿到更稳定的结构化结果，通常是约定一个 JSON 格式的返回结构。手写 JSON Schema 冗长，也容易和 Go 结构体不同步。更好的做法是用反射从结构体自动生成。</p>
+<pre><code class="go">package schema
+
+type Schema struct &#123;
+    Type        string             `json:&quot;type,omitempty&quot;`
+    Description string             `json:&quot;description,omitempty&quot;`
+    Properties  map[string]*Schema `json:&quot;properties,omitempty&quot;`
+    Items       *Schema            `json:&quot;items,omitempty&quot;`
+    Required    []string           `json:&quot;required,omitempty&quot;`
+&#125;
+
+// Generate 为任意值的类型生成 JSON Schema。
+// 实现是一段 reflect 递归：遍历字段、按 kind 映射、读取 json/desc 标签。
+func Generate(v any) *Schema &#123;
+    /* reflect 递归：string→&quot;string&quot;，struct→&quot;object&quot; ... */
+    return nil
+&#125;
+</code></pre>
+<p>用法是先定义参数结构体，再生成 Schema。</p>
+<pre><code class="go">type GetWeatherArgs struct &#123;
+    City string `json:&quot;city&quot; desc:&quot;城市名&quot;`
+    Days int    `json:&quot;days,omitempty&quot; desc:&quot;预报天数，默认 1&quot;`
+&#125;
+
+s := schema.Generate(GetWeatherArgs&#123;&#125;) // 交给模型的工具或结构化输出定义
+</code></pre>
+<p>拿到 Schema 后有两种方式：</p>
+<ul>
+<li>平台支持原生结构化输出时，优先用原生约束；</li>
+<li>平台不支持时，用提示词约束加解析重试兜底。</li>
+</ul>
+<h2 id="Token-与成本计量"><a href="#Token-与成本计量" class="headerlink" title="Token 与成本计量"></a>Token 与成本计量</h2><p>模型调用直接关系成本、延迟和上下文占用。Token 计量应该放在接入层统一处理，而不是让业务层各自估算。</p>
+<pre><code class="go">package cost
+
+type Pricing struct &#123;
+    InputPer1M  float64 // 每百万输入 token 单价
+    OutputPer1M float64 // 每百万输出 token 单价
+&#125;
+
+type Usage struct &#123;
+    InputTokens  int
+    OutputTokens int
+&#125;
+
+func (u Usage) Cost(p Pricing) float64 &#123;
+    return float64(u.InputTokens)/1e6*p.InputPer1M +
+        float64(u.OutputTokens)/1e6*p.OutputPer1M
+&#125;
+
+// Accumulator 并发安全地累计一轮会话的用量与成本。
+type Accumulator struct &#123;
+    mu    sync.Mutex
+    Usage Usage
+    Cost  float64
+&#125;
+
+func (a *Accumulator) Add(u Usage, p Pricing) &#123;
+    a.mu.Lock()
+    defer a.mu.Unlock()
+    a.Usage.InputTokens += u.InputTokens
+    a.Usage.OutputTokens += u.OutputTokens
+    a.Cost += u.Cost(p)
+&#125;
+</code></pre>
+<p>真实计费应以 Provider 返回的 <code>usage</code> 为准。本地 token 估算只能作为提前预算和提示词裁剪的参考，因为不同模型的 tokenizer 并不完全一致。</p>
+<h2 id="多模型路由网关"><a href="#多模型路由网关" class="headerlink" title="多模型路由网关"></a>多模型路由网关</h2><p>前面介绍的各种能力最终会落到一个网关上：对上层只暴露一个 <code>Chat</code>，网关负责 Provider 组装、故障转移、按需分流和用量统计。</p>
+<p>先用工厂函数按配置组装所有可用 Provider。Key 没配的 Provider 不启用，本地 Ollama 可以作为兜底。</p>
+<pre><code class="go">func BuildAll(cfg Config) map[string]llm.Provider &#123;
+    ps := map[string]llm.Provider&#123;&#125;
+    if cfg.DeepSeekKey != &quot;&quot; &#123;
+        ps[&quot;deepseek&quot;] = openai.NewDeepSeek(cfg.DeepSeekKey)
+    &#125;
+    if cfg.ArkKey != &quot;&quot; &#123;
+        ps[&quot;doubao&quot;] = openai.NewDoubao(cfg.ArkKey)
+    &#125;
+    if cfg.ClaudeKey != &quot;&quot; &#123;
+        ps[&quot;claude&quot;] = claude.New(cfg.ClaudeKey)
+    &#125;
+    ps[&quot;ollama&quot;] = openai.New(openai.Config&#123;
+        Name:    &quot;ollama&quot;,
+        BaseURL: cfg.OllamaURL,
+        APIKey:  &quot;ollama&quot;,
+    &#125;)
+    return ps
+&#125;
+</code></pre>
+<p>再用一个轻量网关把它们串起来。<code>Strategy</code> 决定尝试顺序，<code>Chat</code> 按顺序尝试，失败后降级，并把“谁回答的”返回给上层。</p>
+<pre><code class="go">package router
+
+type Strategy interface &#123;
+    Order(providers []llm.Provider) []llm.Provider // 决定尝试顺序
+&#125;
+
+type Priority struct&#123;&#125; // 最简策略：按注册顺序，主用第一个，挂了降级
+
+func (Priority) Order(ps []llm.Provider) []llm.Provider &#123; return ps &#125;
+
+type Router struct &#123;
+    providers []llm.Provider
+    strategy  Strategy
+&#125;
+
+func New(strategy Strategy, providers ...llm.Provider) (*Router, error) &#123;
+    if strategy == nil &#123;
+        return nil, fmt.Errorf(&quot;router strategy 不能为空&quot;)
+    &#125;
+    if len(providers) == 0 &#123;
+        return nil, fmt.Errorf(&quot;至少需要一个 Provider&quot;)
+    &#125;
+    for i, p := range providers &#123;
+        if p == nil &#123;
+            return nil, fmt.Errorf(&quot;providers[%d] 不能为空&quot;, i)
+        &#125;
+    &#125;
+    return &amp;Router&#123;
+        providers: append([]llm.Provider(nil), providers...),
+        strategy:  strategy,
+    &#125;, nil
+&#125;
+
+func (r *Router) Chat(ctx context.Context, req llm.ChatRequest) (*llm.ChatResponse, string, error) &#123;
+    var lastErr error
+    for _, p := range r.strategy.Order(r.providers) &#123;
+        resp, err := p.Chat(ctx, req)
+        if err == nil &#123;
+            return resp, p.Name(), nil // 第二个返回值告诉上层“谁回答的”
+        &#125;
+        lastErr = err
+        if ctx.Err() != nil &#123;
+            return nil, &quot;&quot;, ctx.Err() // 用户取消，不再尝试
+        &#125;
+    &#125;
+    return nil, &quot;&quot;, fmt.Errorf(&quot;所有 Provider 均失败: %w&quot;, lastErr)
+&#125;
+</code></pre>
+<p><img src="/images/router-gateway.webp" alt="多模型路由网关"></p>
+<p><code>Priority</code> 是最简单的故障转移策略。按成本优先、按延迟优先、按能力标签选择，都可以通过替换 <code>Strategy</code> 实现。路由网关的价值不是把多个模型摆在一起，而是把它们组织成可治理、可扩展、可降级的系统能力。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

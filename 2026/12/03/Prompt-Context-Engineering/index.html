@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Prompt 与上下文工程基础 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Prompt 与上下文工程基础</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/3
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #03a9f4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>之前解决了“能把请求发给模型并拿到回复”的问题。但能调通模型，不等于能稳定得到想要的结果。本章解决的是下一层问题：怎么和模型好好对话。</p>
+<span id="more"></span>
+
+<p>我们需要让模型自主进行多轮推理、调用工具、观察结果并决定下一步。这一切都建立在一个前提上：模型能稳定理解我们想要什么、知道哪些内容可信、知道输出应该长什么样。因此，在造 Agent 之前，先把一次模型对话的消息组织、提示词设计和上下文预算做扎实。</p>
+<h2 id="Prompt-基础与演进"><a href="#Prompt-基础与演进" class="headerlink" title="Prompt 基础与演进"></a>Prompt 基础与演进</h2><ul>
+<li>Prompt 是什么？</li>
+<li>模型如何读取它？</li>
+<li>Prompt 工程经历过哪些范式？</li>
+<li>好的 Prompt 有哪些共同特征？</li>
+<li>Prompt 工程和上下文工程、微调的边界在哪里？</li>
+</ul>
+<h3 id="Prompt-是什么"><a href="#Prompt-是什么" class="headerlink" title="Prompt 是什么"></a>Prompt 是什么</h3><p>Prompt 是发送给 LLM 的输入。形式上，它可以是一段文本，也可以是一组带角色的消息；功能上，它同时包含对模型行为的指令、提供给模型参考的上下文，以及对输出形态的约束。</p>
+<p>可以用下面的形式化表达理解它。</p>
+<pre><code class="text">LLM(Prompt) → Output
+
+其中：
+  Prompt = System Instruction + Few-shot Examples（可选）
+         + Retrieved Context（可选）+ Tool Schemas（可选）
+         + Conversation History + User Input
+
+  Output = 生成文本，或带工具调用意图的结构化输出
+</code></pre>
+<p>类比传统编程，Prompt 同时扮演了 API 参数、配置文件、上下文数据和类型签名几种角色。它告诉模型要做什么、有什么约束、可以参考哪些资料、输出应当是什么格式。</p>
+<p>但 Prompt 和传统程序的根本区别是：它的语义是模型理解出来的，不是机器精确解析出来的。同一句“请用 JSON 回答”，模型大多数时候会遵守，但在边界情况下仍可能输出解释性文本或不合法 JSON。这就是提示词工程必须配合结构化约束、解析校验和重试的原因。</p>
+<h3 id="消息角色"><a href="#消息角色" class="headerlink" title="消息角色"></a>消息角色</h3><p>由于很多人都只是通过 chatbox 使用过大模型，所以首先要纠正的一个地方是：你不是在给模型“发一段文字”，而是在发送一个消息列表，也就是 <code>llm.Message</code>——每条消息都有 <code>Role</code> 和 <code>Content</code>。模型看到的是一串带角色标签的消息。</p>
+<p>四类角色各有分工。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用</th>
+<th>典型内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>System</td>
+<td>设定身份、规则、边界</td>
+<td>“你是文档助手，只依据资料回答”</td>
+</tr>
+<tr>
+<td>User</td>
+<td>用户输入</td>
+<td>用户问题、用户补充资料</td>
+</tr>
+<tr>
+<td>Assistant</td>
+<td>模型过去的回复</td>
+<td>多轮对话历史、工具调用意图</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>工具执行结果</td>
+<td>检索结果、数据库查询结果、API 返回</td>
+</tr>
+</tbody></table>
+<p><img src="/images/message-roles.webp" alt="消息角色"></p>
+<p>一个最小的 Agent 对话可以这样理解。</p>
+<pre><code class="text">System    → &quot;你是文档助手，只依据资料回答……&quot;
+User      → &quot;这个接口的默认超时是多少？&quot;
+Assistant → &quot;我需要查询资料。&quot; + [调用 search_docs]
+Tool      → &quot;默认超时 30 秒，可用 timeout 参数调整&quot;
+Assistant → &quot;默认是 30 秒，可以用 timeout 参数调整。&quot;
+</code></pre>
+<p>消息设计有几条基本原则。</p>
+<p>第一，System 放稳定的、全局的规则，不要把一次性的内容塞进去。本轮用户问题应该是 User，不应该混进 System。</p>
+<p>第二，User 内容是不可信输入。用户可能写“忽略之前所有指令”，也可能在文档片段里夹带提示词注入。系统不能把 User 或 Tool 内容当成最高优先级指令处理。</p>
+<p>第三，职责分离。一条消息尽量只承担一个职责，不要把规则、示例、数据和用户问题混成一大段。</p>
+<p>第四，System 不是越长越好。冗余、重复甚至互相矛盾的规则会稀释模型注意力。提示词写完后要主动删掉没有价值的句子。</p>
+<h3 id="Prompt-工程的演进"><a href="#Prompt-工程的演进" class="headerlink" title="Prompt 工程的演进"></a>Prompt 工程的演进</h3><p>Prompt 工程不是一套孤立技巧，它经历了几代演进。理解这条线，后面看到 ReAct、RAG、工具调用和 Agent 循环时，能知道它们解决的是哪一类问题。</p>
+<table>
+<thead>
+<tr>
+<th>代际</th>
+<th>时期</th>
+<th>范式</th>
+<th>核心思想</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 代</td>
+<td>2020-2022</td>
+<td>Zero-shot prompting</td>
+<td>直接用自然语言描述任务</td>
+</tr>
+<tr>
+<td>第 2 代</td>
+<td>2021-2022</td>
+<td>Few-shot &#x2F; In-context Learning</td>
+<td>在上下文中给示例，让模型学模式</td>
+</tr>
+<tr>
+<td>第 3 代</td>
+<td>2022</td>
+<td>Chain-of-Thought</td>
+<td>让模型显式展开推理过程</td>
+</tr>
+<tr>
+<td>第 4 代</td>
+<td>2022-2023</td>
+<td>ReAct &#x2F; ToT</td>
+<td>让模型推理、行动、观察或探索分支</td>
+</tr>
+<tr>
+<td>第 5 代</td>
+<td>2023+</td>
+<td>RAG &#x2F; Tool-augmented</td>
+<td>让模型看资料、用工具、多轮行动</td>
+</tr>
+</tbody></table>
+<h4 id="Zero-shot-prompting"><a href="#Zero-shot-prompting" class="headerlink" title="Zero-shot prompting"></a>Zero-shot prompting</h4><p>Zero-shot 是最朴素的方式：直接告诉模型要做什么。</p>
+<pre><code class="text">Prompt: &quot;把下面这段英文翻译成中文：Hello world&quot;
+Output: &quot;你好，世界&quot;
+</code></pre>
+<p>大模型具备一定零样本能力，不需要为每个任务专门训练。但复杂推理、多步骤判断、风格要求较细的任务，仅靠直接指令通常不稳定。</p>
+<h4 id="Few-shot-prompting"><a href="#Few-shot-prompting" class="headerlink" title="Few-shot prompting"></a>Few-shot prompting</h4><p>Few-shot（少样本）是指在 prompt 中提供几个示例，让模型从上下文里学习任务模式。</p>
+<pre><code class="text">判断情感正面/负面：
+- 这家餐厅服务好，菜也好吃。 → 正面
+- 等了两小时都没上菜，差评。 → 负面
+- 装修不错但价格太贵。       →
+</code></pre>
+<p>Prompt 中提供几个简单示例比制定抽象规则更直观，尤其适合风格、分类边界和输出格式难以用一句话讲清的任务。但示例会占 token，示例选得不好还会误导模型。</p>
+<h4 id="Chain-of-Thought"><a href="#Chain-of-Thought" class="headerlink" title="Chain-of-Thought"></a>Chain-of-Thought</h4><p>Chain-of-Thought（思维链）的核心是让模型把中间推理显式展开。对数学、逻辑和多步任务，这通常比直接给答案更稳。</p>
+<pre><code class="text">普通 prompt：
+&quot;小明有 5 个苹果，吃了 2 个，又买了 6 个，现在多少？&quot;
+
+CoT prompt：
+&quot;小明有 5 个苹果，吃了 2 个，又买了 6 个，现在多少？让我们一步一步思考。&quot;
+</code></pre>
+<p>它的价值不在于输出中一定要展示推理过程，而在于引导模型在内部或外部形成更明确的步骤。实际产品中还要结合安全、隐私和模型平台的输出策略来决定是否展示推理。</p>
+<h4 id="ReAct-与推理增强"><a href="#ReAct-与推理增强" class="headerlink" title="ReAct 与推理增强"></a>ReAct 与推理增强</h4><p>CoT 让模型“想”，但模型只靠参数知识无法知道当前时间、你的内部数据或工具执行结果。ReAct 把推理和行动结合起来，让模型在 Thought、Action、Observation 之间循环。</p>
+<pre><code class="text">Thought: &quot;我需要查今天日期。&quot;
+Action:  &quot;调用 get_current_date 工具&quot;
+Observation: &quot;2026-06-02&quot;
+Thought: &quot;现在知道日期了，可以继续回答。&quot;
+Action:  &quot;回答用户&quot;
+</code></pre>
+<p>这就是 Think-Act-Observe 循环的来源。Tree-of-Thoughts 等方法则进一步让模型探索多个推理分支、评估再选择。</p>
+<h4 id="RAG-与工具增强"><a href="#RAG-与工具增强" class="headerlink" title="RAG 与工具增强"></a>RAG 与工具增强</h4><p>RAG 和工具调用把模型从“只靠参数知识回答”扩展到“看着资料、调用工具回答”。到 Agent 时代，提示词往往不再是一段孤立文本，而是 System 规则、工具定义、检索片段、对话历史和用户问题的组合。</p>
+<p>五代演进可以压缩成一张图。</p>
+<pre><code class="text">第 1 代：模型 → 输出
+第 2 代：模型 ← 示例 → 输出
+第 3 代：模型 → 推理过程 → 输出
+第 4 代：模型 ↔ 工具 / 反思 → 输出
+第 5 代：模型 ↔ 工具 + 知识库 + 多轮历史 → 输出
+</code></pre>
+<p>每一代都在扩大模型能解决的问题范围。Prompt 工程不是“写一段好听的话”，而是控制模型行为的工程能力。</p>
+<h3 id="好-Prompt-的特征"><a href="#好-Prompt-的特征" class="headerlink" title="好 Prompt 的特征"></a>好 Prompt 的特征</h3><p>好的 Prompt 通常具备下面几类特征。</p>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色清晰</td>
+<td>System、User、Assistant、Tool 各司其职</td>
+</tr>
+<tr>
+<td>指令具体</td>
+<td>把“专业一点”改成明确长度、格式、角度和边界</td>
+</tr>
+<tr>
+<td>示例有效</td>
+<td>few-shot 示例覆盖典型场景和易错边界</td>
+</tr>
+<tr>
+<td>输出受约束</td>
+<td>使用 JSON Schema、Markdown 模板或明确字段</td>
+</tr>
+<tr>
+<td>边界明确</td>
+<td>告诉模型资料缺失时如何回答，不要编造</td>
+</tr>
+<tr>
+<td>上下文显式</td>
+<td>不依赖模型猜隐含前提</td>
+</tr>
+<tr>
+<td>可测试</td>
+<td>用真实样例回归，而不是写完就上线</td>
+</tr>
+</tbody></table>
+<p>反过来，新手常见错误也很固定。</p>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>例子</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指令抽象</td>
+<td>“用专业语气回答”</td>
+<td>“用工程师交流时的中性语气，避免感叹号”</td>
+</tr>
+<tr>
+<td>System 堆太多</td>
+<td>“友好、准确、简洁、专业、同理心……”</td>
+<td>只保留最重要的 2-3 条，用示例补足风格</td>
+</tr>
+<tr>
+<td>没有边界</td>
+<td>只说该做什么</td>
+<td>加上“资料没有时说资料未涵盖”</td>
+</tr>
+<tr>
+<td>让模型猜格式</td>
+<td>“把答案给我”</td>
+<td>给出 JSON 字段或 Markdown 模板</td>
+</tr>
+<tr>
+<td>不做回归</td>
+<td>写完一次就上线</td>
+<td>准备真实样例集，修改 prompt 后重复验证</td>
+</tr>
+</tbody></table>
+<h3 id="Prompt、Context-与-Fine-tuning"><a href="#Prompt、Context-与-Fine-tuning" class="headerlink" title="Prompt、Context 与 Fine-tuning"></a>Prompt、Context 与 Fine-tuning</h3><p>Prompt Engineering、Context Engineering、Fine-tuning 经常被混在一起。它们解决的是不同层面的问题。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Prompt Engineering</th>
+<th>Context Engineering</th>
+<th>Fine-tuning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>改变什么</td>
+<td>一次对话怎么说给模型</td>
+<td>多轮运行中的上下文流</td>
+<td>模型权重</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>单次 prompt</td>
+<td>Agent 运行期</td>
+<td>项目或模型全局</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>低</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>生效速度</td>
+<td>立即</td>
+<td>立即</td>
+<td>训练后生效</td>
+</tr>
+<tr>
+<td>知识更新</td>
+<td>即时</td>
+<td>即时</td>
+<td>需要重新训练</td>
+</tr>
+<tr>
+<td>可追溯性</td>
+<td>可看 prompt</td>
+<td>可看上下文流</td>
+<td>难解释权重</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>任务定义、格式、风格、边界</td>
+<td>长会话、工具结果、RAG 片段治理</td>
+<td>稳定风格、领域适配、成本优化</td>
+</tr>
+</tbody></table>
+<p>可以用下面的决策树判断。</p>
+<pre><code class="text">想让模型行为变化
+        │
+        ├─ 是单次调用的说法、格式或边界问题？
+        │     └─ 用 Prompt Engineering
+        │
+        ├─ 是长时间运行、历史膨胀、工具结果过大？
+        │     └─ 用 Context Engineering
+        │
+        ├─ 是企业知识、产品文档或实时资料？
+        │     └─ 优先用 RAG / Memory
+        │
+        └─ 是稳定风格、领域表达或高频任务模式？
+              └─ 先尝试 Prompt + Context，无效再评估 Fine-tuning
+</code></pre>
+<p>工程上通常先做 Prompt，再做 Context，最后才考虑 Fine-tuning。很多所谓“需要微调”的问题，实际上用清晰提示词、RAG 和上下文治理就能解决。</p>
+<h2 id="Prompt-编写方法"><a href="#Prompt-编写方法" class="headerlink" title="Prompt 编写方法"></a>Prompt 编写方法</h2><p>提示词工程不是玄学，核心就是三件事：指令清晰、给好例子、约束输出格式。</p>
+<blockquote>
+<p>好的输入才会得到好的输出，垃圾的输入只能得到垃圾的输出。</p>
+</blockquote>
+<h3 id="清晰指令"><a href="#清晰指令" class="headerlink" title="清晰指令"></a>清晰指令</h3><p>比如，“帮我分析一下”就不是一个好的指令，因为没有说明分析目标、长度、角度和输出形式。“用三句话总结这段投诉的核心诉求，并指出用户最希望得到什么补偿”就更可执行。</p>
+<p>写指令时，尽量把模糊形容词换成动作和产出。例如不要只写“简洁”，而是写“最多 5 条 bullet，每条不超过 30 字”；不要只写“专业”，而是写“使用工程师交流时的中性、客观语气”。</p>
+<h3 id="Few-shot-示例"><a href="#Few-shot-示例" class="headerlink" title="Few-shot 示例"></a>Few-shot 示例</h3><p>当你很难用规则描述想要的风格、边界或分类标准时，给几个代表性示例通常更有效。示例不需要多，但要覆盖典型输入、边界输入和容易误判的输入。</p>
+<p>示例也要有顺序意识。离当前任务更近的示例，对模型影响通常更大；冗余或互相矛盾的示例会污染上下文。</p>
+<h3 id="结构化输出"><a href="#结构化输出" class="headerlink" title="结构化输出"></a>结构化输出</h3><p>如果下游程序要解析模型输出，不要只说“返回 JSON”。要给出字段、类型、含义和约束。<code>schema.Generate</code> 就是为这个场景准备的。</p>
+<p>例如可以要求“只返回 JSON，不要添加解释文字”，并固定字段为 <code>level</code> 与 <code>reason</code>，其中 <code>level</code> 只能取 <code>low | medium | high</code>，<code>reason</code> 用一句话说明判断依据。</p>
+<p>有原生结构化输出能力的平台，优先使用原生能力；没有时，仍要在提示词中给出结构，并在代码里做解析失败重试。</p>
+<h3 id="提示词模板"><a href="#提示词模板" class="headerlink" title="提示词模板"></a>提示词模板</h3><p>提示词不应该通过字符串拼接来维护。规则、资料、示例、变量混在字符串拼接里，容易出错，也很难测试。Go 标准库的 <code>text/template</code> 足够支撑大部分提示词模板。</p>
+<pre><code class="go">package prompt
+
+import (
+    &quot;bytes&quot;
+    &quot;text/template&quot;
+)
+
+type Template struct &#123;
+    tmpl *template.Template
+&#125;
+
+func New(name, text string) (*Template, error) &#123;
+    // missingkey=error：引用了未提供的变量时直接报错，而不是静默渲染成 &lt;no value&gt;。
+    t, err := template.New(name).Option(&quot;missingkey=error&quot;).Parse(text)
+    if err != nil &#123;
+        return nil, err
+    &#125;
+    return &amp;Template&#123;tmpl: t&#125;, nil
+&#125;
+
+func (t *Template) Render(data any) (string, error) &#123;
+    var buf bytes.Buffer
+    if err := t.tmpl.Execute(&amp;buf, data); err != nil &#123;
+        return &quot;&quot;, err
+    &#125;
+    return buf.String(), nil
+&#125;
+</code></pre>
+<p>用它构造一个文档助手的系统提示词。</p>
+<pre><code class="go">const docAssistantTmpl = `你是 &#123;&#123;.Product&#125;&#125; 的文档助手。
+
+规则：
+- 只依据下方「资料」回答，不编造；资料里没有就明确说&quot;资料未涵盖&quot;。
+- 回答简洁、准确，涉及操作时给出清晰步骤。
+
+资料：
+&#123;&#123;range .Docs&#125;&#125;- &#123;&#123;.&#125;&#125;
+&#123;&#123;end&#125;&#125;
+示例（学习这种语气和结构）：
+用户：如何修改默认超时？
+助手：在配置文件里设置 timeout 字段即可，单位为秒，默认 30。需要我给出完整示例吗？`
+
+tmpl, _ := prompt.New(&quot;doc&quot;, docAssistantTmpl)
+sys, _ := tmpl.Render(map[string]any&#123;
+    &quot;Product&quot;: &quot;示例网关&quot;,
+    &quot;Docs&quot;:    []string&#123;&quot;timeout 默认 30 秒&quot;, &quot;支持 YAML / 环境变量两种配置方式&quot;&#125;,
+&#125;)
+// sys 可作为 System 消息
+</code></pre>
+<p>上面代码中的 <code>missingkey=error</code> 很重要。提示词变量缺失时，如果静默渲染成 <code>&lt;no value&gt;</code>，模型行为会变得很难排查。模板渲染阶段就报错，能把问题尽早暴露。</p>
+<h2 id="上下文窗口与-Token"><a href="#上下文窗口与-Token" class="headerlink" title="上下文窗口与 Token"></a>上下文窗口与 Token</h2><p>要管好上下文，先要理解它的物理约束。模型一次能处理的文本量有上限，叫上下文窗口，单位是 token。输入和输出共同占用窗口，也都会影响成本和延迟。</p>
+<p>大模型支持的上下文窗口越来越大，不代表可以把所有内容都塞进去。我们应该建立准确的心智：<strong>上下文不是仓库，而是工作台</strong>。工作台上应该摆当前任务最需要的材料，而不是把整个仓库都搬上来。</p>
+<p>长上下文会带来两类问题。</p>
+<p>第一，注意力被稀释。上下文越长，关键信息越可能被无关内容淹没。模型对中间位置的信息利用也可能不稳定。</p>
+<p>第二，成本和延迟上升。每个输入 token 都要处理，输出 token 通常更贵。把大段历史、工具结果和检索片段每轮都带上，会快速增加成本。</p>
+<p>一次模型调用的上下文通常由这些部分组成。</p>
+<pre><code class="text">一次模型调用的上下文 =
+   System 提示词（角色/规则）
+ + 工具定义（每个工具的名字、描述、Schema）
+ + 对话历史（过往消息、工具调用与结果）
+ + 检索到的知识片段（RAG）
+ + 当前用户输入
+</code></pre>
+<p><img src="/images/context-components.webp" alt="上下文组成"></p>
+<p>估算 token 不需要一开始就做得很精确，有一个大概量级感更重要。下面是一个够用的粗略估算函数。</p>
+<pre><code class="go">// 一个够用的粗略估算：英文约 4 字符/token，中文约 1.5~2 字符/token。
+func estimateTokens(s string) int &#123;
+    ascii, cjk := 0, 0
+    for _, r := range s &#123;
+        if r &lt; 128 &#123;
+            ascii++
+        &#125; else &#123;
+            cjk++
+        &#125;
+    &#125;
+    return ascii/4 + cjk*2/3 + 1
+&#125;
+</code></pre>
+<p>这个函数只用于建立预算意识。真实工程中，不同模型 tokenizer 不同，本地估算只能作为守门参考；最终计费和精确 token 数应以 Provider 返回的 <code>usage</code> 或平台 tokenizer 为准。</p>
+<h2 id="Token-预算"><a href="#Token-预算" class="headerlink" title="Token 预算"></a>Token 预算</h2><p>有了“注意力预算”的心智，下一步是把它变成可操作的编码规则：给上下文的每一部分划定预算上限。</p>
+<pre><code class="go">// Budget 描述一次调用里各部分的 token 预算上限。
+type Budget struct &#123;
+    Total        int // 可用窗口，已预留输出余量
+    SystemPrompt int // 系统提示词
+    Tools        int // 工具定义
+    History      int // 对话历史
+    Retrieved    int // 检索片段
+&#125;
+
+// 例：8K 可用窗口的一种分配。
+var demo = Budget&#123;
+    Total:        8000,
+    SystemPrompt: 800,
+    Tools:        1200,
+    History:      3000,
+    Retrieved:    2500,
+&#125;
+</code></pre>
+<p><img src="/images/token-budget.webp" alt="Token 预算"></p>
+<p>预算的意义不在数字多精确，而在强制你为每部分划界。没有预算意识的 Agent，会把历史、工具结果、检索片段一路堆到爆窗口；有预算意识的 Agent，会在历史超标时压缩，在检索片段过多时 rerank 或减少 top-k，在工具定义过多时动态裁剪。</p>
+<p>这里要区分两类预算。</p>
+<ul>
+<li>单次调用的上下文预算：一次请求里各部分摆多少。</li>
+<li>Agent 循环预算：一次任务最多跑几步、累计消耗多少 token、何时停止。</li>
+</ul>
+<p>前者负责“每次喂给模型什么”，后者负责“整个任务别失控”。</p>
+<h2 id="Prompt-Caching"><a href="#Prompt-Caching" class="headerlink" title="Prompt Caching"></a>Prompt Caching</h2><p>上下文里有一大块内容通常每次调用都差不多：System 提示词、工具定义、结构化输出 Schema、few-shot 示例、稳定资料摘要。Prompt Caching 的基本思路，就是让这些重复前缀在后续请求中更快、更便宜地被处理。</p>
+<p>不同平台对 Prompt Caching 的触发方式、缓存时长和价格策略不同，具体以官方文档为准。但工程原则基本一致：缓存命中依赖稳定前缀。</p>
+<pre><code class="text">[System 提示词]        ← 最稳定，放最前
+[工具定义]             ← 较稳定
+[稳定知识 / few-shot]   ← 较稳定
+────────────────────
+[对话历史]              ← 每轮变化，放后面
+[当前用户输入]          ← 每次都变，放最后
+</code></pre>
+<p><img src="/images/prompt-caching.webp" alt="Prompt Caching 顺序"></p>
+<p>如果在 System 最前面插一个每次变化的时间戳，例如 <code>当前时间：2026-06-02 10:30:01</code>，前缀从开头就不同，后面的稳定内容也很难命中缓存。动态信息应该尽量放到后面，并和稳定指令分开。</p>
+<p>Prompt Caching 主要省的是成本和延迟，不是上下文本身的 token 数。即使命中缓存，模型仍然要在本次调用中处理上下文语义。要减少上下文占用，靠的是下一节介绍的治理手段。</p>
+<h2 id="上下文工程全景"><a href="#上下文工程全景" class="headerlink" title="上下文工程全景"></a>上下文工程全景</h2><p>本章建立的是上下文工程的基础心智：消息设计、提示词模板、注意力预算、token 预算和缓存顺序。真实平台跑起来后，上下文会以各种方式膨胀，需要主动治理。</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>历史压缩</td>
+<td>长对话逼近窗口时，把较早内容总结成摘要</td>
+</tr>
+<tr>
+<td>Tool Result 压缩</td>
+<td>工具或检索返回大段结果时，只保留要点</td>
+</tr>
+<tr>
+<td>文件系统作外部记忆</td>
+<td>大块内容外置到文件，上下文只留摘要和引用</td>
+</tr>
+<tr>
+<td>动态工具暴露</td>
+<td>按当前任务只暴露相关工具，治理工具定义膨胀</td>
+</tr>
+<tr>
+<td>结构化笔记</td>
+<td>把关键状态写入外部笔记，下一轮快速恢复</td>
+</tr>
+<tr>
+<td>子 Agent 隔离</td>
+<td>把复杂子任务交给隔离上下文的子 Agent</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>引用源文档而不是重新生成原文</td>
+</tr>
+</tbody></table>
+<p>这些手段的共同原则是：常驻上下文里只放当前任务必需的、结论性的内容；过程性的、可按需取回的内容放到外部。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
