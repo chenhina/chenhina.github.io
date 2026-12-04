@@ -414,6 +414,48 @@ func main() &#123;
 <li>只能等待完整响应，暂时不能逐步打印模型生成内容；</li>
 <li>代码依赖真实 API，不便于编写稳定的自动化测试。</li>
 </ul>
+<h2 id="最小工程结构"><a href="#最小工程结构" class="headerlink" title="最小工程结构"></a>最小工程结构</h2><p>下一篇起，我们会把这些代码组织进一个正式的命令行问答项目 <code>minicall</code>。先按以下目录结构完成项目初始化。</p>
+<pre><code class="text">minicall/
+├── cmd/
+│   └── minicall/
+│       └── main.go                # 程序入口
+├── internal/
+│   ├── llm/
+│   │   └── types.go               # 请求、响应和 Provider 类型
+│   └── transport/
+│       └── client.go              # HTTP 客户端、重试等基础设施
+├── go.mod
+└── Makefile
+</code></pre>
+<p>这是一个比较通用的 Go 语言项目结构：</p>
+<ol>
+<li><code>cmd/minicall</code> 放可执行程序入口。入口负责读取配置、接收命令行参数和组装依赖，不承载可复用的业务实现。</li>
+<li><code>internal</code> 放项目内部代码。Go 编译器会限制外部模块直接导入其中的包，适合存放 <code>llm</code> 类型和 <code>transport</code> 实现。</li>
+</ol>
+<p>目录结构应随着功能增长而演进。后续真正实现 Agent、工具调用和记忆系统时，再按需要增加 <code>internal/agent</code>、<code>internal/tools</code> 和 <code>internal/memory</code>；当前没有必要先创建空目录，也不需要为了套用某种模板而引入 <code>pkg</code>。</p>
+<h3 id="初始化项目"><a href="#初始化项目" class="headerlink" title="初始化项目"></a>初始化项目</h3><pre><code class="bash">mkdir minicall &amp;&amp; cd minicall
+go mod init github.com/yourname/minicall
+mkdir -p cmd/minicall internal/llm internal/transport
+</code></pre>
+<p>本章使用 Go 标准库直接完成 HTTP 请求、JSON 解析和测试，暂时不需要安装第三方模型 SDK。</p>
+<blockquote>
+<p><code>github.com/yourname/minicall</code> 需要替换成你的实际仓库地址。</p>
+</blockquote>
+<h3 id="Makefile"><a href="#Makefile" class="headerlink" title="Makefile"></a>Makefile</h3><p>可以编写 Makefile 把常用命令标准化。</p>
+<pre><code class="makefile">.PHONY: run build test
+
+QUESTION ?= 你好
+
+run:
+    go run ./cmd/minicall &quot;$(QUESTION)&quot;
+
+build:
+    mkdir -p bin
+    go build -o bin/minicall ./cmd/minicall
+
+test:
+    go test -race ./...
+</code></pre>
 <p>这些不足正好是后续章节的路线图：先引入流式输出，让模型生成的内容逐步打印出来；再把 HTTP 细节抽象成统一的客户端接口，方便切换不同厂商；最后补上连接池、重试、限流和自动化测试，让这段代码从“能跑”走向“可用”。</p>
 
     </div>
