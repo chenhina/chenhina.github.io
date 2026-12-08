@@ -1,0 +1,913 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Eino Components | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Eino Components</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/7
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ffa2c4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>用 Eino 框架的基础组件组织大模型应用：ChatModel 屏蔽厂商差异，ChatTemplate 把变量变成消息，Tool 让模型调用外部函数，Loader 到 Retriever 补完 RAG 数据与检索链路。</p>
+<span id="more"></span>
+
+<h2 id="Eino-是什么"><a href="#Eino-是什么" class="headerlink" title="Eino 是什么"></a>Eino 是什么</h2><p><a target="_blank" rel="noopener" href="https://www.cloudwego.io/docs/eino/">Eino</a> 是 CloudWeGo 开源的 Go 语言 AI 应用开发框架。前面几章里，我们用裸 HTTP 完成过一次调用，也手写过 Agent 循环、工具注册表和事件流。Eino 做的事情本质上一样：把这些重复出现的结构抽象成标准接口，让我们聚焦业务，而不是每次都从 HTTP 请求写起。</p>
+<p>Eino 的能力分两层：</p>
+<ul>
+<li><strong>Components（组件）</strong>：最小能力单元。每个组件是一个接口，屏蔽某个环节的通用逻辑，具体实现交给厂商或扩展库。</li>
+<li><strong>Compose（编排）</strong>：把组件拼成 Chain、Graph 或 Workflow，再往上还有 ReAct Agent 和 ADK 这样的更高层封装。</li>
+</ul>
+<p>常用组件一览：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatModel</td>
+<td>和大模型交互，发送消息、获取响应</td>
+</tr>
+<tr>
+<td>ChatTemplate</td>
+<td>把变量注入模板，生成标准化消息列表</td>
+</tr>
+<tr>
+<td>Tool &#x2F; ToolsNode</td>
+<td>声明工具、执行模型的工具调用</td>
+</tr>
+<tr>
+<td>Document Loader</td>
+<td>从文件、URL 等来源加载文档</td>
+</tr>
+<tr>
+<td>Document Transformer</td>
+<td>切分、过滤、重组文档</td>
+</tr>
+<tr>
+<td>Embedding &#x2F; Indexer &#x2F; Retriever</td>
+<td>向量化、索引、检索</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>把自定义函数包装成可编排的节点</td>
+</tr>
+</tbody></table>
+<p>一个最小的对话链路就是 <code>ChatTemplate → ChatModel</code>；要给模型装上手脚，加上 <code>Tool</code>；要做 RAG，前面再接 <code>Loader → Transformer → Embedding → Indexer</code>，用的时候配上 <code>Retriever</code>；组件之间有缝隙，用 <code>Lambda</code> 补上。本文按这个顺序过一遍这些组件，示例代码来自我的 <a target="_blank" rel="noopener" href="https://github.com/">eino_demo</a> 项目，模型用的是 GLM 的 OpenAI 兼容接口，向量库用的是本地部署的 Milvus。</p>
+<h2 id="ChatModel"><a href="#ChatModel" class="headerlink" title="ChatModel"></a>ChatModel</h2><p>ChatModel 是和大模型交互的抽象：<strong>把消息发给模型，拿回模型的响应</strong>。不管底层是 OpenAI、DeepSeek 还是 GLM，上层代码面对的都是同一个接口。</p>
+<p>接口定义在 <code>eino/components/model</code> 里，只有两个核心方法：</p>
+<pre><code class="go">type BaseChatModel interface &#123;
+    // Generate 一次性返回完整响应
+    Generate(ctx context.Context, input []*schema.Message, opts ...Option) (*schema.Message, error)
+    // Stream 返回流式响应，逐段拿到内容
+    Stream(ctx context.Context, input []*schema.Message, opts ...Option) (
+        *schema.StreamReader[*schema.Message], error)
+&#125;
+</code></pre>
+<ul>
+<li><code>Generate</code>：等模型生成完毕，一次拿到完整消息，适合后台任务；</li>
+<li><code>Stream</code>：返回一个流读取器，边生成边消费，适合对话界面。</li>
+</ul>
+<p>入参和出参都是 <code>schema.Message</code>，它统一承载了对话中的一条消息：</p>
+<pre><code class="go">type Message struct &#123;
+    Role    Role   // system / user / assistant / tool
+    Content string // 文本内容
+    // assistant 消息：模型发起的工具调用
+    ToolCalls []ToolCall
+    // tool 消息：这条结果对应哪次调用
+    ToolCallID string
+    // ...
+&#125;
+</code></pre>
+<p><code>role</code> 和 <code>content</code> 与上一章 HTTP 请求体里的字段一一对应——接口只是把那层 JSON 包装成了 Go 类型。</p>
+<h3 id="创建一个-ChatModel"><a href="#创建一个-ChatModel" class="headerlink" title="创建一个 ChatModel"></a>创建一个 ChatModel</h3><p>具体厂商的实现在扩展仓库 <code>eino-ext</code> 里。GLM 提供了 OpenAI 兼容接口，所以直接用 openai 实现，把 <code>BaseURL</code> 指过去即可；换成 DeepSeek 也只是改三个环境变量：</p>
+<pre><code class="go">cm, err := openai.NewChatModel(ctx, &amp;openai.ChatModelConfig&#123;
+    APIKey:  os.Getenv(&quot;GLM_API_KEY&quot;),
+    BaseURL: os.Getenv(&quot;GLM_BASE_URL&quot;),
+    Model:   os.Getenv(&quot;GLM_MODEL&quot;),
+&#125;)
+if err != nil &#123;
+    log.Fatalf(&quot;create chat model failed: %v&quot;, err)
+&#125;
+</code></pre>
+<h3 id="Generate-与-Stream"><a href="#Generate-与-Stream" class="headerlink" title="Generate 与 Stream"></a>Generate 与 Stream</h3><p>先准备两条消息，用 <code>Generate</code> 拿完整回复：</p>
+<pre><code class="go">messages := []*schema.Message&#123;
+    schema.SystemMessage(&quot;你是一个Go语言编程助手, 擅长回答Go语言相关技术问题&quot;),
+    schema.UserMessage(&quot;eino框架是什么？&quot;),
+&#125;
+
+outMsg, err := cm.Generate(ctx, messages)
+if err != nil &#123;
+    log.Fatalf(&quot;cm.Generate: %v&quot;, err)
+&#125;
+fmt.Println(outMsg.Content)
+</code></pre>
+<p>流式调用则通过可变参数传入选项，然后循环消费流，直到 <code>io.EOF</code> 表示生成结束：</p>
+<pre><code class="go">reply, err := cm.Stream(ctx, messages, model.WithTemperature(0.2))
+if err != nil &#123;
+    log.Fatalf(&quot;cm.Stream: %v&quot;, err)
+&#125;
+
+for &#123;
+    info, err := reply.Recv()
+    if errors.Is(err, io.EOF) &#123;
+        return
+    &#125;
+    if err != nil &#123;
+        log.Fatalf(&quot;recv failed: %v&quot;, err)
+    &#125;
+    fmt.Print(info.Content)
+&#125;
+</code></pre>
+<p><code>model.WithTemperature(0.2)</code> 是 Eino 统一的调用选项（CallOption），同类还有 <code>WithMaxTokens</code>、<code>WithTopP</code>、<code>WithModel</code> 等。这类选项对所有实现通用，不需要关心各厂商参数名怎么拼。</p>
+<p>上一章手写的流式解析——逐行读 SSE、拼接 <code>delta.content</code>——到这里被压缩成一个 <code>Recv</code> 循环，这就是组件抽象的价值。</p>
+<h2 id="ChatTemplate"><a href="#ChatTemplate" class="headerlink" title="ChatTemplate"></a>ChatTemplate</h2><p>ChatTemplate（在 Eino 里叫 Prompt 组件）解决消息的<strong>构造</strong>问题：把变量注入预定义的模板，生成标准化的消息列表。它通常排在 ChatModel 之前，是链路的第一个组件。</p>
+<p>接口只有一个方法：</p>
+<pre><code class="go">type ChatTemplate interface &#123;
+    Format(ctx context.Context, vs map[string]any, opts ...Option) ([]*schema.Message, error)
+&#125;
+</code></pre>
+<p>输入一个变量 map，输出 <code>[]*schema.Message</code>，正好可以直接喂给 <code>Generate</code> 或 <code>Stream</code>。</p>
+<h3 id="三种模板格式"><a href="#三种模板格式" class="headerlink" title="三种模板格式"></a>三种模板格式</h3><p>创建模板用 <code>prompt.FromMessages</code>，第一个参数指定模板语法：</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>语法</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>schema.FString</code></td>
+<td>简单 <code>&#123;variable&#125;</code> 占位</td>
+<td><code>你是&#123;brand&#125;客服</code></td>
+</tr>
+<tr>
+<td><code>schema.GoTemplate</code></td>
+<td>Go text&#x2F;template 语法</td>
+<td><code>&#123;&#123;if .expert&#125;&#125;...&#123;&#123;end&#125;&#125;</code></td>
+</tr>
+<tr>
+<td><code>schema.Jinja2</code></td>
+<td>Jinja2 语法</td>
+<td><code>&#123;% if level == 'expert' %&#125;...&#123;% endif %&#125;</code></td>
+</tr>
+</tbody></table>
+<p>FString 覆盖大多数场景；需要条件判断、循环时再换后两种。</p>
+<h3 id="组装模板"><a href="#组装模板" class="headerlink" title="组装模板"></a>组装模板</h3><p>一个模板由多条消息组成，每条消息单独定义。常见做法是：system 定角色，user 携带变量：</p>
+<pre><code class="go">chatTemplate := prompt.FromMessages(
+    schema.FString,
+    schema.SystemMessage(&quot;你是一个Go语言编程助手, 擅长回答Go语言相关技术问题&quot;),
+    schema.UserMessage(&quot;&#123;question&#125;&quot;),
+)
+
+msg, err := chatTemplate.Format(ctx, map[string]any&#123;
+    &quot;question&quot;: &quot;eino框架是什么？&quot;,
+&#125;)
+</code></pre>
+<p><code>Format</code> 之后的消息就可以直接发给模型，这正是上一节 main 函数里的流程。</p>
+<h3 id="MessagesPlaceholder：给历史留位置"><a href="#MessagesPlaceholder：给历史留位置" class="headerlink" title="MessagesPlaceholder：给历史留位置"></a>MessagesPlaceholder：给历史留位置</h3><p>多轮对话时，历史消息不能写死在模板里。<code>schema.MessagesPlaceholder</code> 在模板中挖一个槽位，格式化时把一整个 <code>[]*schema.Message</code> 塞进去，通常用来放对话历史：</p>
+<pre><code class="go">tpl := prompt.FromMessages(
+    schema.FString,
+    schema.SystemMessage(&quot;你是&#123;brand&#125;客服, 只依据已知资料回答。&quot;),
+    schema.MessagesPlaceholder(&quot;history&quot;, true), // 可选槽位
+    schema.UserMessage(&quot;资料: \n&#123;content&#125;\n\n 问题:&#123;question&#125;&quot;),
+)
+</code></pre>
+<p>第二个参数表示这个槽位是否<strong>可选</strong>。设为 <code>true</code> 时，变量 map 里不传 <code>history</code> 也能正常格式化；设为 <code>false</code> 则必须提供。</p>
+<p>这个例子是一个典型的客服 RAG 提示词结构：<code>brand</code>、<code>content</code>（检索到的资料）、<code>question</code> 都是 FString 变量，<code>history</code> 是可选的历史槽位：</p>
+<pre><code class="go">content := `
+《Aurora 品牌售后手册》
+## 退货需知
+1. 拆封后不允许退货
+2. 颜色不合适可以退货
+`
+messages, err := tpl.Format(ctx, map[string]any&#123;
+    &quot;brand&quot;:    &quot;Aurora&quot;,
+    &quot;content&quot;:  content,
+    &quot;question&quot;: &quot;拆开试了一下不好用， 我要退货&quot;,
+&#125;)
+
+reply, err := cm.Generate(ctx, messages)
+fmt.Println(reply.Content)
+</code></pre>
+<p>对比上一章的提示词工程：技巧没变，变的是表达方式。之前我们用字符串拼接组装 prompt，现在模板和变量分离，提示词成为可复用、可测试的代码结构。</p>
+<h2 id="Tool"><a href="#Tool" class="headerlink" title="Tool"></a>Tool</h2><p>Tool 组件让模型获得行动能力。先复述一遍上一章的关键结论：<strong>模型本身不会执行函数</strong>。所谓调用工具，是模型在输出里表达”我想调用工具 X，参数是 Y”的意图；代码解析意图、真正执行工具、把结果回填给模型。</p>
+<p>在 Eino 里，这套流程涉及两个角色：</p>
+<ul>
+<li><strong>Tool</strong>：声明一个工具的名字、描述和参数 Schema，并实现真正的业务逻辑；</li>
+<li><strong>ToolsNode</strong>：工具执行器，读取模型回复中的 <code>ToolCalls</code>，调度对应工具并收集结果。</li>
+</ul>
+<h3 id="定义工具"><a href="#定义工具" class="headerlink" title="定义工具"></a>定义工具</h3><p>工具的接口族按返回方式区分：</p>
+<pre><code class="go">// 所有工具的基座：向模型描述自己
+type BaseTool interface &#123;
+    Info(ctx context.Context) (*schema.ToolInfo, error)
+&#125;
+
+// 同步调用，输入 JSON 参数字符串，返回字符串结果
+type InvokableTool interface &#123;
+    BaseTool
+    InvokableRun(ctx context.Context, argumentsInJSON string, opts ...Option) (string, error)
+&#125;
+
+// 流式输出版本
+type StreamableTool interface &#123;
+    BaseTool
+    StreamableRun(ctx context.Context, argumentsInJSON string, opts ...Option) (
+        *schema.StreamReader[string], error)
+&#125;
+</code></pre>
+<p><code>schema.ToolInfo</code> 是给模型看的”说明书”，三个字段对应 Function Calling 请求里的工具定义：<code>Name</code> 是唯一名称，<code>Desc</code> 告诉模型什么时候该用它，<code>ParamsOneOf</code> 描述参数 Schema。</p>
+<p>Eino 提供两种创建工具的方式。第一种是<strong>手动声明</strong> Schema，业务函数直接作为处理逻辑：</p>
+<pre><code class="go">// 查询订单的业务逻辑, mock查询DB
+func QueryOrder(ctx context.Context, args *OrderArgs) (*Order, error) &#123;
+    order := &amp;Order&#123;
+        OrderID: args.OrderID,
+        Info:    &quot;衢州鸭头100斤&quot;,
+    &#125;
+    return order, nil
+&#125;
+
+func createTool() tool.InvokableTool &#123;
+    return utils.NewTool(&amp;schema.ToolInfo&#123;
+        Name: &quot;query_order&quot;,
+        Desc: &quot;查询当前登陆客户的订单, 包含商品信息, 订单相应, 金额, 运单号等信息&quot;,
+        ParamsOneOf: schema.NewParamsOneOfByParams(
+            map[string]*schema.ParameterInfo&#123;
+                &quot;order_id&quot;: &#123;
+                    Type:     schema.String,
+                    Required: true,
+                &#125;,
+            &#125;),
+    &#125;, QueryOrder)
+&#125;
+</code></pre>
+<p>第二种是<strong>自动推断</strong> Schema：写一个带 struct tag 的参数类型，<code>utils.InferTool</code> 根据反射自动生成描述：</p>
+<pre><code class="go">type OrderArgs struct &#123;
+    OrderID string `json:&quot;order_id&quot; jsonschema:&quot;required&quot; jsonschema_description:&quot;订单号, 例如 Ord-1001-0001&quot;`
+&#125;
+
+func createTool2() tool.InvokableTool &#123;
+    queryOrderTool, err := utils.InferTool(
+        &quot;query_order&quot;,
+        &quot;查询当前登陆客户的订单, 包含商品信息, 订单相应, 金额, 运单号等信息&quot;,
+        QueryOrder)
+    if err != nil &#123;
+        log.Fatalf(&quot;query_order: %v&quot;, err)
+    &#125;
+    return queryOrderTool
+&#125;
+</code></pre>
+<p>两种方式效果相同。手写 Schema 控制力更强，InferTool 省去重复声明，参数含义通过 <code>jsonschema_description</code> 标签传达给模型。参数描述值得认真写——模型靠它决定传什么，写得含糊模型就猜。</p>
+<h3 id="ToolsNode：执行模型的决定"><a href="#ToolsNode：执行模型的决定" class="headerlink" title="ToolsNode：执行模型的决定"></a>ToolsNode：执行模型的决定</h3><p>ToolsNode 本身不做决策，只负责执行：输入一条带 <code>ToolCalls</code> 的 assistant 消息，它解析出要调用的工具和参数，执行并返回结果消息列表。</p>
+<p>可以脱离大模型单独测试工具链路——直接构造一条”模型说它想调工具”的消息：</p>
+<pre><code class="go">toolsNode, err := compose.NewToolNode(ctx, &amp;compose.ToolsNodeConfig&#123;
+    Tools: []tool.BaseTool&#123;queryOrderTool&#125;,
+&#125;)
+if err != nil &#123;
+    log.Fatalf(&quot;%v&quot;, err)
+&#125;
+
+toolMessage, err := toolsNode.Invoke(ctx, &amp;schema.Message&#123;
+    Role: schema.Assistant,
+    ToolCalls: []schema.ToolCall&#123;
+        &#123;Function: schema.FunctionCall&#123;
+            Name:      &quot;query_order&quot;,
+            Arguments: `&#123;&quot;order_id&quot;:&quot;awc-1234567&quot;&#125;`,
+        &#125;&#125;,
+    &#125;,
+&#125;)
+for _, msg := range toolMessage &#123;
+    fmt.Printf(&quot;msg:%#v\n&quot;, msg)
+&#125;
+</code></pre>
+<p>这个测试方法很好用：工具链路的正确性不依赖模型，可以先单独测透，再接入真实模型。</p>
+<h3 id="完整的工具调用循环"><a href="#完整的工具调用循环" class="headerlink" title="完整的工具调用循环"></a>完整的工具调用循环</h3><p>把模型和工具接起来，一次完整的工具调用包含六步：</p>
+<pre><code class="text">1. 定义 tool，并把工具列表告诉大模型
+2. 大模型分析用户问题，决定是否调用工具
+3. 模型返回 ToolCalls（调用意图）
+4. 代码解析 ToolCalls，执行对应工具
+5. 把工具结果作为 tool 消息回填给大模型
+6. 大模型根据 问题 + 工具结果 生成最终回答
+</code></pre>
+<p>这正是上一章手写的 Function Calling 循环。在 Eino 的 ADK（Agent Development Kit）里，这个循环已经封装好了：</p>
+<pre><code class="go">cm, _ := openai.NewChatModel(ctx, &amp;openai.ChatModelConfig&#123; /* ... */ &#125;)
+queryOrderTool := createTool2()
+
+agent, err := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Name:        &quot;order_assistant&quot;,
+    Description: &quot;可以查询订单的智能助手&quot;,
+    Instruction: &quot;你是一个智能助手, 用户查询订单时必须调用 query_order 工具, 并且根据工具的返回结果回答用户的问题&quot;,
+    Model:       cm,
+    ToolsConfig: adk.ToolsConfig&#123;
+        ToolsNodeConfig: compose.ToolsNodeConfig&#123;
+            Tools: []tool.BaseTool&#123;queryOrderTool&#125;,
+        &#125;,
+    &#125;,
+    MaxIterations: 3, // 限制循环次数, 即停止条件
+&#125;)
+if err != nil &#123;
+    log.Fatalf(&quot;adk.NewChatModelAgent: %v&quot;, err)
+&#125;
+
+// Runner 负责驱动循环, 并把过程以事件流的形式吐出
+runner := adk.NewRunner(ctx, adk.RunnerConfig&#123;
+    Agent:           agent,
+    EnableStreaming: true,
+&#125;)
+
+events := runner.Run(ctx, []*schema.Message&#123;
+    schema.UserMessage(&quot;帮我查一下我的订单到那了？订单号：awc-1234567&quot;),
+&#125;)
+</code></pre>
+<p>对照上一章的手写实现，能找到一一对应的关系：</p>
+<table>
+<thead>
+<tr>
+<th>上一章手写的</th>
+<th>ADK 里的对应物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Provider 接口</td>
+<td>ChatModel</td>
+</tr>
+<tr>
+<td>Tool Registry</td>
+<td><code>ToolsConfig</code> 里的工具列表</td>
+</tr>
+<tr>
+<td>Function Calling 循环</td>
+<td><code>ChatModelAgent</code> 内部循环</td>
+</tr>
+<tr>
+<td><code>MaxSteps</code> 预算</td>
+<td><code>MaxIterations</code></td>
+</tr>
+<tr>
+<td>AgentEvent 事件流</td>
+<td>Runner 吐出的 <code>event</code> 流</td>
+</tr>
+</tbody></table>
+<p>消费事件流的模式也和上一章的 channel 循环一样：不断 <code>Next()</code>，按事件类型分发处理：</p>
+<pre><code class="go">for &#123;
+    event, ok := events.Next()
+    if !ok &#123;
+        break // 事件消费完, 循环结束
+    &#125;
+    if event.Err != nil &#123;
+        fmt.Println(&quot;event error:&quot;, event.Err)
+        return
+    &#125;
+    if event.Output != nil &amp;&amp; event.Output.MessageOutput != nil &#123;
+        // 按 role 区分: assistant 消息打印内容与 ToolCalls,
+        // tool 消息打印工具执行结果
+    &#125;
+&#125;
+</code></pre>
+<p>区别在于，手写版本里所有环节都可见、可改；ADK 版本换来了开箱即用的循环、重试和事件机制，代价是决策流程进了框架内部。什么时候自己写、什么时候用框架，和上一章的结论一致：<strong>路径要可控时自己写，通用模式直接复用</strong>。</p>
+<h2 id="Loader-Transformer"><a href="#Loader-Transformer" class="headerlink" title="Loader &amp; Transformer"></a>Loader &amp; Transformer</h2><p>前三个组件覆盖了”调用模型”这条线。LLM 应用的另一条主线是 RAG：用户的问题 + 与问题相关的知识，一起交给模型，才能得到可靠的回答。整条数据链路是：</p>
+<pre><code class="text">准备数据:  Loader ──► Transformer ──► Embedding ──► Indexer
+使用数据:  用户问题 ──► Retriever(检索) ──► 拼进 Prompt ──► ChatModel
+</code></pre>
+<p>Loader 负责把原始资料读进来，Transformer 负责把资料加工成适合检索的形态。本节看前两步，Embedding 与检索放到下一节。</p>
+<h3 id="Loader：把资料读进来"><a href="#Loader：把资料读进来" class="headerlink" title="Loader：把资料读进来"></a>Loader：把资料读进来</h3><p>Loader 接口描述”从某个来源加载文档”：</p>
+<pre><code class="go">type Loader interface &#123;
+    Load(ctx context.Context, src Source, opts ...LoaderOption) ([]*schema.Document, error)
+&#125;
+</code></pre>
+<p>来源统一用一个 <code>Source</code> 表达，里面只有一个 <code>URI</code> 字段——本地路径或网络 URL 都行。加载结果是标准的 <code>schema.Document</code>：</p>
+<pre><code class="go">type Document struct &#123;
+    ID       string         // 文档唯一标识
+    Content  string         // 文档正文
+    MetaData map[string]any // 元数据: 来源、分数、自定义信息
+&#125;
+</code></pre>
+<p>不管资料来自文件、网页还是对象存储，进了管道之后都是同一个结构，这是后续环节能标准化编排的前提。</p>
+<p>本地文件用 FileLoader，网页内容用 URL Loader：</p>
+<pre><code class="go">// 加载本地文件
+loader, err := file.NewFileLoader(ctx, &amp;file.FileLoaderConfig&#123;&#125;)
+if err != nil &#123;
+    log.Fatalf(&quot;new file loader: %v&quot;, err)
+&#125;
+docs, err := loader.Load(ctx, document.Source&#123;URI: &quot;./loader/a.md&quot;&#125;)
+
+// 加载网页
+urlLoader, err := urlLoader.NewLoader(ctx, &amp;urlLoader.LoaderConfig&#123;&#125;)
+docs, err = urlLoader.Load(ctx, document.Source&#123;
+    URI: &quot;https://liwenzhou.com/courses/ai-agent/04-agent-core/&quot;,
+&#125;)
+</code></pre>
+<p><code>eino-ext</code> 还提供 S3 等实现，接口一致，换来源只是换实现。</p>
+<h3 id="Transformer：把资料加工好"><a href="#Transformer：把资料加工好" class="headerlink" title="Transformer：把资料加工好"></a>Transformer：把资料加工好</h3><p>加载进来的文档往往又长又整。直接整篇做嵌入有两个问题：嵌入模型对输入长度有限制；检索的粒度也太粗——用户问一个小问题，不该召回整篇文档。所以加载之后通常要<strong>切分</strong>（chunking）。</p>
+<p>Transformer 接口做的事就是把一批文档变换成另一批文档：</p>
+<pre><code class="go">type Transformer interface &#123;
+    Transform(ctx context.Context, src []*schema.Document, opts ...TransformerOption) (
+        []*schema.Document, error)
+&#125;
+</code></pre>
+<p>除了切分，过滤低质量内容、抽取指定部分、重组结构，凡是”文档进、文档出”的加工都能用它承载。<code>eino-ext</code> 提供三种切分器：markdown 切分器、recursive 切分器、semantic 切分器。</p>
+<p>对 Markdown 文档，按标题层级切是最自然的方式——每个章节语义完整，标题本身就是上下文：</p>
+<pre><code class="go">tf, err := markdown.NewHeaderSplitter(ctx, &amp;markdown.HeaderConfig&#123;
+    Headers: map[string]string&#123;
+        &quot;#&quot;:   &quot;h1&quot;,
+        &quot;##&quot;:  &quot;h2&quot;,
+        &quot;###&quot;: &quot;h3&quot;,
+    &#125;,
+&#125;)
+if err != nil &#123;
+    log.Fatal(&quot;new header splitter:&quot;, err)
+&#125;
+
+tfDocs, err := tf.Transform(ctx, docs)
+if err != nil &#123;
+    log.Fatal(&quot;transform:&quot;, err)
+&#125;
+for _, doc := range tfDocs &#123;
+    fmt.Printf(&quot;doc:%#v\n&quot;, doc)
+&#125;
+</code></pre>
+<p><code>Headers</code> 的 key 是标题前缀，value 是写入 <code>MetaData</code> 的键名。切分后每个 chunk 的元数据里会带上它所属的各级标题，检索命中某个 chunk 时，能顺带知道”这段话出自哪一章哪一节”。</p>
+<p>切完的每个 chunk 才是后续 Embedding 和检索的基本单位。这也回答了为什么要区分 Loader 和 Transformer 两个组件：<strong>读取和加工是两个独立关注点</strong>。来源可能变（文件换网页），加工策略也可能变（按标题切换按语义切），分开抽象才能自由组合。</p>
+<h2 id="Embedding、Indexer-与-Retriever"><a href="#Embedding、Indexer-与-Retriever" class="headerlink" title="Embedding、Indexer 与 Retriever"></a>Embedding、Indexer 与 Retriever</h2><p>数据准备好之后，要让”用户的问题”能找到”相关的知识”。文本找文本靠的不是字符串匹配，而是<strong>语义相似度</strong>：把文本都映射成向量，语义相近的文本在向量空间里距离更近。这条链路需要三个组件配合：</p>
+<ul>
+<li><strong>Embedding</strong>：把文本转成向量；</li>
+<li><strong>Indexer</strong>：把文档和向量写进向量数据库；</li>
+<li><strong>Retriever</strong>：把查询转成向量，检索出最相关的文档。</li>
+</ul>
+<h3 id="Embedding：文本变向量"><a href="#Embedding：文本变向量" class="headerlink" title="Embedding：文本变向量"></a>Embedding：文本变向量</h3><p>接口只有一个方法：</p>
+<pre><code class="go">type Embedder interface &#123;
+    EmbedStrings(ctx context.Context, texts []string, opts ...Option) ([][]float64, error)
+&#125;
+</code></pre>
+<p>输入一批文本，返回等长的向量列表。GLM 同样提供 OpenAI 兼容的 embedding 接口，换模型只改配置：</p>
+<pre><code class="go">embedder, err := openai.NewEmbedder(ctx, &amp;openai.EmbeddingConfig&#123;
+    APIKey:     os.Getenv(&quot;GLM_EMBEDDING_API_KEY&quot;),
+    Model:      &quot;embedding-3&quot;,
+    BaseURL:    os.Getenv(&quot;GLM_BASE_URL&quot;),
+    Dimensions: &amp;defaultDim, // 2048
+    Timeout:    defaultTimeout,
+&#125;)
+
+vectors, err := embedder.EmbedStrings(ctx, []string&#123;&quot;拆分后不支持退货&quot;, &quot;不支持价格保护&quot;&#125;)
+</code></pre>
+<p><code>Dimensions: 2048</code> 是向量维度，它决定了向量库里字段的长度，和后面 Indexer 的配置必须一致。</p>
+<h3 id="Milvus：本地跑一个向量数据库"><a href="#Milvus：本地跑一个向量数据库" class="headerlink" title="Milvus：本地跑一个向量数据库"></a>Milvus：本地跑一个向量数据库</h3><p>向量要存进专门的向量数据库才能高效检索——数据量上来之后，暴力逐个算相似度不可接受，向量库靠索引结构做近似检索来换速度。demo 用 docker compose 起了一套单机版 Milvus：</p>
+<table>
+<thead>
+<tr>
+<th>容器</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>standalone</td>
+<td>Milvus 本体，gRPC 服务端口 <code>19530</code></td>
+</tr>
+<tr>
+<td>etcd</td>
+<td>存元数据（collection、schema 等）</td>
+</tr>
+<tr>
+<td>minio</td>
+<td>对象存储，持久化向量和日志</td>
+</tr>
+<tr>
+<td>attu</td>
+<td>Web 可视化管理台，浏览器端口 <code>3000</code></td>
+</tr>
+</tbody></table>
+<pre><code class="bash">docker compose up -d
+</code></pre>
+<p>启动后 <code>localhost:19530</code> 就是 Go 客户端连接的地址。用 attu 可以直接在浏览器里查看 collection、schema 和入库的数据。</p>
+<h3 id="Indexer：把文档写进向量库"><a href="#Indexer：把文档写进向量库" class="headerlink" title="Indexer：把文档写进向量库"></a>Indexer：把文档写进向量库</h3><pre><code class="go">type Indexer interface &#123;
+    Store(ctx context.Context, docs []*schema.Document, opts ...Option) ([]string, error)
+&#125;
+</code></pre>
+<p>接收文档列表，返回入库后的 ID。Milvus 实现的配置里有两处关键：</p>
+<pre><code class="go">indexer, err := milvus2.NewIndexer(ctx, &amp;milvus2.IndexerConfig&#123;
+    ClientConfig: &amp;milvusclient.ClientConfig&#123;
+        Address: &quot;localhost:19530&quot;,
+    &#125;,
+    Collection: &quot;my_collection&quot;,
+    Vector: &amp;milvus2.VectorConfig&#123;
+        Dimension:    int64(defaultDim),        // 与 embedding 维度一致
+        MetricType:   milvus2.COSINE,           // 相似度用余弦距离
+        IndexBuilder: milvus2.NewAutoIndexBuilder(),
+    &#125;,
+    Embedding: embedder, // 关键: 注入 embedder
+&#125;)
+</code></pre>
+<p><code>Embedding: embedder</code> 让 Indexer 在 <code>Store</code> 时自动完成向量化——调用方只管把切好的文档塞进去，Content 会先被转成向量再落库：</p>
+<pre><code class="go">docs := []*schema.Document&#123;
+    &#123;
+        ID:      &quot;doc2&quot;,
+        Content: &quot;Aurora品牌耳机拆封后概不退货&quot;,
+        MetaData: map[string]any&#123;
+            &quot;source&quot;: &quot;Aurora品牌售后手册&quot;,
+        &#125;,
+    &#125;,
+    // ...
+&#125;
+ids, err := indexer.Store(ctx, docs)
+fmt.Printf(&quot;ids: %#v\n&quot;, ids)
+</code></pre>
+<p>注意入库时机：先有 Transformer 切分，后有 Indexer 入库，chunk 的粒度就是将来检索的粒度。</p>
+<h3 id="Retriever：按语义检索"><a href="#Retriever：按语义检索" class="headerlink" title="Retriever：按语义检索"></a>Retriever：按语义检索</h3><pre><code class="go">type Retriever interface &#123;
+    Retrieve(ctx context.Context, query string, opts ...Option) ([]*schema.Document, error)
+&#125;
+</code></pre>
+<p>输入一句自然语言查询，返回最相关的文档列表。Milvus 实现同样接收 embedder，查询文本会先转成向量再做相似度检索：</p>
+<pre><code class="go">retriever, err := retrieveMilvus2.NewRetriever(ctx, &amp;retrieveMilvus2.RetrieverConfig&#123;
+    ClientConfig: &amp;milvusclient.ClientConfig&#123;
+        Address: &quot;localhost:19530&quot;,
+    &#125;,
+    Collection: &quot;my_collection&quot;,
+    TopK:       5,
+    SearchMode: search_mode.NewApproximate(retrieveMilvus2.COSINE),
+    Embedding:  embedder,
+&#125;)
+
+docs, err := retriever.Retrieve(ctx, &quot;耳机拆开后使用了一下 不合适能退么？&quot;)
+for _, doc := range docs &#123;
+    fmt.Printf(&quot;docID: %v, content:%v, score:%v\n&quot;, doc.ID, doc.Content, doc.Score())
+&#125;
+</code></pre>
+<p>两个配置值得注意：<code>TopK: 5</code> 限制返回条数，避免把太多资料塞进 prompt；<code>NewApproximate</code> 表示走向量索引的近似检索，用少量精度换回检索速度。每条结果带 <code>Score()</code> 相似度分数，后续可以按分数过滤或重排。</p>
+<p>这个查询本身就能说明语义检索的价值：用户问”拆开后能退么”，库里的原文是”拆封后概不退货”，两边没有一个词完全相同，但语义几乎一致，照样高分命中。换成关键词匹配，这个例子直接失效。</p>
+<h3 id="拼回完整链路"><a href="#拼回完整链路" class="headerlink" title="拼回完整链路"></a>拼回完整链路</h3><p>把本章所有组件串起来，就是 ChatTemplate 一节那个客服模板的完整用法：</p>
+<pre><code class="text">离线入库:  Loader ──► Transformer ──► Indexer.Store(docs)
+
+在线问答:  用户问题 ──► Retriever.Retrieve(query) ──► docs(资料)
+                │
+                ▼
+       tpl.Format(&#123;&quot;content&quot;: 检索结果, &quot;question&quot;: 用户问题&#125;)
+                │
+                ▼
+       ChatModel.Generate ──► 回答
+</code></pre>
+<p>ChatTemplate 一节里的 <code>&#123;content&#125;</code> 变量，在实际系统里就是检索结果拼出来的；而 system 提示词里”只依据已知资料回答”的约束，也只有检索质量过关时才真正成立。组件各管一段，链路连起来才是 RAG。</p>
+<h2 id="Lambda：把业务函数变成节点"><a href="#Lambda：把业务函数变成节点" class="headerlink" title="Lambda：把业务函数变成节点"></a>Lambda：把业务函数变成节点</h2><p>组件各管一段，但组件之间总有缝隙。最典型的是 RAG 链路里”检索结果 → 模板变量”那一步：Retriever 返回 <code>[]*schema.Document</code>，而 ChatTemplate 的变量要的是一段拼好的文本。这个”文档列表进、字符串出”的逻辑不属于任何标准组件。</p>
+<p>Eino 把这类自定义逻辑也抽象成了组件——Lambda。它把一个普通 Go 函数包装成可编排的节点，让业务代码和框架组件以同一种方式出现在链路里：</p>
+<pre><code class="go">// 业务逻辑函数: []*schema.Document -&gt; string
+func formatDocuments(ctx context.Context, input []*schema.Document) (string, error) &#123;
+    var b strings.Builder
+    for i, doc := range input &#123;
+        _, _ = fmt.Fprintf(&amp;b, &quot;[%d] %s\n&quot;, i+1, doc.Content)
+    &#125;
+    return b.String(), nil
+&#125;
+
+func lambdaDemo(ctx context.Context) &#123;
+    // 把业务逻辑函数转成 lambda
+    formatDoc := compose.InvokableLambda(formatDocuments)
+
+    // 编排 lambda 节点, 类型参数声明链路的输入输出类型
+    chain := compose.NewChain[[]*schema.Document, string]()
+    chain.AppendLambda(formatDoc)
+
+    // Compile 校验相邻节点类型是否匹配, 返回可执行体
+    runable, err := chain.Compile(ctx)
+    if err != nil &#123;
+        log.Fatalf(&quot;compile failed, err:%v\n&quot;, err)
+    &#125;
+
+    // mock documents数据
+    docs := []*schema.Document&#123;
+        &#123;ID: &quot;doc-1&quot;, Content: &quot;Eino 框架是一个大模型应用开发框架&quot;&#125;,
+        &#123;ID: &quot;doc-2&quot;, Content: &quot;Lambda 可以将自定义的业务逻辑函数转为可编排的节点&quot;&#125;,
+    &#125;
+    result, err := runable.Invoke(ctx, docs)
+    if err != nil &#123;
+        log.Fatalf(&quot;invoke failed, err:%v\n&quot;, err)
+    &#125;
+    fmt.Printf(&quot;result:\n%v\n&quot;, result)
+&#125;
+</code></pre>
+<p>这段代码有三个值得注意的地方。</p>
+<p>第一，<strong>函数签名就是组件接口</strong>。<code>formatDocuments</code> 是个普通函数，不依赖任何框架类型；<code>InvokableLambda</code> 负责把它适配成节点。业务逻辑保持纯净，编排能力由框架提供。</p>
+<p>第二，<strong>类型在编译期检查</strong>。<code>NewChain[[]*schema.Document, string]()</code> 的类型参数声明了整条链的输入输出。<code>Compile</code> 时如果相邻节点的类型对不上——比如上一个节点的输出是 string，下一个却要 <code>[]*schema.Document</code>——直接编译报错，而不是运行到一半才炸。对经常在运行时才暴露类型问题的 LLM 应用来说，这个保证很值钱。</p>
+<p>第三，<strong>四种交互模式</strong>。按输入输出是否流式，Lambda 有四个构造函数：</p>
+<table>
+<thead>
+<tr>
+<th>构造函数</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>InvokableLambda</code></td>
+<td>类型化</td>
+<td>类型化</td>
+</tr>
+<tr>
+<td><code>StreamableLambda</code></td>
+<td>类型化</td>
+<td><code>*schema.StreamReader[O]</code></td>
+</tr>
+<tr>
+<td><code>CollectableLambda</code></td>
+<td>流式</td>
+<td>类型化</td>
+</tr>
+<tr>
+<td><code>TransformableLambda</code></td>
+<td>流式</td>
+<td>流式</td>
+</tr>
+</tbody></table>
+<p>按需实现其中一种即可，编排时框架会自动补齐其他模式之间的转换——这也是为什么编排里流式和非流式的节点能互相衔接。</p>
+<p>回到 RAG 链路。上一节流程图里”检索结果 → tpl.Format 的 content”这一步，在真实编排里就是一个 Lambda 节点：Retriever 接 <code>formatDocuments</code>，再接 ChatTemplate，整条链 Compile 成一个可执行体。组件负责能力，Lambda 负责缝隙，Chain 负责串起来。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>四个组件拼出了 LLM 应用的最小骨架：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>一句话职责</th>
+<th>对应上一章的手写结构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatModel</td>
+<td>发消息给模型，拿回响应</td>
+<td>Provider + SSE 解析</td>
+</tr>
+<tr>
+<td>ChatTemplate</td>
+<td>变量注入模板，生成消息列表</td>
+<td>prompt 字符串拼接</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>声明工具 + 执行模型的调用意图</td>
+<td>Tool Registry + callTool</td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>把文件、URL 等来源统一读成 Document</td>
+<td>手写 IO 读取</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>切分、加工文档，为检索做准备</td>
+<td>未实现</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>把文本转成向量</td>
+<td>未实现</td>
+</tr>
+<tr>
+<td>Indexer</td>
+<td>文档自动向量化后写入向量库</td>
+<td>未实现</td>
+</tr>
+<tr>
+<td>Retriever</td>
+<td>查询向量化，按相似度取 Top-K 文档</td>
+<td>未实现</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>自定义函数包装成可编排节点</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>每个组件都是一个小接口，单独可用，也能通过 Compose 编排成 Chain 或 Graph。理解组件的关键是理解它<strong>屏蔽了什么</strong>：ChatModel 屏蔽厂商协议，ChatTemplate 屏蔽消息构造，Tool 屏蔽意图解析和调度，Loader&#x2F;Transformer 屏蔽数据来源和切分策略，Embedding&#x2F;Indexer&#x2F;Retriever 屏蔽向量化和相似度检索，Lambda 屏蔽业务函数接入编排的适配成本。屏蔽掉的变化越多，上层应用越稳定。</p>
+<p>至此，从对话、工具到 RAG 检索的组件都过了一遍，Lambda 一节也顺带摸到了 Compose 的门——Chain、Append、Compile、Invoke。下一篇把编排展开：Graph、分支和流式拼接。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
