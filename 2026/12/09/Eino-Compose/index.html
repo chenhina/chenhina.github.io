@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Eino Compose | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Eino Compose</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/9
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ffa2c4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>用 Eino 的编排层把组件拼成应用：Chain 处理固定顺序，Graph 处理分支与状态，Workflow 处理多上游的字段汇聚，Compile 之后统一变成可执行体。</p>
+<span id="more"></span>
+
+<p>上一篇把组件讲完，结尾留了一个尾巴：组件各管一段，把它们串起来的黏合剂是 Compose。这篇展开这一层。</p>
+<p>一个完整的大模型应用，除了”调用哪个组件”，还要回答一批流程问题：节点按什么顺序执行？上游输出怎么变成下游输入？哪些步骤按条件走不同路径？哪些步骤可以并行？这些问题就是编排层要解决的。</p>
+<h2 id="编排的基础模型"><a href="#编排的基础模型" class="headerlink" title="编排的基础模型"></a>编排的基础模型</h2><p>Eino 用一组很小的概念表达流程：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node</td>
+<td>一个组件、Lambda 或子图</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>执行依赖和数据通道</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>运行时选择后继节点</td>
+</tr>
+<tr>
+<td>State</td>
+<td>单次运行内跨节点共享的状态</td>
+</tr>
+<tr>
+<td>Runnable</td>
+<td>Compile 之后得到的统一执行接口</td>
+</tr>
+</tbody></table>
+<p>不管用哪种编排 API，代码都遵循同一个三步节奏：</p>
+<pre><code class="text">声明节点 → 连接节点 → Compile → Invoke / Stream
+</code></pre>
+<p>第三步的 <code>Compile</code> 不只是构造对象。Eino 强调<strong>上下游类型对齐</strong>——前一个节点的输出类型必须能作为下一个节点的输入类型，这个检查在编译阶段完成。类型对不上的图，<code>Compile</code> 直接报错，把问题提前到装配期暴露，而不是跑到一半才炸。上一篇 Lambda 一节已经体会过这一点，这里是它在整个编排层的意义。</p>
+<h2 id="Chain：线性流水线"><a href="#Chain：线性流水线" class="headerlink" title="Chain：线性流水线"></a>Chain：线性流水线</h2><p>Chain 是最简单的编排：节点按追加顺序依次执行，数据沿链条单向流动。上一篇已经用它跑过 Lambda，这次拼一条完整的业务链——课程简介生成器：</p>
+<pre><code class="go">// 1. 准备节点
+chatModel, err := openai.NewChatModel(ctx, &amp;openai.ChatModelConfig&#123; /* ... */ &#125;)
+
+template := prompt.FromMessages(
+    schema.FString,
+    schema.SystemMessage(&quot;你是一名 AI 编程讲师, 回答要精确、简洁、适合初学者。&quot;),
+    schema.MessagesPlaceholder(&quot;history&quot;, true), // 可以不传
+    schema.UserMessage(&quot;请围绕“&#123;topic&#125;”为&#123;audience&#125;写一段课程导语。要求：&#123;requirements&#125;&quot;),
+)
+
+// 格式化大模型输出的 lambda 节点
+formatNode := compose.InvokableLambda(func(ctx context.Context, message *schema.Message) (string, error) &#123;
+    if message == nil || strings.TrimSpace(message.Content) == &quot;&quot; &#123;
+        return &quot;&quot;, fmt.Errorf(&quot;No message&quot;)
+    &#125;
+    return strings.TrimSpace(message.Content), nil
+&#125;)
+
+// 2. 创建 chain, 声明输入输出类型, 按顺序追加节点
+chain := compose.NewChain[map[string]any, string]()
+chain.AppendChatTemplate(template).
+    AppendChatModel(chatModel).
+    AppendLambda(formatNode)
+
+// 3. 编译
+runable, err := chain.Compile(ctx)
+
+// 4. 运行
+result, err := runable.Invoke(ctx, map[string]any&#123;
+    &quot;topic&quot;:        &quot;Eino框架开发大模型应用&quot;,
+    &quot;audience&quot;:     &quot;具备Go语言基础的开发者&quot;,
+    &quot;requirements&quot;: &quot;100字以内说明组件与编排的价值&quot;,
+&#125;)
+</code></pre>
+<p>沿着链条，数据类型在节点间依次变化：</p>
+<pre><code class="text">map[string]any
+    ↓ AppendChatTemplate   变量渲染成消息
+[]*schema.Message
+    ↓ AppendChatModel      模型生成回复
+*schema.Message
+    ↓ AppendLambda         取出并清洗文本
+string
+</code></pre>
+<p><code>NewChain[map[string]any, string]()</code> 的类型参数就是首尾两个类型，中间每一步是否对得上，交给 Compile 检查。链式追加的写法也不用声明节点 key 和边——<strong>Chain 本质上是 Graph 的简化封装</strong>，代价是只能表达固定顺序。路径明确的流程优先用 Chain，代码量最少；一旦需要分支或并行，就换成 Graph。</p>
+<h2 id="Graph：有向图"><a href="#Graph：有向图" class="headerlink" title="Graph：有向图"></a>Graph：有向图</h2><p>Graph 用”节点 + 边”表达流程，支持分支、并行和循环。上一篇 ToolsNode 一节画的那个工具调用流程，用 Graph 写出来就是三个节点一条线：</p>
+<pre><code class="go">graph := compose.NewGraph[map[string]any, []*schema.Message]()
+_ = graph.AddChatTemplateNode(&quot;template&quot;, chatTemplate)
+_ = graph.AddChatModelNode(&quot;chat_model&quot;, chatModel)
+_ = graph.AddToolsNode(&quot;tools&quot;, toolNode)
+
+_ = graph.AddEdge(compose.START, &quot;template&quot;)
+_ = graph.AddEdge(&quot;template&quot;, &quot;chat_model&quot;)
+_ = graph.AddEdge(&quot;chat_model&quot;, &quot;tools&quot;)
+_ = graph.AddEdge(&quot;tools&quot;, compose.END)
+
+runnable, err := graph.Compile(ctx)
+output, err := runnable.Invoke(ctx, map[string]any&#123;
+    &quot;user_query&quot;: &quot;我刚买的东西到哪了？订单号：awc-123456&quot;,
+&#125;)
+</code></pre>
+<p>和 Chain 相比有两个新东西：每个节点有 key，边要显式声明，起点和终点是保留节点 <code>compose.START</code> 和 <code>compose.END</code>。这个例子里模型通过 <code>BindForcedTools</code> 强制绑定了 <code>query_order</code> 工具——每次都必然发起工具调用，所以 linear 图就够用。如果要让模型自己决定”调工具还是直接回答”，就要加 Branch 和回边，或者直接用上一篇的 ADK。<strong>编排和 Agent 的分工在这里很清楚：确定性的步骤画进图，语义决策交给 Agent。</strong></p>
+<p>节点 API 是按组件类型一一对应的：<code>AddChatTemplateNode</code>、<code>AddChatModelNode</code>、<code>AddToolsNode</code>、<code>AddRetrieverNode</code>、<code>AddLambdaNode</code>、<code>AddGraphNode</code> 等，上一篇讲的每个组件都能上 图。</p>
+<h3 id="Branch：条件分支"><a href="#Branch：条件分支" class="headerlink" title="Branch：条件分支"></a>Branch：条件分支</h3><p>Branch 在运行时决定走哪条边。看一个电商场景：普通订单和 VIP 订单用不同的提示词生成通知。</p>
+<pre><code class="go">graph := compose.NewGraph[Order, *schema.Message]()
+// prepare_order: 计算折扣, 输出 map
+_ = graph.AddLambdaNode(&quot;prepare_order&quot;, compose.InvokableLambda(prepareOrder))
+// 两个模板节点, 分别面向普通订单和 VIP 订单
+_ = graph.AddChatTemplateNode(&quot;common_template&quot;, tpl)
+_ = graph.AddChatTemplateNode(&quot;vip_template&quot;, vipTpl)
+_ = graph.AddChatModelNode(&quot;chat_model&quot;, chatModel)
+
+_ = graph.AddEdge(compose.START, &quot;prepare_order&quot;)
+
+// 分支函数: 根据输入返回后继节点的 key
+judgeBranch := compose.NewGraphBranch(
+    func(ctx context.Context, input map[string]any) (endNode string, err error) &#123;
+        isVip, ok := input[&quot;is_vip&quot;].(bool)
+        if !ok &#123;
+            return &quot;&quot;, fmt.Errorf(&quot;invalid input in branch&quot;)
+        &#125;
+        if isVip &#123;
+            return &quot;vip_template&quot;, nil
+        &#125;
+        return &quot;common_template&quot;, nil
+    &#125;,
+    // 合法终点集合: branch 的返回值必须在这里声明过
+    map[string]bool&#123;
+        &quot;vip_template&quot;:    true,
+        &quot;common_template&quot;: true,
+    &#125;,
+)
+_ = graph.AddBranch(&quot;prepare_order&quot;, judgeBranch)
+
+_ = graph.AddEdge(&quot;common_template&quot;, &quot;chat_model&quot;)
+_ = graph.AddEdge(&quot;vip_template&quot;, &quot;chat_model&quot;)
+_ = graph.AddEdge(&quot;chat_model&quot;, compose.END)
+</code></pre>
+<p>拓扑长这样：</p>
+<pre><code class="text">                ┌─► vip_template ────┐
+START ─► prepare_order ──[branch]     ├─► chat_model ─► END
+                └─► common_template ──┘
+</code></pre>
+<p>Branch 函数的返回值是节点 key，第二个参数的 map 是”合法终点白名单”——返回没声明过的 key 会在 Compile 时被拦下。这样路由逻辑被约束在一个小函数里，图的其余部分保持静态可读。</p>
+<p>这个例子还演示了流式消费。编译后的 Runnable 可以直接以流的方式取结果，即使图的中间节点都走 <code>Invoke</code> 语义：</p>
+<pre><code class="go">output, err := runnable.Stream(ctx, order)
+defer output.Close()
+for &#123;
+    chunk, err := output.Recv()
+    if errors.Is(err, io.EOF) &#123;
+        break
+    &#125;
+    fmt.Print(chunk.Content)
+&#125;
+</code></pre>
+<h3 id="State：跨节点共享状态"><a href="#State：跨节点共享状态" class="headerlink" title="State：跨节点共享状态"></a>State：跨节点共享状态</h3><p>边传递的是”主流数据”——上一个节点的输出就是下一个节点的输入。但很多场景里有跨节点的共享上下文：用户身份、中间草稿、循环计数。这些塞进主流数据会让节点签名变得难看，Graph 提供了 State。</p>
+<p>一个”写草稿 → 编辑修订”的两段式写作流水线：</p>
+<pre><code class="go">type WritingState struct &#123;
+    Topic         string
+    Audience      string
+    Draft         string // draft_model 的产出
+    Final         string // revise_model 的产出
+    RevisionCount int
+&#125;
+
+graph := compose.NewGraph[map[string]any, *schema.Message](
+    // 每次调用创建独立的 State, 避免请求间相互污染
+    compose.WithGenLocalState(func(ctx context.Context) (state *WritingState) &#123;
+        return &amp;WritingState&#123;&#125;
+    &#125;))
+</code></pre>
+<p>State 的读写有三种姿势。第一种，节点边界的钩子——<code>WithStatePreHandler</code> 在节点执行前读写，<code>WithStatePostHandler</code> 在节点执行后读写：</p>
+<pre><code class="go">// draft_prompt 节点执行前: 校验输入并保存到 State
+storeRequest := func(ctx context.Context, in map[string]any, state *WritingState) (map[string]any, error) &#123;
+    topic, _ := in[&quot;topic&quot;].(string)
+    audience, _ := in[&quot;audience&quot;].(string)
+    if strings.TrimSpace(topic) == &quot;&quot; || strings.TrimSpace(audience) == &quot;&quot; &#123;
+        return nil, fmt.Errorf(&quot;topic和audience不能为空&quot;)
+    &#125;
+    state.Topic = topic
+    state.Audience = audience
+    return in, nil
+&#125;
+_ = graph.AddChatTemplateNode(&quot;draft_prompt&quot;, draftTemplate,
+    compose.WithStatePreHandler(storeRequest))
+
+// draft_model 节点执行后: 把草稿存入 State
+storeDraft := func(ctx context.Context, output *schema.Message, state *WritingState) (*schema.Message, error) &#123;
+    if output == nil || strings.TrimSpace(output.Content) == &quot;&quot; &#123;
+        return nil, fmt.Errorf(&quot;草稿模型返回空消息&quot;)
+    &#125;
+    state.Draft = output.Content
+    return output, nil
+&#125;
+_ = graph.AddChatModelNode(&quot;draft_model&quot;, chatModel,
+    compose.WithStatePostHandler(storeDraft))
+</code></pre>
+<p>注意钩子函数的形态：组件本身（模板、模型）对 State 一无所知，状态的读写发生在组件外部的 handler 里。<strong>组件保持状态无关，才能在不同图里复用。</strong></p>
+<p>第二种，节点内部的 <code>compose.ProcessState</code>——Lambda 里直接读写：</p>
+<pre><code class="go">// prepare_revise: 从 State 拼出二次编辑需要的变量, 并计数
+prepareRevise := func(ctx context.Context, input *schema.Message) (map[string]any, error) &#123;
+    var res map[string]any
+    err = compose.ProcessState(ctx, func(ctx context.Context, state *WritingState) error &#123;
+        state.RevisionCount++
+        res = map[string]any&#123;
+            &quot;topic&quot;:    state.Topic,
+            &quot;audience&quot;: state.Audience,
+            &quot;draft&quot;:    state.Draft,
+        &#125;
+        return nil
+    &#125;)
+    if err != nil &#123;
+        return nil, err
+    &#125;
+    return res, nil
+&#125;
+_ = graph.AddLambdaNode(&quot;prepare_revise&quot;, compose.InvokableLambda(prepareRevise))
+</code></pre>
+<p>整个流程的信息流：</p>
+<pre><code class="text">输入 ──► draft_prompt ──► draft_model ──► prepare_revise ──► revise_prompt ──► revise_model ──► END
+          │保存请求到State  │保存草稿到State  │读State,计数      │                  │保存最终稿到State
+</code></pre>
+<p>最后 <code>revise_model</code> 的输出就是主流数据的终点，State 只是默默记录了全过程——收尾节点可以再通过 <code>ProcessState</code> 检查完整的执行轨迹。</p>
+<p>主流数据走边、共享上下文走 State，这个分工是 Graph 设计的核心：**边上的数据是”这一步的产物”，State 是”这一轮运行的背景”**。适合放 State 的东西是请求级的中间上下文、计数器和路由标记；跨会话的数据应该进持久化存储，不要借用 State。</p>
+<h2 id="Workflow：字段级映射"><a href="#Workflow：字段级映射" class="headerlink" title="Workflow：字段级映射"></a>Workflow：字段级映射</h2><p>Graph 有一条硬约束：相邻节点整值传递、类型对齐。多数情况这是优点，但有一类场景会很别扭——<strong>多个上游节点的输出，各取一部分，拼成一个下游节点的输入</strong>。用 Graph 写，中间得垫一个手工拼 map 的 Lambda。</p>
+<p>Workflow 把控制流和数据流分开表达，节点连线只声明”谁完成后谁能跑”，数据怎么取、取哪个字段，用 <code>AddInput</code> 显式映射。一个旅行规划流程：行李顾问和行程顾问两个模型<strong>并行</strong>跑，最后汇总成一份计划。</p>
+<pre><code class="go">workflow := compose.NewWorkflow[TripRequest, *schema.Message]()
+
+// 两个提示词节点同时从 START 取数, 各取所需字段
+workflow.AddChatTemplateNode(&quot;packing_prompt&quot;, packingTemplate).
+    AddInput(compose.START, compose.MapFields(&quot;Destination&quot;, &quot;destination&quot;))
+
+workflow.AddChatTemplateNode(&quot;schedule_prompt&quot;, scheduleTemplate).
+    AddInput(
+        compose.START,
+        compose.MapFields(&quot;Destination&quot;, &quot;destination&quot;),
+        compose.MapFields(&quot;Days&quot;, &quot;days&quot;),
+    )
+
+workflow.AddChatModelNode(&quot;packing_model&quot;, chatModel).AddInput(&quot;packing_prompt&quot;)
+workflow.AddChatModelNode(&quot;schedule_model&quot;, chatModel).AddInput(&quot;schedule_prompt&quot;)
+
+// 汇聚: 从两个模型的消息里各取 Content 字段, 映射成汇总模板的两个变量
+workflow.AddChatTemplateNode(&quot;summary_prompt&quot;, summaryTemplate).
+    AddInput(&quot;packing_model&quot;, compose.MapFields(&quot;Content&quot;, &quot;packing_advice&quot;)).
+    AddInput(&quot;schedule_model&quot;, compose.MapFields(&quot;Content&quot;, &quot;schedule_advice&quot;))
+
+workflow.AddChatModelNode(&quot;summary_model&quot;, chatModel).AddInput(&quot;summary_prompt&quot;)
+workflow.End().AddInput(&quot;summary_model&quot;)
+
+runnable, err := workflow.Compile(ctx)
+answer, err := runnable.Invoke(ctx, TripRequest&#123;Destination: &quot;上海&quot;, Days: 5&#125;)
+</code></pre>
+<p>拓扑结构：</p>
+<pre><code class="text">                     ┌─► packing_prompt ─► packing_model ──┐
+START(TripRequest) ──┤                                     ├─► summary_prompt ─► summary_model ─► END
+                     └─► schedule_prompt ─► schedule_model ┘
+</code></pre>
+<p><code>MapFields(源字段, 目标字段)</code> 是映射的核心：从上游值里取一个字段，写进下游输入的对应位置。开头的两个 <code>AddInput(compose.START, ...)</code> 让两个模板节点各自只拿自己需要的字段——<code>packing_prompt</code> 不要 <code>Days</code>，<code>schedule_prompt</code> 两个都要；结尾的 <code>summary_prompt</code> 从两条模型消息里各取 <code>Content</code>，对应模板里的 <code>&#123;packing_advice&#125;</code> 和 <code>&#123;schedule_advice&#125;</code>。两个模型节点没有相互依赖，框架会并行执行，最后在 <code>summary_prompt</code> 处汇聚等待。</p>
+<p>映射支持 struct、map 和嵌套字段。对照一下：同样这个流程用 Graph 写，<code>summary_prompt</code> 前面必须手写一个 Lambda 把两条消息拼成 <code>map[string]any</code>——节点多了之后，这类胶水 Lambda 会越积越多。<strong>节点多、输入结构复杂时用 Workflow，它把”数据怎么流”从代码里挪到了声明里。</strong></p>
+<h2 id="Runnable：编译后的统一执行接口"><a href="#Runnable：编译后的统一执行接口" class="headerlink" title="Runnable：编译后的统一执行接口"></a>Runnable：编译后的统一执行接口</h2><p>Chain、Graph、Workflow 风格不同，<code>Compile</code> 之后都变成同一种东西：<code>Runnable</code>。它统一提供四种调用范式：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Invoke</code></td>
+<td>完整 I</td>
+<td>完整 O</td>
+</tr>
+<tr>
+<td><code>Stream</code></td>
+<td>完整 I</td>
+<td><code>StreamReader[O]</code></td>
+</tr>
+<tr>
+<td><code>Collect</code></td>
+<td>流式输入</td>
+<td>完整 O</td>
+</tr>
+<tr>
+<td><code>Transform</code></td>
+<td>流式输入</td>
+<td><code>StreamReader[O]</code></td>
+</tr>
+</tbody></table>
+<p>这套设计的关键在于<strong>自动转换</strong>：节点按业务语义实现其中一种即可，编排引擎负责补齐其余模式——完整值包装成单 chunk 流（Auto Box）、多个 chunk 拼回完整值（Auto Concat）、同一条流复制给多个下游（Auto Copy）、多路上游流合并（Auto Merge）。</p>
+<p>这就是为什么 branch 例子里的图，中间节点都是完整值语义，外层却可以直接 <code>runnable.Stream</code> 消费：链路里的 ChatModel 以流式生成，框架自动拼接传递，首字延迟保留下来了。反过来，如果流式模型后面接一个只接受完整值的节点，框架会先 Concat 再往下走——流式优势在那个节点结束。设计链路时值得标出这些 Concat 边界，它们决定了用户看到首字的时刻。</p>
+<p>还有一层保障在 <code>Compile</code>：除了类型对齐，Graph 还会做拓扑检查。声明了节点忘了连线、边的终点不存在、Branch 返回了白名单之外的 key，都在这一步报错。<strong>编排代码的正确性尽量前移到装配期，运行时只处理真正的业务错误。</strong></p>
+<h2 id="Chain、Graph、Workflow-怎么选"><a href="#Chain、Graph、Workflow-怎么选" class="headerlink" title="Chain、Graph、Workflow 怎么选"></a>Chain、Graph、Workflow 怎么选</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>选择</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定顺序 A → B → C</td>
+<td>Chain</td>
+<td>最少代码，无需声明节点和边</td>
+</tr>
+<tr>
+<td>条件路由、并行、循环</td>
+<td>Graph</td>
+<td>分支和回边表达控制流</td>
+</tr>
+<tr>
+<td>节点间需要共享中间上下文</td>
+<td>Graph + State</td>
+<td>Pre&#x2F;PostHandler 集中管理</td>
+</tr>
+<tr>
+<td>多上游输出按字段汇聚</td>
+<td>Workflow</td>
+<td>声明式映射，省掉胶水 Lambda</td>
+</tr>
+<tr>
+<td>下一步取决于模型判断</td>
+<td>ADK Agent</td>
+<td>把决策交给模型（上一篇）</td>
+</tr>
+</tbody></table>
+<p>最后一条边界值得再强调一次：<strong>确定性步骤优先交给编排，语义决策交给 Agent</strong>。常见生产架构是外层 Agent 负责选择能力，内层 Graph&#x2F;Workflow 负责可靠执行——Agent 决定”要查订单”，查订单的流水线本身是一张测试过的静态图。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><table>
+<thead>
+<tr>
+<th>编排 API</th>
+<th>表达能力</th>
+<th>关键类型&#x2F;方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chain</td>
+<td>线性流水线</td>
+<td><code>NewChain[I, O]</code> + <code>AppendXxx</code></td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>分支、并行、循环、状态</td>
+<td><code>NewGraph[I, O]</code> + <code>AddXxxNode</code> + <code>AddEdge</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>运行时路由</td>
+<td><code>NewGraphBranch</code> + 终点白名单</td>
+</tr>
+<tr>
+<td>State</td>
+<td>单次运行的共享上下文</td>
+<td><code>WithGenLocalState</code> + Pre&#x2F;PostHandler + <code>ProcessState</code></td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>控制流与数据流分离，字段映射</td>
+<td><code>NewWorkflow[I, O]</code> + <code>AddInput</code> + <code>MapFields</code></td>
+</tr>
+<tr>
+<td>Runnable</td>
+<td>编译后的统一执行接口</td>
+<td>Invoke &#x2F; Stream &#x2F; Collect &#x2F; Transform</td>
+</tr>
+</tbody></table>
+<p>对照前几章手写的代码，这一层抽象的价值一目了然：Agent 内核一章手写的分支判断和状态传递，分散在循环代码里；现在 Branch 是一个函数加一张白名单，State 是一组类型化的 handler。结构越标准，越容易被 Compile 检查、被 Callback 观测、被 Eino Dev 调试。</p>
+<p>组件 + 编排两层合起来，已经能搭出确定性的大模型应用。剩下的高层封装是 Flow（ReAct Agent、MultiQuery Retriever 这类现成模式）和已经讲过的 ADK，后面遇到具体场景再展开。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
