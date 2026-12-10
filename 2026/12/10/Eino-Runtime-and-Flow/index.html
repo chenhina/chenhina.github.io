@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Eino Runtime and Flow | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Eino Runtime and Flow</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/10
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #03a9f4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>编排的运行时控制：Callback 观察执行过程，CallOption 做请求级覆盖，Interrupt 与 Checkpoint 支持暂停恢复；再往上，Flow 把 ReAct Agent 和多 Agent 这类现成模式封装成直接可调用的实现。</p>
+<span id="more"></span>
+
+<p>上一篇把组件拼成了 Chain、Graph 和 Workflow，结尾留了一句”编排之上还有 Flow”。这篇补齐两块：一是图的<strong>运行时控制</strong>——怎么观察一张图的执行（Callback）、怎么在调用时改变它的行为（CallOption）、怎么让它中途暂停再恢复（Interrupt 与 Checkpoint）；二是<strong>Flow 集成</strong>——编排之上封装好的现成模式。</p>
+<h2 id="Callback：观察执行过程"><a href="#Callback：观察执行过程" class="headerlink" title="Callback：观察执行过程"></a>Callback：观察执行过程</h2><p>应用上线之后，第一问题是”看不见”。哪次调用慢了、token 花在哪、哪个节点出了错，这些横切关注点不该写进每个节点里。Eino 的 Callback 机制在组件和节点执行的固定时机触发用户注册的 Handler，把执行过程暴露出来。</p>
+<p>共有五个触发时机：</p>
+<table>
+<thead>
+<tr>
+<th>时机</th>
+<th>触发条件</th>
+<th>可观察内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OnStart</code></td>
+<td>非流式输入准备完成</td>
+<td>输入、组件信息</td>
+</tr>
+<tr>
+<td><code>OnEnd</code></td>
+<td>非流式调用成功完成</td>
+<td>输出、Token 用量</td>
+</tr>
+<tr>
+<td><code>OnError</code></td>
+<td>调用失败</td>
+<td>错误、失败节点</td>
+</tr>
+<tr>
+<td><code>OnStartWithStreamInput</code></td>
+<td>组件接收到流式输入</td>
+<td>输入流分片</td>
+</tr>
+<tr>
+<td><code>OnEndWithStreamOutput</code></td>
+<td>组件返回流式输出</td>
+<td>输出流分片</td>
+</tr>
+</tbody></table>
+<p>触发哪一对取决于节点以流式还是非流式方式执行。每个 Handler 方法都会收到 <code>*callbacks.RunInfo</code>，包含三个字段：<code>Name</code> 是业务名（图里的节点名，用 <code>WithNodeName</code> 设置）、<code>Type</code> 是具体实现类型（如 OpenAI）、<code>Component</code> 是抽象类型（如 ChatModel）。靠这三个字段就能把事件对回到具体节点。</p>
+<h3 id="两种-Handler-写法"><a href="#两种-Handler-写法" class="headerlink" title="两种 Handler 写法"></a>两种 Handler 写法</h3><p>Handler 是一个五方法的接口，但通常不直接实现接口，而是用框架提供的两种构建方式。以一条”校验输入 → 生成消息 → 调用模型”的链为例，同时演示两种：</p>
+<pre><code class="go">// 写法一: HandlerBuilder —— 输入输出类型不固定的场景 (Chain、Lambda)
+commonHandler := callbacks.NewHandlerBuilder().
+    OnStartFn(func(ctx context.Context, info *callbacks.RunInfo, input callbacks.CallbackInput) context.Context &#123;
+        return observer.OnStart(ctx, info, fmt.Sprintf(&quot;input=%T&quot;, input))
+    &#125;).
+    OnEndFn(func(ctx context.Context, info *callbacks.RunInfo, output callbacks.CallbackOutput) context.Context &#123;
+        return observer.OnEnd(ctx, info, fmt.Sprintf(&quot;output=%T&quot;, output))
+    &#125;).
+    OnErrorFn(func(ctx context.Context, info *callbacks.RunInfo, err error) context.Context &#123;
+        return observer.OnError(ctx, info, err)
+    &#125;).Build()
+
+// 写法二: 类型化 Helper —— Prompt、ChatModel 提供类型安全的回调参数
+promptHandler := &amp;callbacksHelper.PromptCallbackHandler&#123;
+    OnStart: func(ctx context.Context, info *callbacks.RunInfo, input *prompt.CallbackInput) context.Context &#123;
+        return observer.OnStart(ctx, info, fmt.Sprintf(&quot;variables=%d&quot;, len(input.Variables)))
+    &#125;,
+    // OnEnd / OnError 同理
+&#125;
+
+modelHandler := &amp;callbacksHelper.ModelCallbackHandler&#123;
+    OnEnd: func(ctx context.Context, info *callbacks.RunInfo, output *model.CallbackOutput) context.Context &#123;
+        if output.TokenUsage != nil &#123;
+            detail := fmt.Sprintf(&quot;prompt_token=%d completion_token=%d&quot;,
+                output.TokenUsage.PromptTokens, output.TokenUsage.CompletionTokens)
+            return observer.OnEnd(ctx, info, detail)
+        &#125;
+        return observer.OnEnd(ctx, info, &quot;token_usage=unknown&quot;)
+    &#125;,
+&#125;
+
+// 组合成一个 Handler: 按组件类型分发到对应的子 Handler
+handler := callbacksHelper.NewHandlerHelper().
+    Chain(commonHandler).
+    Lambda(commonHandler).
+    Prompt(promptHandler).
+    ChatModel(modelHandler).
+    Handler()
+</code></pre>
+<p>类型化写法的价值在 <code>model.CallbackOutput</code>：<code>TokenUsage</code> 直接给出 prompt&#x2F;completion token 数，不用自己解析响应。Chain 和 Lambda 的输入输出是 <code>any</code>，HandlerBuilder 里只能拿到类型信息——如果需要具体内容，得自己做类型断言。</p>
+<p>注册方式是在调用时传入：</p>
+<pre><code class="go">callbackOption := compose.WithCallbacks(handler)
+answer, err := runnable.Invoke(ctx, input, callbackOption)
+</code></pre>
+<p><code>WithCallbacks</code> 是一种 CallOption（下一节的主角），作用于本次调用的全部节点；全局埋点则用 <code>callbacks.AppendGlobalHandlers(handler)</code> 在服务启动时注册一次。</p>
+<p>跑起来之后，每个节点的开始和结束都能观察到（示意输出）：</p>
+<pre><code class="text">01 [OnStart] component=Lambda        name=&quot;校验课程输入&quot; type=&quot;InvokableLambda&quot; input=map[string]any
+02 [OnStart] component=ChatTemplate  name=&quot;生成模型消息&quot; type=&quot;FString&quot; variables=1
+03 [OnStart] component=ChatModel     name=&quot;生成课程介绍&quot; type=&quot;OpenAI&quot; messages=2 tools=0
+04 [OnEnd]   component=ChatModel     name=&quot;生成课程介绍&quot; elapsed=2.413s prompt_token=41 completion_token=388
+</code></pre>
+<p>错误路径同样有事件：节点返回 error 时收到 <code>OnError</code>，业务层拿到的错误不变——Callback 只观察，不改变行为。这也是使用边界：<strong>日志、追踪、统计放 Callback；数据转换、路由判断、重试策略放节点和分支里。</strong></p>
+<p>另一个实现细节藏在 Observer 里：<code>OnStart</code> 往 context 塞了一个开始时间，<code>OnEnd</code> 从 context 取出来算耗时。context 在同一 Handler 的时机之间传递信息是框架约定——但<strong>不要用 context 在不同 Handler 之间传值</strong>，多个 Handler 的触发顺序没有保证。</p>
+<h2 id="CallOption：请求级配置"><a href="#CallOption：请求级配置" class="headerlink" title="CallOption：请求级配置"></a>CallOption：请求级配置</h2><p>组件的 Config 是实例级的：<code>NewChatModel</code> 时传的配置活在整个实例生命周期里。可有些参数只想影响”这一次调用”——比如同一个图里，草稿模型要发散（temperature 0.9），润色模型要严谨（temperature 0.1）。改 Config 就得拆成两个模型实例；CallOption 在调用入口注入，图本身不动。</p>
+<p>按作用范围分三种用法：</p>
+<pre><code class="go">// 1. 按组件类型分发: 图内全部 ChatModel 节点都生效
+globalModelOption := compose.WithChatModelOption(
+    model.WithTemperature(0.2),
+    model.WithMaxTokens(180),
+)
+
+// 2. 精确到单个节点
+draftOption := compose.WithChatModelOption(
+    model.WithTemperature(0.9),  // 草稿要发散
+    model.WithMaxTokens(220),
+).DesignateNode(&quot;draft_model&quot;)
+
+polishOption := compose.WithChatModelOption(
+    model.WithTemperature(0.1),  // 润色要严谨
+    model.WithMaxTokens(160),
+).DesignateNode(&quot;polish_model&quot;)
+
+// 3. 嵌套图: 用节点路径定位到子图内部
+opt := compose.WithChatModelOption(/* ... */).
+    DesignateNodeWithPath(compose.NewNodePath(&quot;rag_subgraph&quot;, &quot;rerank_model&quot;))
+
+answer, err := runnable.Invoke(ctx, request,
+    compose.WithCallbacks(observer), draftOption, polishOption)
+</code></pre>
+<p>上一节的 <code>WithCallbacks</code>、后面 Interrupt 一节的 <code>WithCheckPointID</code>、限制图运行步数的运行时选项，都走同一个 CallOption 通道。**CallOption 的价值在于”不为每次参数变化重建整张图”**——图是编译产物，应该像代码一样稳定，参数像请求一样灵活。</p>
+<p>优先级规则也符合直觉：节点 Config 给默认值，CallOption 做本次覆盖，<code>DesignateNode</code> 指定的优先于按类型分发的。</p>
+<h2 id="Interrupt-与-Checkpoint：暂停与恢复"><a href="#Interrupt-与-Checkpoint：暂停与恢复" class="headerlink" title="Interrupt 与 Checkpoint：暂停与恢复"></a>Interrupt 与 Checkpoint：暂停与恢复</h2><p>有些流程必须中途停下来等人：内容发布前要人工审核，高风险工具调用前要审批。审核可能需要几分钟甚至几小时，HTTP 请求早就结束了，进程都可能重启。Interrupt 与 Checkpoint 解决的就是这个问题：<strong>在指定节点暂停，把执行现场存下来，之后从断点继续。</strong></p>
+<p>一次”课程文案发布审核”流程的两次运行：</p>
+<pre><code class="text">第一次运行:
+input ──► draft_prompt ──► draft_model ──► human_review ──[Interrupt]
+                                              │
+                                        CheckpointStore(保存现场)
+
+第二次运行:
+审核意见 ──► ResumeWithData ──► CheckpointStore ──► human_review ──► final_prompt ──► final_model ──► END
+                                                   (从现场恢复，上游节点不重跑)
+</code></pre>
+<h3 id="中断侧：节点返回-Interrupt"><a href="#中断侧：节点返回-Interrupt" class="headerlink" title="中断侧：节点返回 Interrupt"></a>中断侧：节点返回 Interrupt</h3><p>先准备三类数据，各自承担不同职责：</p>
+<pre><code class="go">// ReviewRequest 通过 InterruptInfo 暴露给调用方, 用于渲染审核界面
+type ReviewRequest struct &#123;
+    Title string
+    Draft string
+&#125;
+
+// ReviewState 是恢复时仍然需要的局部状态, 会写入 Checkpoint
+type ReviewState struct &#123;
+    Draft string
+&#125;
+
+// ReviewDecision 是调用方恢复时传入的审核结果
+type ReviewDecision struct &#123;
+    Approved bool
+    Feedback string
+&#125;
+
+// 自定义类型要进 Checkpoint, 用稳定的名称注册序列化
+func init() &#123;
+    schema.RegisterName[*ReviewRequest](&quot;course_review_request_v1&quot;)
+    schema.RegisterName[*ReviewState](&quot;course_review_state_v1&quot;)
+    schema.RegisterName[*ReviewDecision](&quot;course_review_decision_v1&quot;)
+&#125;
+</code></pre>
+<p><code>RegisterName</code> 的 key 必须永久稳定——它嵌入了类型信息，Checkpoint 反序列化时靠它还原类型，改名会导致旧 Checkpoint 无法恢复。</p>
+<p>审核节点是中断的发生地。第一次执行时把草稿交给人工并中断；恢复执行时从 Checkpoint 读回草稿、从恢复上下文读回审核意见：</p>
+<pre><code class="go">humanReview := compose.InvokableLambda(
+    func(ctx context.Context, draft *schema.Message) (map[string]any, error) &#123;
+        // 恢复场景: 节点会被重跑, 先判断是不是从 Interrupt 恢复来的
+        wasInterrupted, hasState, savedState := compose.GetInterruptState[*ReviewState](ctx)
+        if !wasInterrupted &#123;
+            // 第一次执行: 把草稿交出去, 同时保存状态, 然后中断
+            return nil, compose.StatefulInterrupt(ctx,
+                &amp;ReviewRequest&#123;Title: &quot;课程文案发布审核&quot;, Draft: draft.Content&#125;,
+                &amp;ReviewState&#123;Draft: draft.Content&#125;)
+        &#125;
+
+        // 恢复场景: 读取人工提交的决定
+        isResumeTarget, hasData, decision := compose.GetResumeContext[*ReviewDecision](ctx)
+        if !isResumeTarget &#123;
+            // 并行场景可能只恢复了其他中断点, 本节点继续保持暂停
+            return nil, compose.StatefulInterrupt(ctx,
+                &amp;ReviewRequest&#123;Title: &quot;课程文案发布审核&quot;, Draft: savedState.Draft&#125;,
+                savedState)
+        &#125;
+
+        instruction := &quot;审核已通过，请保留原意并完成最终校对。&quot;
+        if !decision.Approved &#123;
+            instruction = &quot;审核暂未通过，请根据以下意见修改：&quot; + decision.Feedback
+        &#125;
+        return map[string]any&#123;
+            &quot;draft&quot;:              savedState.Draft,
+            &quot;review_instruction&quot;: instruction,
+        &#125;, nil
+    &#125;)
+</code></pre>
+<p><code>StatefulInterrupt</code> 的两个参数分工明确：<code>info</code> 给人看（渲染审核界面），<code>state</code> 给机器看（写入 Checkpoint，恢复时用）。它通过返回 error 的方式触发中断，调用方从错误里拿到现场。</p>
+<h3 id="恢复侧：从-Checkpoint-继续"><a href="#恢复侧：从-Checkpoint-继续" class="headerlink" title="恢复侧：从 Checkpoint 继续"></a>恢复侧：从 Checkpoint 继续</h3><p>存储只需实现一个 KV 接口，编译时绑定，调用时指定 ID：</p>
+<pre><code class="go">// CheckPointStore 只需要 Get/Set
+type memoryCheckpointStore struct &#123;
+    mu   sync.RWMutex
+    data map[string][]byte
+&#125;
+func (s *memoryCheckpointStore) Get(_ context.Context, id string) ([]byte, bool, error) &#123; /* ... */ &#125;
+func (s *memoryCheckpointStore) Set(_ context.Context, id string, data []byte) error    &#123; /* ... */ &#125;
+
+// 编译时绑定存储
+runnable, err := graph.Compile(ctx,
+    compose.WithCheckPointStore(checkpointStore))
+
+// 调用时指定本次可恢复任务的 ID
+checkpointID := &quot;course-publish-demo-001&quot; // 生产环境用 UUID 或审批单 ID
+callOptions := []compose.Option&#123;
+    compose.WithCheckPointID(checkpointID),
+    compose.WithCallbacks(modelObserver),
+&#125;
+</code></pre>
+<p>调用方侧的两步：</p>
+<pre><code class="go">// 第一次运行: 会以中断错误返回, 从中提取现场
+_, invokeErr := runnable.Invoke(ctx, PublishRequest&#123; /* ... */ &#125;, callOptions...)
+interruptInfo, interrupted := compose.ExtractInterruptInfo(invokeErr)
+if !interrupted &#123;
+    return fmt.Errorf(&quot;没有触发预期的 Interrupt&quot;)
+&#125;
+// interruptInfo.InterruptContexts 里每个中断点有 ID、地址和 Info
+reviewRequest := interruptInfo.InterruptContexts[0].Info.(*ReviewRequest)
+fmt.Println(reviewRequest.Draft) // 渲染给审核员
+
+// ……审核员提交意见后(可能是另一条 HTTP 请求、另一个进程)……
+
+// 第二次运行: 把审核结果放进恢复上下文, 重新 Invoke 同一个 Runnable
+resumeCtx := compose.ResumeWithData(ctx, interruptContext.ID, decision)
+answer, err := runnable.Invoke(resumeCtx, PublishRequest&#123;&#125;, callOptions...)
+</code></pre>
+<p>三个值得注意的点：恢复时<strong>重新传入的是零值输入，框架不会用新输入替换 Checkpoint 里的原执行现场</strong>；已经完成的节点不会重跑；审核意见通过 <code>ResumeWithData</code> 进入恢复上下文，由 <code>GetResumeContext</code> 在节点里取回。</p>
+<p>这套机制的价值取决于存储：demo 里的内存 store 只在进程内有效，生产换 Redis 或数据库，审核就能跨越进程重启、跨越几个小时的真实等待。</p>
+<h2 id="Flow：编排之上的现成模式"><a href="#Flow：编排之上的现成模式" class="headerlink" title="Flow：编排之上的现成模式"></a>Flow：编排之上的现成模式</h2><p>组件层解决接口统一，Compose 解决任意连接。再往上，有些组合模式反复出现——ReAct 循环、多 Agent 协作、多路检索融合——每次手写一张图既繁琐又容易错。Eino 的 Flow 层把这些模式封装成可直接调用的实现，内部通常就是一张编排好的图，对外的接口简单得多。Flow 接入更大的编排有三种方式：实现了组件接口的（如 MultiQuery Retriever）直接当组件用；ReAct Agent 和 Host Multi-Agent 这类图形态的用 <code>ExportGraph</code> 导出成子图；其余的包装成 Lambda 兜底。</p>
+<h3 id="ReAct-Agent"><a href="#ReAct-Agent" class="headerlink" title="ReAct Agent"></a>ReAct Agent</h3><p>Agent Core 一章手写过 ReAct&#x2F;Function Calling 循环，ADK 章节用过 <code>ChatModelAgent</code>。Flow 层提供了第三个入口：<code>react.NewAgent</code>，内部是一张”ChatModel + ToolsNode + 条件分支”的图：</p>
+<pre><code class="text">              ┌─ 有 ToolCall ──► tools_node ──┐
+START ─► chat_model ─[branch]                 │
+              └─ 无 ToolCall ──► END          └─► 回到 chat_model（循环）
+</code></pre>
+<p>校园课程助手的例子，两个工具、最多十步：</p>
+<pre><code class="go">agent, err := react.NewAgent(ctx, &amp;react.AgentConfig&#123;
+    ToolCallingModel: chatModel, // 需要支持 Function Calling 的模型
+    ToolsConfig: compose.ToolsNodeConfig&#123;
+        Tools: []tool.BaseTool&#123;courseTool, routeTool&#125;, // 工具定义自动绑定给模型
+    &#125;,
+    // 每次调用模型前注入 system prompt
+    MessageModifier: func(ctx context.Context, input []*schema.Message) []*schema.Message &#123;
+        messages := make([]*schema.Message, 0, len(input)+1)
+        messages = append(messages, schema.SystemMessage(
+            &quot;你是一个校园课程助手。课程信息必需要调用 query_course 工具查询；生成路线必须调用 query_route 工具&quot; +
+                &quot;当路程终点依赖课程查询的结果时 先查询课程,再使用返回的教室查询路线。只依赖工具结果回答。&quot;))
+        return append(messages, input...)
+    &#125;,
+    StreamToolCallChecker: hasStreamToolCall,
+    MaxStep:               10, // 循环步数上限
+&#125;)
+</code></pre>
+<p><code>MessageModifier</code> 每次模型调用前都会执行，但它改的是消息的<strong>副本</strong>，不影响 Agent 状态——所以 system prompt 每轮都会重新注入，历史却不会被污染。如果需要持久性地改写历史（比如上下文压缩），用 <code>MessageRewriter</code>，它的修改会写回状态、影响后续所有轮次。</p>
+<p>query :&#x3D; “Eino框架项目实战课程什么时候上？教室在哪？请告诉我从图书馆到教室怎么走？”<br>output, err :&#x3D; agent.Stream(ctx, []*schema.Message{schema.UserMessage(query)})</p>
+<pre><code>
+这个问题需要两轮工具调用：先查课程拿到教室，再以教室为目的地查路线——工具描述里写清了&quot;目的地可以来自课程查询结果&quot;，模型自己完成了这个依赖编排。循环何时结束由分支决定：模型回复里没有 `ToolCalls` 就是最终答案。
+
+`StreamToolCallChecker` 值得单独说。流式模式下，框架需要在流里判断&quot;这次输出是工具调用还是最终回答&quot;。默认策略只看第一个非空 chunk，但有些模型会先输出一句开场白，再在后续 chunk 里发出工具调用——默认策略会把这种情形误判成普通回答。自定义 checker 把整个流翻一遍：
+
+```go
+func hasStreamToolCall(_ context.Context, output *schema.StreamReader[*schema.Message]) (bool, error) &#123;
+    defer output.Close()
+    for &#123;
+        message, err := output.Recv()
+        if errors.Is(err, io.EOF) &#123;
+            return false, nil // 整条流都没有 ToolCalls
+        &#125;
+        if err != nil &#123;
+            return false, err
+        &#125;
+        if len(message.ToolCalls) &gt; 0 &#123;
+            return true, nil
+        &#125;
+    &#125;
+&#125;
+</code></pre>
+<p>checker 收到的是这条流的一份副本，用完必须自己关闭——demo 里的 <code>defer output.Close()</code> 就是在履行这个约定。这种模型相关的边角行为，用单测固定下来最稳妥——demo 里就配了一个用 <code>StreamReaderFromArray</code> 构造”先文本后工具调用”流的测试。</p>
+<p>三个 ReAct 实现放在一起看：</p>
+<table>
+<thead>
+<tr>
+<th>实现</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手写循环（Agent 内核）</td>
+<td>理解原理；需要完全控制循环细节</td>
+</tr>
+<tr>
+<td>ADK <code>ChatModelAgent</code></td>
+<td>需要 Runner、事件流、Middleware、多 Agent 协作</td>
+</tr>
+<tr>
+<td>Flow <code>react.NewAgent</code></td>
+<td>标准 ReAct；要嵌入更大的图（<code>ExportGraph</code>）</td>
+</tr>
+</tbody></table>
+<h3 id="Host-Multi-Agent"><a href="#Host-Multi-Agent" class="headerlink" title="Host Multi-Agent"></a>Host Multi-Agent</h3><p>多 Agent 的最简模式是”总机转接”：一个 Host 负责理解意图并路由，多个 Specialist 各管一个领域。Flow 的 <code>host.MultiAgent</code> 把它做成了现成实现——每个专家的 <code>Name</code> 和 <code>IntendedUse</code> 会被转成工具定义，Host 模型通过”发起工具调用”来表达转接：</p>
+<pre><code class="go">multiAgent, err := host.NewMultiAgent(ctx, &amp;host.MultiAgentConfig&#123;
+    Name: &quot;query_service&quot;,
+    Host: host.Host&#123;
+        ToolCallingModel: hostModel,
+        SystemPrompt: &quot;你是校园服务台 Host,只负责把问题移交给合适的专家 禁止自行回答。&quot; +
+            &quot;课程相关的问题调用course_specialist;图书馆相关问题调用library_specialist;&quot; +
+            &quot;一个问题包含多个领域时 同时调用所有匹配的专家 调用专家时不要输出额外的问题&quot;,
+    &#125;,
+    Specialists: []*host.Specialist&#123;
+        newCourseSpecialist(),
+        newLibrarySpecialist(),
+    &#125;,
+&#125;)
+
+answer, err := multiAgent.Generate(ctx,
+    []*schema.Message&#123;schema.UserMessage(&quot;请同时告诉我 Eino课程的老师和图书馆的闭馆时间&quot;)&#125;,
+    host.WithAgentCallbacks(handoffLogger&#123;&#125;))
+</code></pre>
+<p>Specialist 的门槛极低——<code>Invokable</code> 字段就是一个普通函数，未来接真实专家时，换成 Chain、Graph 或一个 ReAct Agent 都可以：</p>
+<pre><code class="go">func newCourseSpecialist() *host.Specialist &#123;
+    return &amp;host.Specialist&#123;
+        AgentMeta: host.AgentMeta&#123;
+            Name:        &quot;course_specialist&quot;,
+            IntendedUse: &quot;回答课程名称、教师、上课时间和教室相关问题&quot;,
+        &#125;,
+        Invokable: func(ctx context.Context, input []*schema.Message,
+            opts ...agent.AgentOption) (*schema.Message, error) &#123;
+            // 专家逻辑: 查库、调模型, 或再包一层 Agent
+            return &amp;schema.Message&#123;
+                Role:    schema.Assistant,
+                Content: &quot;课程专家：Eino框架项目实战课程由李老师授课，教室：B-101&quot;,
+            &#125;, nil
+        &#125;,
+    &#125;
+&#125;
+</code></pre>
+<p><code>IntendedUse</code> 就是这个”专家工具”的描述——Host 靠它决定转给谁，写法和 Tool 的 <code>Desc</code> 一样值得认真打磨。行为上有两条路径：命中单个专家时，专家结果直接返回；一个问题命中多个领域时（例子里的”课程老师 + 闭馆时间”），多个专家并行执行，结果汇总后再回答。<code>OnHandOff</code> 回调能观察到每次转接：</p>
+<pre><code class="text">[handoff] 转交给course_specialist, 参数: Eino课程的授课老师是谁
+[handoff] 转交给library_specialist, 参数: 图书馆的闭馆时间
+[课程专家] 收到了问题: ...
+[图书馆专家] 收到了问题: ...
+</code></pre>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>一句话职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Callback</td>
+<td>固定时机触发 Handler，观察执行过程</td>
+</tr>
+<tr>
+<td>CallOption</td>
+<td>请求级参数覆盖，精确到组件类型或节点</td>
+</tr>
+<tr>
+<td>Interrupt</td>
+<td>节点主动触发暂停，现场暴露给调用方</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>KV 存储执行现场，恢复时跳过已完成节点</td>
+</tr>
+<tr>
+<td>ReAct Flow</td>
+<td>模型与工具循环的现成 Graph 封装</td>
+</tr>
+<tr>
+<td>Host Multi-Agent</td>
+<td>Host 用工具调用语义把问题转交专家</td>
+</tr>
+</tbody></table>
+<p>这几个机制放在一起，编排层才算完整：Callback 和 CallOption 管”看得见、调得动”，Interrupt&#x2F;Checkpoint 管”停得下、接得上”，Flow 管”常见模式不用重画”。它们也再次印证了同一个设计取向——<strong>结构性的东西交给框架，业务语义留给开发者</strong>。观察什么、覆盖什么参数、在哪里等人、专家懂什么，都是业务决策；触发时机、Option 分发、现场保存恢复、循环推进，框架已经写好了。</p>
+<p>至此 Eino 的四层——组件、编排、Flow&#x2F;ADK、以及这篇的运行时控制——都过了一遍。剩下的 DevOps 层（链路追踪、可视化调试、评估）依赖 Callback 机制，原理已经铺好，后续结合实战再展开。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
