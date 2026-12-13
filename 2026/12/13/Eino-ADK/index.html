@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Eino ADK | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Eino ADK</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/13
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00bcd4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>Eino 的 Agent 开发套件：从 ChatModelAgent 的单 Agent 循环，到 AgentAsTool 与 Workflow Agents 两种协作方式，再到 Plan-Execute、DeepAgents 两个预置 Agent 和 Skill 中间件。</p>
+<span id="more"></span>
+
+<p>组件层提供能力，编排层组装确定性流程。当”下一步做什么”要交给模型决定时，就进入了 ADK（Agent Development Kit）的地界——它在组件和编排之上，把 Agent 循环、事件流、状态管理和多 Agent 协作封装成开箱即用的能力。</p>
+<p>ADK 的核心抽象只有三个方法：</p>
+<pre><code class="go">type Agent interface &#123;
+    Name(ctx context.Context) string
+    Description(ctx context.Context) string
+    Run(ctx context.Context, input *AgentInput, opts ...AgentRunOption) *AsyncIterator[*AgentEvent]
+&#125;
+</code></pre>
+<p><code>Run</code> 启动后立即返回事件迭代器：模型输出、工具调用、子 Agent 事件、中断和错误都以 <code>AgentEvent</code> 的形式持续送达。整个 ADK——单 Agent、协作、预置 Agent——都建立在这个接口上。上一篇的 Host Multi-Agent 里已经见过一次：Specialist 用一个普通函数就能实现 <code>Invokable</code>；这一篇会看到更进一步的例子，<strong>mock 一个 Agent 只需要实现三个方法</strong>。</p>
+<h2 id="ChatModelAgent：单-Agent-起点"><a href="#ChatModelAgent：单-Agent-起点" class="headerlink" title="ChatModelAgent：单 Agent 起点"></a>ChatModelAgent：单 Agent 起点</h2><p>最常用的实现是 ChatModelAgent，它等于上一章手写的 Function Calling 内核：</p>
+<pre><code class="text">ChatModelAgent = Model + Instruction + Tools + ReAct 循环
+</code></pre>
+<p>订单查询助手：</p>
+<pre><code class="go">agent, err := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Model:       chatModel,
+    Name:        &quot;order_assistant&quot;,
+    Description: &quot;查询订单和物流信息&quot;,
+    Instruction: `你是一个订单查询助手， 订单和物流信息必须通过工具获取；工具查询不到时需要如实说明`,
+    ToolsConfig: adk.ToolsConfig&#123;
+        ToolsNodeConfig: compose.ToolsNodeConfig&#123;
+            Tools: tools, // query_order + query_logistics
+        &#125;,
+    &#125;,
+    MaxIterations: 5, // 循环上限, 即手写时代的停止条件
+&#125;)
+
+runner := adk.NewRunner(ctx, adk.RunnerConfig&#123;
+    Agent:           agent,
+    EnableStreaming: true,
+&#125;)
+events := runner.Query(ctx, &quot;查询订单 lwz-20260728-1001 的状态和物流进度&quot;)
+</code></pre>
+<p>Runner 是运行入口，<code>Query</code> 接收一句自然语言（<code>Run</code> 则接收完整的 <code>[]*schema.Message</code>），返回事件流。消费事件时按 role 分发：assistant 消息里 <code>ToolCalls</code> 非空是”模型决定调工具”，为空且有内容就是最终回答；tool 消息是工具结果：</p>
+<pre><code class="go">for &#123;
+    event, ok := events.Next()
+    if !ok &#123;
+        break
+    &#125;
+    if event.Err != nil &#123;
+        return event.Err
+    &#125;
+    message, _ := event.Output.MessageOutput.GetMessage()
+    switch message.Role &#123;
+    case schema.Assistant:
+        for _, call := range message.ToolCalls &#123;
+            fmt.Printf(&quot;&lt;模型调用工具&gt;：%s %s\n&quot;, call.Function.Name, call.Function.Arguments)
+        &#125;
+        if len(message.ToolCalls) == 0 &amp;&amp; message.Content != &quot;&quot; &#123;
+            fmt.Printf(&quot;&lt;模型返回最终结果&gt;：%s\n&quot;, message.Content)
+        &#125;
+    case schema.Tool:
+        fmt.Printf(&quot;&lt;工具调用结果&gt;：%s\n&quot;, message.Content)
+    &#125;
+&#125;
+</code></pre>
+<p><code>MaxIterations</code> 对应 Agent 内核一章的 <code>MaxSteps</code> 预算——无论手写还是框架，循环必须带停止条件。这个例子一次提问触发了两次工具调用：先查订单拿到状态”运输中”，再查物流拿到”延误 1 天”，模型把它们合成一段回答。单 Agent 的完整能力到此为止，下面开始把它组合起来。</p>
+<h2 id="Agent-协作"><a href="#Agent-协作" class="headerlink" title="Agent 协作"></a>Agent 协作</h2><p>多个 Agent 一起工作有两条路线：<strong>委托</strong>（父 Agent 动态决定调用谁）和 <strong>Transfer</strong>（流程写死的编排组合）。</p>
+<h3 id="AgentAsTool：把子-Agent-包装成工具"><a href="#AgentAsTool：把子-Agent-包装成工具" class="headerlink" title="AgentAsTool：把子 Agent 包装成工具"></a>AgentAsTool：把子 Agent 包装成工具</h3><p><code>adk.NewAgentTool</code> 把任何 Agent 包装成一个工具，父 Agent 通过 ToolCall 自主决定何时调用——对模型来说，子 Agent 和 <code>query_order</code> 没有区别：</p>
+<pre><code class="go">// 子 Agent: 实现三个方法就是一个合法的 Agent
+type fixedAgent struct &#123;
+    name        string
+    description string
+    answer      string // mock 回答
+&#125;
+
+func (agent *fixedAgent) Name(context.Context) string        &#123; return agent.name &#125;
+func (agent *fixedAgent) Description(context.Context) string &#123; return agent.description &#125;
+
+func (agent *fixedAgent) Run(_ context.Context, _ *adk.AgentInput,
+    _ ...adk.AgentRunOption) *adk.AsyncIterator[*adk.AgentEvent] &#123;
+    iterator, generator := adk.NewAsyncIteratorPair[*adk.AgentEvent]()
+    go func() &#123;
+        defer generator.Close()
+        event := adk.EventFromMessage(
+            schema.AssistantMessage(agent.answer, nil), nil, schema.Assistant, &quot;&quot;)
+        event.AgentName = agent.name
+        generator.Send(event)
+    &#125;()
+    return iterator
+&#125;
+
+// 父 Agent: 把政策专家包装成工具注册进来
+policyTool := adk.NewAgentTool(ctx, newPolicyAgent())
+agent, err := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Name:        &quot;after_salas_assistants&quot;,
+    Description: &quot;调用专家处理售后问题&quot;,
+    Instruction: `先调用 policy_expert 查询规则, 再根据专家结论回答用户。`,
+    Model:       chatModel,
+    ToolsConfig: adk.ToolsConfig&#123;
+        ToolsNodeConfig: compose.ToolsNodeConfig&#123;Tools: []tool.BaseTool&#123;policyTool&#125;&#125;,
+        EmitInternalEvents: true, // 子 Agent 的事件透传到父事件流
+    &#125;,
+    MaxIterations: 5,
+&#125;)
+</code></pre>
+<p>两个设计点值得注意。其一，<strong>子 Agent 默认不继承父 Agent 的对话历史</strong>，只收到模型生成的任务描述，最终结果回流给父 Agent——子 Agent 的中间过程不会污染父 Agent 的上下文。其二，<code>EmitInternalEvents</code> 让子 Agent 的事件实时出现在父事件流里供展示，但不影响父 Agent 的状态和 Checkpoint。真实场景里，<code>fixedAgent</code> 换成一个带工具的 ChatModelAgent 就是完整的多 Agent 系统；多个子 Agent 还能被 ToolsNode 并发调用。</p>
+<h3 id="Workflow-Agents：固定流程的编排组合"><a href="#Workflow-Agents：固定流程的编排组合" class="headerlink" title="Workflow Agents：固定流程的编排组合"></a>Workflow Agents：固定流程的编排组合</h3><p>路径固定的协作不需要模型决策，ADK 提供三个编排型 Agent：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>行为</th>
+<th>构造函数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sequential</td>
+<td>按顺序依次执行子 Agent</td>
+<td><code>adk.NewSequentialAgent</code></td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>并发执行全部子 Agent</td>
+<td><code>adk.NewParallelAgent</code></td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>循环执行直到跳出或超限</td>
+<td><code>adk.NewLoopAgent</code></td>
+</tr>
+</tbody></table>
+<p>一个售后分析工作流：并行收集事实 → 汇总初稿 → 质检修订循环：</p>
+<pre><code class="go">// Parallel: 订单与物流两个 Agent 并行收集事实
+facts, _ := adk.NewParallelAgent(ctx, &amp;adk.ParallelAgentConfig&#123;
+    Name:      &quot;collect_facts&quot;,
+    SubAgents: []adk.Agent&#123;newOrderAgent(), newLogisticsAgent()&#125;,
+&#125;)
+// 顺序编排: 事实收集完成后, 总结 Agent 输出初稿
+summary, _ := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Name:        &quot;summary_agent&quot;,
+    Instruction: &quot;只汇总前面 Agent 给出的订单和物流事实，输出一段简洁的售后摘要，暂时不要给出处理建议。&quot;,
+    Model:       chatModel, MaxIterations: 2,
+&#125;)
+// Loop: 质检不通过时由修订 Agent 修改, 通过时 BreakLoop 提前结束
+revision, _ := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Name:        &quot;revision_agent&quot;,
+    Instruction: &quot;根据最近的质检意见修改售后摘要，补充处理建议和风险提示，只输出修改后的完整摘要。&quot;,
+    Model:       chatModel, MaxIterations: 2,
+&#125;)
+reviewLoop, _ := adk.NewLoopAgent(ctx, &amp;adk.LoopAgentConfig&#123;
+    Name:          &quot;review_loop&quot;,
+    SubAgents:     []adk.Agent&#123;newQualityAgent(), revision&#125;,
+    MaxIterations: 3,
+&#125;)
+// Sequential 组装成完整工作流
+workflow, _ := adk.NewSequentialAgent(ctx, &amp;adk.SequentialAgentConfig&#123;
+    Name:      &quot;after_sales_workflow&quot;,
+    SubAgents: []adk.Agent&#123;facts, summary, reviewLoop&#125;,
+&#125;)
+</code></pre>
+<pre><code class="text">START ──► collect_facts ──► summary_agent ──► review_loop ──► END
+          (Parallel:          (汇总事实,        (Loop: quality_agent ⇄ revision_agent,
+           order ∥ logistics)  输出初稿)          质检通过 → BreakLoop 提前结束)
+</code></pre>
+<p>上游 Agent 的输出会自动拼接到下游 Agent 的输入，所以 <code>summary_agent</code> 的提示词只需要说”汇总前面 Agent 给出的事实”。Loop 的退出靠 <code>BreakLoop</code> 动作——质检 Agent 判断通过时，构造 <code>adk.NewBreakLoopAction</code> 发出事件，循环立即结束；<code>MaxIterations: 3</code> 是兜底上限，两道保险缺一不可。</p>
+<p>两条路线怎么选：<strong>流程固定选 Workflow Agents，动态决策选 AgentAsTool</strong>。官方也明确推荐 AgentAsTool 作为最灵活、最可组合的协作方式——DeepAgents 的内部实现走的就是这条路。</p>
+<h2 id="Plan-Execute：计划必须可见的任务"><a href="#Plan-Execute：计划必须可见的任务" class="headerlink" title="Plan-Execute：计划必须可见的任务"></a>Plan-Execute：计划必须可见的任务</h2><p>上一篇的 Flow ReAct 是”走一步看一步”，计划藏在模型的思考里。有些任务恰恰相反——<strong>计划本身是交付物的一部分</strong>：要向用户展示”准备做什么、已经做了什么”，每一步要可审计，中途还要根据结果修订计划。</p>
+<p>ADK 预置的 Plan-Execute Agent 把这个模式拆成三个角色：</p>
+<pre><code class="go">planner, _ := planexecute.NewPlanner(ctx, &amp;planexecute.PlannerConfig&#123;
+    ToolCallingChatModel: chatModel, // 生成结构化的初始计划
+&#125;)
+executor, _ := planexecute.NewExecutor(ctx, &amp;planexecute.ExecutorConfig&#123;
+    Model:       chatModel,
+    ToolsConfig: adk.ToolsConfig&#123;ToolsNodeConfig: compose.ToolsNodeConfig&#123;Tools: tools&#125;&#125;,
+    MaxIterations: 4, // 单步执行内部的模型调用上限
+&#125;)
+replanner, _ := planexecute.NewReplanner(ctx, &amp;planexecute.ReplannerConfig&#123;
+    ChatModel: chatModel, // 每步之后评估: 更新计划或宣布完成
+&#125;)
+agent, err := planexecute.New(ctx, &amp;planexecute.Config&#123;
+    Planner: planner, Executor: executor, Replanner: replanner,
+    MaxIterations: 6, // 执行-重规划循环的轮数上限
+&#125;)
+runner := adk.NewRunner(ctx, adk.RunnerConfig&#123;Agent: agent, EnableStreaming: true&#125;)
+</code></pre>
+<p>内部实现就是上一节两个编排原语的组合：<code>SequentialAgent</code> 串起 Planner，然后用一个 Loop 交替执行 Executor 和 Replanner。Replanner 拿着两个工具做决策——计划没完成就调 <code>PlanTool</code> 输出剩余步骤的更新计划，完成了就调 <code>RespondTool</code> 输出最终答案：</p>
+<pre><code class="text">Planner(初始计划) ──► ┌─► Executor(执行当前第一步) ──► Replanner ──┐
+                      │                                           │
+                      └─────── 未完成: 更新剩余计划 ◄─────────────┤
+                                             完成: RespondTool ──┴──► END
+</code></pre>
+<p>团建规划的例子能直观看到”计划随事实修订”。任务：”为 3 人规划北京半日团建，预算 600 元，先查天气，天气不适合户外必须改为室内”。Planner 给出初始计划；Executor 执行第一步调用 <code>query_weather</code>，拿到”大雨、不适合户外”；Replanner 据此把”户外活动”改写成”室内活动”，后续步骤跟着调整；最终方案里出现了”三人协作密室套餐 480 元”——每一步的调整都有据可查。</p>
+<p>对比一下 Agent 内核一章手写的 Plan-and-Execute：那次是模型一次性产出计划、Go 代码按 DAG 执行；Plan-Execute 的区别在 Replanner——<strong>执行结果可以反哺计划</strong>。调研、数据分析、复杂办理流程这类”边做边修正”的任务适合它；代价是每步之后多一次模型调用。</p>
+<h2 id="DeepAgents：开放的长任务"><a href="#DeepAgents：开放的长任务" class="headerlink" title="DeepAgents：开放的长任务"></a>DeepAgents：开放的长任务</h2><p>ReAct 和 Plan-Execute 各有短板：前者没有规划和上下文管理，后者要求任务开始时就能拆出步骤。还有一种任务两头不靠——“分析这批订单数据，需要跟进的写清单，统计和建议写报告”。步骤无法预先拆全，中间发现会改变后续动作，而且要读写一堆文件。</p>
+<p>DeepAgents 为这类开放任务而设。它构建在 ChatModelAgent 之上，预置了一组复杂任务需要的能力：</p>
+<table>
+<thead>
+<tr>
+<th>预置能力</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>write_todos</code></td>
+<td>拆解任务、跟踪进度（pending &#x2F; in_progress &#x2F; completed）</td>
+</tr>
+<tr>
+<td>文件系统工具</td>
+<td><code>ls</code>、<code>read_file</code>、<code>write_file</code>、<code>edit_file</code>、<code>glob</code>、<code>grep</code></td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>把专业子任务委派给上下文隔离的子 Agent</td>
+</tr>
+<tr>
+<td>大结果文件化</td>
+<td>过大的工具输出自动写入文件，不污染主 Agent 上下文</td>
+</tr>
+<tr>
+<td>可选 Shell</td>
+<td><code>execute</code> 工具执行命令</td>
+</tr>
+</tbody></table>
+<p>demo 是一个文件密集型任务：分析订单 CSV 和售后政策，产出 <code>action-list.csv</code> 和 <code>summary.md</code>。主 Agent 之外先创建两个能力隔离的专家：</p>
+<pre><code class="go">dataAnalyst, _ := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    Name:        &quot;data-analyst&quot;,
+    Description: &quot;读取订单 CSV，计算延迟订单和金额等客观数据。&quot;,
+    Instruction: &quot;必须使用任务描述中的 CSV 文件路径调用 analyze_orders，再返回完整、准确的数据分析结果。不要解释售后政策。&quot;,
+    Model:       chatModel,
+    ToolsConfig: adk.ToolsConfig&#123; /* analyze_orders 工具 */ &#125;,
+    MaxIterations: 4,
+&#125;)
+// policy-expert 同理, 只负责解释售后政策
+
+deepAgent, err := deep.New(ctx, &amp;deep.Config&#123;
+    Name:        &quot;deep-agent&quot;,
+    Description: &quot;分析订单文件，委派专家并生成售后处理清单。&quot;,
+    Instruction: fmt.Sprintf(`只允许在任务目录 %q 中读写文件。
+输入目录为 %q，只能读取；输出目录为 %q，所有最终产物必须写入这里。
+先用 ls 查看实际输入文件，再根据用户任务选择文件并用 write_todos 制定计划。
+订单 CSV 统计交给 data-analyst，售后政策查询交给 policy-expert，
+任务描述中提供选中的文件路径。写完后重新读取产物进行检查。`, root, input, output),
+    ChatModel: chatModel,
+    SubAgents: []adk.Agent&#123;dataAnalyst, policyExpert&#125;,
+    Backend:   backend, // 文件系统后端
+    ToolsConfig: adk.ToolsConfig&#123;
+        EmitInternalEvents: true,
+    &#125;,
+    MaxIteration:           12,
+    WithoutGeneralSubAgent: true, // 不需要默认的通用子 Agent
+&#125;)
+</code></pre>
+<p>运行时能看到完整的过程：主 Agent 先 <code>ls</code> 发现文件、<code>write_todos</code> 立计划，然后通过 <code>task</code> 把”统计延迟订单”委派给 data-analyst、把”解释退货政策”委派给 policy-expert——子 Agent 在独立上下文里各自调用工具，只有最终结果回流。委派的任务描述由主 Agent 生成，**”主 Agent 只发任务、子 Agent 只回结果”**这条纪律正是上下文规模可控的原因。</p>
+<p>文件访问的安全边界也值得展开。demo 为每次任务创建 UUID 工作目录，把输入复制进去、输出单独存放；工具里的 <code>resolveInputFile</code> 做目录越界和扩展名检查。但要注意 demo 注释里那句提醒：<strong>Instruction 只是行为约束，不构成文件系统级隔离</strong>。生产环境应该在 Backend 层（<code>ls/read/write/edit/glob/grep</code> 的实现）统一校验路径、权限和大小，并把用户上传的内容当作不可信数据。</p>
+<p>和 ReAct 相比，DeepAgents 换来了规划和隔离，代价是更多模型调用、延迟和 token。规划工具（todos、task）按需调用也和 Plan-Execute 不同——简单任务直接完成，复杂了才立计划、委派子 Agent。</p>
+<h2 id="Skill-Middleware：按需加载领域知识"><a href="#Skill-Middleware：按需加载领域知识" class="headerlink" title="Skill Middleware：按需加载领域知识"></a>Skill Middleware：按需加载领域知识</h2><p>前面的 Agent 能力都来自模型和工具，还有一类知识不适合放进模型也不适合做成工具——比如”生产事故怎么分诊”、”发布怎么评审”。这类流程性知识最自然的载体是文档，而把文档按需塞进上下文，正是中间件擅长的事。</p>
+<p>ChatModelAgent 预留了 <code>Handlers</code> 扩展点，ADK 自带一组中间件（文件系统、摘要压缩、任务规划、工具搜索等）。Skill 中间件解决”领域知识按需加载”，核心机制是<strong>渐进式展示</strong>——上下文里永远只放当前需要的那部分：</p>
+<pre><code class="text">Discovery:  Agent 启动时只拿到技能清单
+            [incident-triage: 事故分级、止损、排查...] [release-risk-review: 风险评级、灰度...]
+            （只有 name + description, 几十个 token）
+Activation: 任务匹配 → 模型调用 load_skill(&quot;incident-triage&quot;)
+            → SKILL.md 全文作为工具结果进入上下文
+Execution:  严格按文档里的级别定义、响应步骤、输出契约回答
+</code></pre>
+<p>技能就是一个带 front matter 的 Markdown 文件：</p>
+<pre><code class="markdown">---
+name: incident-triage
+description: 当用户提供线上告警、错误率、延迟、资源耗尽或服务不可用信息，
+  并需要事故分级、止损、排查顺序与升级建议时使用。
+---
+
+# 生产事故分诊
+
+## 严重级别
+| 级别 | 判断条件 |
+| --- | --- |
+| SEV-1 | 核心交易大面积不可用、数据安全风险... |
+| SEV-2 | 重要能力明显降级、部分地域或大量用户受影响... |
+
+## 响应步骤
+1. **确认影响**：核对错误率、延迟、流量、地域...
+2. **建立时间线**：记录首次告警、指标变化、最近发布...
+...
+</code></pre>
+<p><code>description</code> 是模型决定是否加载的唯一依据，写法和工具描述一样值得认真打磨。接入只需三步：</p>
+<pre><code class="go">// 1. 把技能放进文件系统 Backend (demo 用 go:embed 内嵌两个 SKILL.md)
+memory := filesystem.NewInMemoryBackend()
+// ...把 skills/incident_triage/SKILL.md 写入 /skills/incident_triage/SKILL.md
+backend, _ := skill.NewBackendFromFilesystem(ctx, &amp;skill.BackendFromFilesystemConfig&#123;
+    Backend: memory,
+    BaseDir: &quot;/skills&quot;,
+&#125;)
+
+// 2. 创建中间件, 指定注入的工具名
+middleware, _ := skill.NewMiddleware(ctx, &amp;skill.Config&#123;
+    Backend:       backend,
+    SkillToolName: &amp;toolName, // demo 定制为 load_skill, 默认 &quot;skill&quot;
+&#125;)
+
+// 3. 挂到 Agent 的 Handlers 上
+agent, _ := adk.NewChatModelAgent(ctx, &amp;adk.ChatModelAgentConfig&#123;
+    // ...
+    Handlers: []adk.ChatModelAgentMiddleware&#123;middleware&#125;,
+&#125;)
+</code></pre>
+<p>这个设计的精妙之处在于知识的生产和消费解耦：运营团队写 <code>SKILL.md</code> 维护流程规范，无需改代码就能扩展 Agent 的能力边界；Agent 的基础提示词保持精简，专业知识只在命中的那次对话里出现。问”支付服务错误率 18% 怎么处置”，事件流里能看到完整的三阶段——发现清单、<code>&lt;模型激活 Skill&gt; load_skill</code>、按文档输出 SEV 分级和处置清单。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>一句话职责</th>
+<th>关键入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatModelAgent</td>
+<td>单 Agent 的 ReAct 循环</td>
+<td><code>adk.NewChatModelAgent</code> + Runner</td>
+</tr>
+<tr>
+<td>AgentAsTool</td>
+<td>父 Agent 动态委派子 Agent</td>
+<td><code>adk.NewAgentTool</code></td>
+</tr>
+<tr>
+<td>Workflow Agents</td>
+<td>固定流程的顺序、并行、循环协作</td>
+<td><code>NewSequential/Parallel/LoopAgent</code></td>
+</tr>
+<tr>
+<td>Plan-Execute</td>
+<td>计划可见、可修订的三角色循环</td>
+<td><code>planexecute.New</code></td>
+</tr>
+<tr>
+<td>DeepAgents</td>
+<td>开放长任务：todos + 文件 + 子 Agent 委派</td>
+<td><code>deep.New</code></td>
+</tr>
+<tr>
+<td>Skill Middleware</td>
+<td>领域知识按需加载</td>
+<td><code>skill.NewMiddleware</code> + Handlers</td>
+</tr>
+</tbody></table>
+<p>选型可以压缩成一个问题清单：单个工具循环任务，ChatModelAgent 足够；路径固定，Workflow Agents；计划本身是交付物，Plan-Execute；任务开放、文件密集、需要委派，DeepAgents；领域知识以文档形式存在，Skill 中间件。</p>
+<p>回看 Agent 内核一章的手写实现，ADK 里的每个概念都有出处：<code>MaxIterations</code> 是 Budget 的 <code>MaxSteps</code>，事件流是 <code>AgentEvent</code> 的框架版，AgentAsTool 是”把子任务当成一个工具”的直接产品化。理解了手写版本，框架里的每个开关都知道在拧什么——这也是这一系列一路”先手写、再上框架”的意义。</p>
+<p>Eino 的四层到此走完：组件、编排、Flow&#x2F;ADK、运行时控制。剩下的 DevOps 层——链路追踪、可视化调试、评估——下一篇见。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
