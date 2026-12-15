@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>基于 Go Agent 的 Sandbox 设计与安全执行 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>基于 Go Agent 的 Sandbox 设计与安全执行</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/15
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ff7d73">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>给 Go Agent 加一个执行 Python 的工具，几行代码就够了。更难的问题是：用户取消任务之后，谁来保证 Python 进程真的停了？从 Tool → Runner → 一次性容器这条调用链出发，看看怎么把代码执行做成一个有权限边界、能回收资源、可追溯的服务。</p>
+<span id="more"></span>
+
+<h2 id="一、Agent-为什么需要独立的执行边界"><a href="#一、Agent-为什么需要独立的执行边界" class="headerlink" title="一、Agent 为什么需要独立的执行边界"></a>一、Agent 为什么需要独立的执行边界</h2><p>假设我们给数据分析 Agent 一个任务：“计算过去 30 天的平均订单金额，按天汇总销售额。”用户已经上传这 30 天的订单，模型生成了下面的代码：</p>
+<pre><code class="python">import pandas as pd
+
+orders = pd.read_csv(&quot;/input/orders.csv&quot;)
+print(orders[&quot;amount&quot;].mean())
+print(orders.groupby(&quot;date&quot;)[&quot;amount&quot;].sum())
+</code></pre>
+<p>最直接的实现是在 Tool 里启动 Python：</p>
+<pre><code class="go">func ExecutePython(ctx context.Context, code string) ([]byte, error) &#123;
+    cmd := exec.CommandContext(ctx, &quot;python3&quot;, &quot;-c&quot;, code)
+    return cmd.CombinedOutput()
+&#125;
+</code></pre>
+<p>这里没用 Shell，代码也作为单独的参数传递，为什么仍然不安全？</p>
+<p>因为我们明确要求 Python 把这个参数当作程序执行。<a target="_blank" rel="noopener" href="https://pkg.go.dev/os/exec">os&#x2F;exec</a> 解决了如何启动进程的问题，却没有替我们决定进程能读哪些文件、访问哪些服务。默认情况下，子进程还会继承父进程的环境变量。假如 Agent 用环境变量保存模型密钥，这个只需要一张订单表的程序就可能同时拿到密钥。</p>
+<p>普通查询工具由开发者写好查询逻辑，模型只填日期。换成代码解释器，模型连处理逻辑也一起提交了。影响这段逻辑的不只有用户，还包括网页、检索结果、仓库文档和上一次工具输出。用户的意图可信，不代表最终生成的程序可信。</p>
+<p>可以用一个问题检查边界：<strong>如果模型完全忽略了 Prompt 里的限制，这段程序实际还能做什么？</strong></p>
+<p>给订单任务的答案应该很具体：能读授权的订单副本，能写有限的临时空间，能返回有限的结果。它不需要数据库密码、外部网络，也不需要修改原始订单。</p>
+<h2 id="二、用一张订单表建立威胁模型"><a href="#二、用一张订单表建立威胁模型" class="headerlink" title="二、用一张订单表建立威胁模型"></a>二、用一张订单表建立威胁模型</h2><h3 id="机密性：能读什么，结果又流向哪里"><a href="#机密性：能读什么，结果又流向哪里" class="headerlink" title="机密性：能读什么，结果又流向哪里"></a>机密性：能读什么，结果又流向哪里</h3><p>先划清数据范围。用户授权的是某个租户过去 30 天的订单，不是整个订单库。由可信服务先筛出所需行列，再把只读副本交给执行环境。请求中只接受文件引用，服务端逐个验证归属，不能把引用直接当作宿主机路径。</p>
+<p>断网之后还有一条数据通道：标准输出。假设用户只被授权查看销售额汇总，却把含有个人信息的原始订单交给任意 Python 程序，程序完全可以把明细作为结果返回。截断输出也解决不了这个授权错误。</p>
+<p><strong>只允许看汇总的场景，应先在可信侧聚合，再交给 Sandbox。</strong></p>
+<h3 id="完整性：谁能修改真实状态"><a href="#完整性：谁能修改真实状态" class="headerlink" title="完整性：谁能修改真实状态"></a>完整性：谁能修改真实状态</h3><p>把输入、计算和提交分开：</p>
+<pre><code class="text">/input/orders.csv   只读，当前任务的输入快照
+/workspace          可写，任务结束后丢弃
+/output             候选产物，经校验后导出
+</code></pre>
+<p>执行程序可以生成报表，但不能直接覆盖共享报表。导出服务限制文件数量、大小和类型，拒绝越界路径及符号链接，再把产物写入租户自己的存储空间。</p>
+<p>同样的原则也适用于 Coding Agent：允许它在临时副本里修改代码并生成 Patch，不等于允许它向主分支提交修改。提交是另一个需要授权的动作。</p>
+<h3 id="可用性：一个任务和一千个任务"><a href="#可用性：一个任务和一千个任务" class="headerlink" title="可用性：一个任务和一千个任务"></a>可用性：一个任务和一千个任务</h3><p>一段没写对退出条件的循环就足以占住一个执行槽。只加超时也不够，程序可能在超时前就耗尽内存、写满磁盘，或者用大量输出拖垮读取结果的 Go 服务。</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>示例预算</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单次执行</td>
+<td>0.5 核、256 MiB 内存、64 个进程或线程、5 秒</td>
+<td>单个程序失控</td>
+</tr>
+<tr>
+<td>输入输出</td>
+<td>代码 64 KiB，两个输出流各保留 32 KiB</td>
+<td>宿主侧缓冲区增长</td>
+</tr>
+<tr>
+<td>Agent 会话</td>
+<td>最多执行 10 次，另设累计计算预算</td>
+<td>自动修复反复重试</td>
+</tr>
+<tr>
+<td>租户</td>
+<td>同时运行 3 个任务，限制排队数</td>
+<td>一个租户占满队列</td>
+</tr>
+<tr>
+<td>平台</td>
+<td>节点容量预留、全局准入和公平调度</td>
+<td>多个租户同时打满集群</td>
+</tr>
+</tbody></table>
+<p>这些数字是教学示例。单实例内存限制为 256 MiB，如果同时放行 1,000 个实例，光是它们的内存上限之和就达到 250 GiB，还没计算运行时本身的开销。</p>
+<h3 id="供应链：代码运行之前，谁准备了解释器"><a href="#供应链：代码运行之前，谁准备了解释器" class="headerlink" title="供应链：代码运行之前，谁准备了解释器"></a>供应链：代码运行之前，谁准备了解释器</h3><p>开头的例子依赖 pandas，普通 Python 精简镜像并不包含它。如果每次遇到缺包就给执行环境开网安装依赖，同一段代码可能得到不同的运行环境，还引入了新的第三方代码。</p>
+<p>把依赖安装移到构建阶段：</p>
+<pre><code class="text">锁定依赖及校验值 → 隔离构建 → 扫描并生成 SBOM → 签名 → 可信镜像仓库
+执行阶段：校验来源与策略 → 按 Digest 选择已批准镜像 → 默认断网运行
+</code></pre>
+<p><a target="_blank" rel="noopener" href="https://docs.docker.com/build/building/best-practices/">固定镜像 Digest</a> 能回答“这次用的是不是上次那份内容”，不能回答“这份内容有没有漏洞”。还需要定期重建、撤销旧版本，并记录每次执行实际使用的摘要。</p>
+<h2 id="三、容器、gVisor、微虚机、Wasm-和托管-Sandbox"><a href="#三、容器、gVisor、微虚机、Wasm-和托管-Sandbox" class="headerlink" title="三、容器、gVisor、微虚机、Wasm 和托管 Sandbox"></a>三、容器、gVisor、微虚机、Wasm 和托管 Sandbox</h2><p>选型时先看程序需要什么接口，再看哪些组件必须被信任。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>隔离边界</th>
+<th>适合的任务</th>
+<th>主要代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linux 容器</td>
+<td>Namespaces、Cgroups、权限与系统调用限制，共享宿主内核</td>
+<td>教学、受控内部计算</td>
+<td>依赖宿主内核和运行时加固</td>
+</tr>
+<tr>
+<td>gVisor</td>
+<td>用户态应用内核 Sentry 处理大量 Linux 系统调用</td>
+<td>需要容器生态的多租户解释器</td>
+<td>兼容性和 I&#x2F;O 开销需实测</td>
+</tr>
+<tr>
+<td>MicroVM</td>
+<td>硬件虚拟化，每个虚机有独立 Guest Kernel</td>
+<td>完整 Linux 工具链、隔离要求高的任务</td>
+<td>内核、磁盘、快照和调度管理</td>
+</tr>
+<tr>
+<td>Wasm</td>
+<td>模块内存边界及显式导入的宿主能力</td>
+<td>规则、公式、数据转换和插件</td>
+<td>原生库和进程语义可能需要适配</td>
+</tr>
+<tr>
+<td>托管 Sandbox</td>
+<td>取决于服务商的底层实现</td>
+<td>希望减少执行基础设施运维的团队</td>
+<td>数据驻留、回收语义、成本和供应商依赖</td>
+</tr>
+</tbody></table>
+<p>普通容器用 Namespaces 隔离系统视图，用 Cgroups 计量和限制资源，再通过 Capabilities、Seccomp 等收窄权限。它们分别解决不同的问题。限制 CPU 并不会阻止读取凭证，独立文件系统也不会自动限制网络。</p>
+<p><a target="_blank" rel="noopener" href="https://gvisor.dev/docs/architecture_guide/intro/">gVisor</a> 在应用和宿主之间增加了一层应用内核。在配置好 runsc 的节点上，可以沿用 OCI 镜像。对于已有 Python 数据分析镜像的团队，可以先验证 pandas、底层数值库、文件读写和并发性能。</p>
+<p>如果策略明确要求独立内核，可以评估 <a target="_blank" rel="noopener" href="https://firecracker-microvm.github.io/">Firecracker</a> 这类基于 KVM 的微虚机。用预热或快照降低冷启动时，要确认快照不包含上一个租户的文件、凭证和内存状态。</p>
+<p>如果任务只是把一段 JSON 转成另一段 JSON，可以反过来问：为什么要给它一个完整的 Linux 环境？在 <a target="_blank" rel="noopener" href="https://docs.wasmtime.dev/security.html">Wasm</a> 中，宿主可以只开放输入和输出接口，另外设置内存和执行预算。宿主函数若提供了任意文件访问，模块依然能通过它访问文件。</p>
+<p>托管服务则是交付方式，可以和前几种技术重叠。接入前，最好实际验证取消请求后如何确认实例销毁、数据保存多久、断网策略能否强制执行，以及能否导出审计事件。</p>
+<h2 id="四、读懂-Tool-→-Runner-→-一次性容器"><a href="#四、读懂-Tool-→-Runner-→-一次性容器" class="headerlink" title="四、读懂 Tool → Runner → 一次性容器"></a>四、读懂 Tool → Runner → 一次性容器</h2><p>先写一个只执行 Python 标准库代码的教学版本。用 1 到 100 求和验证链路，暂不挂载真实订单。运行订单例子还需要经过审核的数据分析镜像和授权输入。</p>
+<pre><code class="text">LLM → PythonTool.Call → Runner.Run → Docker CLI → Docker Daemon → 一次性容器
+          参数校验        执行预算       控制请求        实例管理       Python
+</code></pre>
+<h3 id="Tool-只接收业务参数"><a href="#Tool-只接收业务参数" class="headerlink" title="Tool 只接收业务参数"></a>Tool 只接收业务参数</h3><p>下面的片段使用 Go 1.21 及以上版本，省略包声明和导入。</p>
+<pre><code class="go">type RunRequest struct &#123;
+    Code string `json:&quot;code&quot;`
+&#125;
+
+type RunResult struct &#123;
+    Stdout    string `json:&quot;stdout&quot;`
+    Stderr    string `json:&quot;stderr&quot;`
+    ExitCode  int    `json:&quot;exit_code&quot;`
+    TimedOut  bool   `json:&quot;timed_out&quot;`
+    Truncated bool   `json:&quot;truncated&quot;`
+&#125;
+
+type Runner interface &#123;
+    Run(context.Context, RunRequest) (RunResult, error)
+&#125;
+
+type PythonTool struct &#123;
+    runner Runner
+&#125;
+
+func (tool PythonTool) Call(ctx context.Context, input json.RawMessage) (RunResult, error) &#123;
+    if len(input) &gt; 512*1024 &#123;
+        return RunResult&#123;&#125;, errors.New(&quot;input too large&quot;)
+    &#125;
+    var req RunRequest
+    decoder := json.NewDecoder(bytes.NewReader(input))
+    decoder.DisallowUnknownFields()
+    if err := decoder.Decode(&amp;req); err != nil &#123;
+        return RunResult&#123;&#125;, err
+    &#125;
+    if err := decoder.Decode(new(any)); err != io.EOF &#123;
+        return RunResult&#123;&#125;, errors.New(&quot;expected one JSON object&quot;)
+    &#125;
+    return tool.runner.Run(ctx, req)
+&#125;
+</code></pre>
+<p>模型只需要提交：</p>
+<pre><code class="json">&#123;&quot;code&quot;:&quot;print(sum(range(1, 101)))&quot;&#125;
+</code></pre>
+<p>如果附带 network 或 image 字段，解码就会失败。HTTP 入口还应在读取请求体之前限制大小，否则等到拿到 RawMessage 时，内存已经分配了。</p>
+<h3 id="Runner-也要保护自己"><a href="#Runner-也要保护自己" class="headerlink" title="Runner 也要保护自己"></a>Runner 也要保护自己</h3><p>直接用 CombinedOutput 会把输出收集到内存里。容器的内存上限管不到 Go 服务，所以给 stdout 和 stderr 各分配一个有上限的 Writer：</p>
+<pre><code class="go">type limitedBuffer struct &#123;
+    data      bytes.Buffer
+    truncated bool
+&#125;
+
+func (buf *limitedBuffer) Write(data []byte) (int, error) &#123;
+    remaining := 32*1024 - buf.data.Len()
+    size := min(remaining, len(data))
+    buf.data.Write(data[:size])
+    if size &lt; len(data) &#123;
+        buf.truncated = true
+    &#125;
+    return len(data), nil
+&#125;
+</code></pre>
+<p>只保存前 32 KiB，后续数据照常消费但不保存，避免堵住管道。这里限制的是留存量，不是传输总量。生产环境还应统计总字节数，超过预算就停止执行。</p>
+<h3 id="用固定参数创建容器"><a href="#用固定参数创建容器" class="headerlink" title="用固定参数创建容器"></a>用固定参数创建容器</h3><p>假设专用 Linux Worker 已在 &#x2F;usr&#x2F;bin&#x2F;docker 安装 CLI，并提前准备好镜像。教学示例使用可读标签，生产环境改用审核过的 Digest。随机名称使用 crypto&#x2F;rand 生成。</p>
+<pre><code class="go">type DockerRunner struct&#123;&#125;
+
+func (DockerRunner) Run(ctx context.Context, req RunRequest) (RunResult, error) &#123;
+    if len(req.Code) &gt; 64*1024 || strings.TrimSpace(req.Code) == &quot;&quot; &#123;
+        return RunResult&#123;&#125;, errors.New(&quot;invalid code size&quot;)
+    &#125;
+    var id [16]byte
+    if _, err := rand.Read(id[:]); err != nil &#123;
+        return RunResult&#123;&#125;, err
+    &#125;
+    name := &quot;sandbox-&quot; + hex.EncodeToString(id[:])
+    runCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+    defer cancel()
+
+    cmd := exec.CommandContext(runCtx, &quot;/usr/bin/docker&quot;, &quot;run&quot;,
+        &quot;--name&quot;, name, &quot;--rm&quot;, &quot;--pull=never&quot;,
+        &quot;--network=none&quot;, &quot;--read-only&quot;, &quot;--user=65534:65534&quot;,
+        &quot;--cap-drop=ALL&quot;, &quot;--security-opt=no-new-privileges=true&quot;,
+        &quot;--memory=256m&quot;, &quot;--memory-swap=256m&quot;, &quot;--cpus=0.5&quot;,
+        &quot;--pids-limit=64&quot;, &quot;--log-driver=none&quot;,
+        &quot;--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m&quot;,
+        &quot;--workdir=/tmp&quot;, &quot;-i&quot;, &quot;python:3.12-slim&quot;,
+        &quot;python3&quot;, &quot;-I&quot;, &quot;-B&quot;, &quot;-&quot;,
+    )
+    var stdout, stderr limitedBuffer
+    cmd.Env = []string&#123;&quot;PATH=/usr/bin:/bin&quot;&#125;
+    cmd.Stdin = strings.NewReader(req.Code)
+    cmd.Stdout, cmd.Stderr = &amp;stdout, &amp;stderr
+    cmd.WaitDelay = time.Second
+    err := cmd.Run()
+
+    result := RunResult&#123;
+        Stdout: stdout.data.String(), Stderr: stderr.data.String(),
+        ExitCode: -1, Truncated: stdout.truncated || stderr.truncated,
+    &#125;
+    if err == nil &#123;
+        result.ExitCode = 0
+        return result, nil
+    &#125;
+
+    cleanupCtx, stop := context.WithTimeout(context.Background(), 3*time.Second)
+    defer stop()
+    remove := exec.CommandContext(cleanupCtx, &quot;/usr/bin/docker&quot;, &quot;rm&quot;, &quot;-f&quot;, name)
+    remove.Env = cmd.Env
+    if cleanupErr := remove.Run(); cleanupErr != nil &#123;
+        log.Printf(&quot;cleanup unconfirmed: %s: %v&quot;, name, cleanupErr)
+    &#125;
+    if runCtx.Err() != nil &#123;
+        result.TimedOut = errors.Is(runCtx.Err(), context.DeadlineExceeded)
+        return result, runCtx.Err()
+    &#125;
+    var exitErr *exec.ExitError
+    if errors.As(err, &amp;exitErr) &#123;
+        result.ExitCode = exitErr.ExitCode()
+    &#125;
+    return result, err
+&#125;
+</code></pre>
+<p>组装时把 DockerRunner 注入 Tool：</p>
+<pre><code class="go">tool := PythonTool&#123;runner: DockerRunner&#123;&#125;&#125;
+input := json.RawMessage(`&#123;&quot;code&quot;:&quot;print(sum(range(1, 101)))&quot;&#125;`)
+result, err := tool.Call(ctx, input)
+</code></pre>
+<p>正常情况下，stdout 是 5050 和一个换行符。这里有几个值得仔细看的细节：</p>
+<ul>
+<li>代码通过标准输入进入 Python，不参与宿主命令解析。Python 的 -I 减少环境配置影响，-B 禁止写入字节码缓存，两者都不能代替系统隔离。</li>
+<li>根文件系统只读，临时工作区使用有大小限制的 tmpfs。没有挂载宿主工作目录，也没有把运行时管理接口交给容器。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/container/run/">Docker 运行参数</a> 由 Runner 固定。内存和 Swap 总上限设成相同值，实际效果要在目标节点验证。</li>
+<li>这个例子保留 CLI 错误，不凭退出码断定是 Python 异常还是基础设施故障。正式实现应分开收集容器状态和运行时错误，避免把内部诊断直接返回模型。</li>
+</ul>
+<h3 id="为什么-Context-超时后容器还可能在运行"><a href="#为什么-Context-超时后容器还可能在运行" class="headerlink" title="为什么 Context 超时后容器还可能在运行"></a>为什么 Context 超时后容器还可能在运行</h3><p>Go 启动的是 Docker CLI，创建并管理容器的是 Docker Daemon。Context 到期时，CommandContext 默认终止本地 CLI，不能据此断言远端的容器已经退出。–rm 也只负责容器退出后的删除。</p>
+<p>因此示例用独立的清理 Context 尝试删除实例。如果复用已经取消的请求 Context，清理命令可能根本不会启动。</p>
+<p>这个补救仍不可靠：容器可能已被自动删除，也可能创建请求尚未完成，删除请求先到达。两种情况都可能提示“找不到容器”，后者却会留下仍在运行的实例。更不用说 Worker 直接崩溃时，清理代码根本没有机会执行。</p>
+<p><strong>请求结束、程序退出、实例销毁，是三个需要分别确认的事件。</strong></p>
+<h2 id="五、从课堂实现到多租户服务"><a href="#五、从课堂实现到多租户服务" class="headerlink" title="五、从课堂实现到多租户服务"></a>五、从课堂实现到多租户服务</h2><p>课堂版本把运行时管理权限交给了 Agent 所在进程。<a target="_blank" rel="noopener" href="https://docs.docker.com/engine/security/">Docker Daemon 的控制权限</a> 很高，不能把它当作普通业务接口，更不能把 Docker Socket 挂进执行环境。</p>
+<p>生产部署时，先把创建实例的权限移到专用 Worker。Agent 只持有调用 Sandbox API 的受限身份。</p>
+<pre><code class="text">Go Agent → PythonTool → RemoteRunner
+                            │
+控制面    Sandbox API → 认证与授权 → 策略解析 → 配额预留 → 调度队列
+                            │                              │
+                     执行记录与审计事件                      │
+                            │                              ▼
+执行面    Reconciler ← 运行时清单 ← Backend ← 专用 Worker
+                                     │
+                               一次性执行环境 → 产物校验与存储
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>教学实现</th>
+<th>生产环境还需要解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每次创建新容器</td>
+<td>输入文件、缓存、产物、日志和结果查询都按租户授权</td>
+</tr>
+<tr>
+<td>单实例资源上限</td>
+<td>租户配额原子预留、公平排队、会话累计预算</td>
+</tr>
+<tr>
+<td>本地镜像</td>
+<td>构建来源、镜像准入、版本撤销</td>
+</tr>
+<tr>
+<td>同步等待命令返回</td>
+<td>持久化状态、幂等提交、取消与执行租约</td>
+</tr>
+<tr>
+<td>失败时尝试删除</td>
+<td>运行时状态核对、孤儿回收、失败告警</td>
+</tr>
+<tr>
+<td>应用日志</td>
+<td>能追踪授权决定和最终清理结果的审计事件</td>
+</tr>
+</tbody></table>
+<h3 id="请求、策略和执行计划分开"><a href="#请求、策略和执行计划分开" class="headerlink" title="请求、策略和执行计划分开"></a>请求、策略和执行计划分开</h3><p>不要设计一个同时接收 code、image、mounts 和 privileged 的通用执行接口。请求表示业务意图，策略表示服务端授权，执行计划则是两者经过校验后产生的内部对象。</p>
+<pre><code class="go">type ExecuteRequest struct &#123;
+    Language  string   `json:&quot;language&quot;`
+    Code      string   `json:&quot;code&quot;`
+    InputRefs []string `json:&quot;input_refs,omitempty&quot;`
+&#125;
+
+type ExecutionPolicy struct &#123;
+    ID, Version, Backend, ImageDigest string
+    Timeout                          time.Duration
+    MemoryBytes                      int64
+    Required                         Capabilities
+&#125;
+
+type ExecutionPlan struct &#123;
+    ExecutionID, TenantID string
+    Code                  string
+    ApprovedInputs        []string
+    Policy                ExecutionPolicy
+    ExpiresAt             time.Time
+&#125;
+</code></pre>
+<p>TenantID 来自认证身份。服务端根据身份、已授权任务类型和语言选择策略，验证每个输入引用，再生成计划。假设普通用户请求数据分析环境，但没有对应权限，不能因为模型声称需要 pandas 就自动切换到资源更高的策略。</p>
+<p>如果允许请求更短的执行时间，规则只能收紧：</p>
+<pre><code class="go">func effectiveTimeout(maximum, requested time.Duration) time.Duration &#123;
+    if requested &lt;= 0 &#123;
+        return maximum
+    &#125;
+    return min(maximum, requested)
+&#125;
+</code></pre>
+<p>平台上限 30 秒，租户上限 10 秒，请求 60 秒，实际最多 10 秒。授权能力取交集，资源上限取最小值。平台配置本身也要校验，缺少上限时拒绝执行。</p>
+<p>Go 结构体不是不可变对象。计划中的切片需要复制，策略版本和镜像摘要需要固定。可以只向队列投递执行 ID，Worker 从可信存储读取计划，校验归属、有效期和撤销状态。外部请求不能直接反序列化到计划里。</p>
+<h3 id="后端可替换，隔离要求不能降级"><a href="#后端可替换，隔离要求不能降级" class="headerlink" title="后端可替换，隔离要求不能降级"></a>后端可替换，隔离要求不能降级</h3><p>对 Agent 保留简单的 Runner.Run，对 Worker 则把生命周期拆开：</p>
+<pre><code class="go">type Capabilities struct &#123;
+    IndependentKernel bool
+    DenyNetwork       bool
+    MemoryLimit       bool
+    ForcedTermination bool
+&#125;
+
+type Backend interface &#123;
+    Capabilities() Capabilities
+    Create(context.Context, ExecutionPlan) (string, error)
+    Execute(context.Context, string, ExecutionPlan) (RunResult, error)
+    Stop(context.Context, string) error
+    Destroy(context.Context, string) error
+&#125;
+</code></pre>
+<p>Worker 从服务端注册表按策略选择 Backend，创建前先检查能力：</p>
+<pre><code class="go">func selectBackend(registry map[string]Backend, policy ExecutionPolicy) (Backend, error) &#123;
+    backend, ok := registry[policy.Backend]
+    if !ok &#123;
+        return nil, errors.New(&quot;unknown backend&quot;)
+    &#125;
+    need, have := policy.Required, backend.Capabilities()
+    if (need.IndependentKernel &amp;&amp; !have.IndependentKernel) ||
+        (need.DenyNetwork &amp;&amp; !have.DenyNetwork) ||
+        (need.MemoryLimit &amp;&amp; !have.MemoryLimit) ||
+        (need.ForcedTermination &amp;&amp; !have.ForcedTermination) &#123;
+        return nil, errors.New(&quot;required isolation unavailable&quot;)
+    &#125;
+    return backend, nil
+&#125;
+</code></pre>
+<p>例如，订单分析策略要求断网，托管后端无法强制断网，就不能派给它。策略要求独立 Guest Kernel，微虚机资源不足时只能等待或拒绝，不能静默切换到普通容器。</p>
+<p>能力声明只是筛选条件。真正执行时，还需要确认所选节点支持对应限制、后端确实应用了策略。无法确认时不要启动用户代码。</p>
+<h2 id="六、让每一次执行都能回收、能审计"><a href="#六、让每一次执行都能回收、能审计" class="headerlink" title="六、让每一次执行都能回收、能审计"></a>六、让每一次执行都能回收、能审计</h2><h3 id="将执行结果与清理状态分开"><a href="#将执行结果与清理状态分开" class="headerlink" title="将执行结果与清理状态分开"></a>将执行结果与清理状态分开</h3><pre><code class="text">执行状态：Pending → Queued → Creating → Running → Succeeded / Failed / TimedOut / Cancelled
+清理状态：NotCreated → Allocated → Cleaning → Destroyed / CleanupFailed
+</code></pre>
+<p>一个任务完全可能计算成功、报表也已上传，但底层实例删除失败。只保留一个 Success 字段，就看不到正在占用资源的实例。</p>
+<p>更可靠的流程是：</p>
+<ol>
+<li>调度前原子预留配额，持久化执行 ID、策略快照和租约到期时间。</li>
+<li>创建实例时写入可信的执行 ID 标签。即使 Worker 在保存实例 ID 前崩溃，也能从运行时清单反查任务。</li>
+<li>取消或超时后调用 Stop，再调用幂等的 Destroy，确认实例消失后释放对应计算配额。</li>
+<li>独立的 Reconciler 定期比对数据库和运行时清单，处理过期租约、孤儿实例及清理失败。控制面失联时，执行节点也要能按本地期限终止任务。</li>
+</ol>
+<p>提交接口还需要幂等键。以租户和幂等键建立唯一约束，再绑定请求摘要。同键同内容返回已有任务，同键不同内容拒绝。它能避免重复提交，但不能保证外部操作恰好执行一次。</p>
+<h3 id="审计要能解释一次授权决定"><a href="#审计要能解释一次授权决定" class="headerlink" title="审计要能解释一次授权决定"></a>审计要能解释一次授权决定</h3><p>假设用户问：“这次报表是谁生成的，用了哪个环境，执行完还保留数据吗？”只有一行 Python 退出码显然不够。</p>
+<p>用同一个 execution_id 串起请求、授权或拒绝、配额预留、实例创建、执行结束、产物导出、资源销毁和配额释放。下面是一条示意事件，摘要做了缩写：</p>
+<pre><code class="json">&#123;
+  &quot;event_type&quot;: &quot;EXECUTION_COMPLETED&quot;,
+  &quot;execution_id&quot;: &quot;exec_73902&quot;,
+  &quot;tenant_id&quot;: &quot;tenant_1001&quot;,
+  &quot;subject_id&quot;: &quot;user_2001&quot;,
+  &quot;agent_id&quot;: &quot;data-analysis-agent&quot;,
+  &quot;policy_id&quot;: &quot;python-data&quot;,
+  &quot;policy_version&quot;: &quot;v3&quot;,
+  &quot;backend&quot;: &quot;gvisor&quot;,
+  &quot;image_digest&quot;: &quot;sha256:8a93...17bc&quot;,
+  &quot;code_hash&quot;: &quot;sha256:32af...89e1&quot;,
+  &quot;exit_code&quot;: 0,
+  &quot;duration_ms&quot;: 438,
+  &quot;timestamp&quot;: &quot;2026-12-15T10:00:00+08:00&quot;
+&#125;
+</code></pre>
+<p>这条事件只能证明计算结束。还要查 INSTANCE_DESTROYED 和产物留存策略，才能回答数据是否仍然存在。</p>
+<p>默认记录摘要和受控引用，不把完整代码、订单明细、凭证或原始输出复制到日志。状态更新和待投递的审计事件可以放在同一数据库事务中，再由后台可靠投递到独立、限制修改的审计存储。</p>
+<h2 id="七、上线前怎么验收"><a href="#七、上线前怎么验收" class="headerlink" title="七、上线前怎么验收"></a>七、上线前怎么验收</h2><table>
+<thead>
+<tr>
+<th>验证场景</th>
+<th>应观察到的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>请求包含额外权限字段或其他租户的文件引用</td>
+<td>创建实例前拒绝，并记录原因</td>
+</tr>
+<tr>
+<td>计算正常、程序报错、运行时不可用</td>
+<td>返回三种可区分的结果</td>
+</tr>
+<tr>
+<td>输出超过预算</td>
+<td>保留内容有上限，Worker 内存稳定</td>
+</tr>
+<tr>
+<td>用户在创建过程中取消</td>
+<td>最终没有遗留实例，配额正确释放</td>
+</tr>
+<tr>
+<td>Worker 在实例创建后退出</td>
+<td>后台能按执行 ID 找回并回收实例</td>
+</tr>
+<tr>
+<td>满足隔离要求的后端不可用</td>
+<td>排队或拒绝，不降低隔离要求</td>
+</tr>
+<tr>
+<td>重复提交同一请求</td>
+<td>返回已有任务，不重复预留配额</td>
+</tr>
+<tr>
+<td>计算成功但删除失败</td>
+<td>结果可追踪，清理失败告警且持续重试</td>
+</tr>
+</tbody></table>
+<p>最后再回到订单例子。即使 Sandbox 完全断网，模型仍能读到工具输出。如果它还有发邮件的工具，订单数据就可能经过 Agent 上下文离开系统。因此发送报表需要独立校验收件人、数据范围和用户授权，工具输出里的文字也不能成为新的授权指令。</p>
+<p>设计 Go Agent 时，可以把责任记成四个问题：<strong>Tool 接受什么？策略允许什么？Runner 实际执行了什么？谁能证明资源已经回收？</strong> 这四个问题都有明确答案，代码执行才算有了完整的边界。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
