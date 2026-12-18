@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Go Agent 面试复盘（一）从 Function Calling 到退款幂等 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Go Agent 面试复盘（一）从 Function Calling 到退款幂等</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/18
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00a596">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>“订单和库存能并发查吗？”我的第一反应是能，两个都是读操作。复盘时我才想到另一个问题：“用户只给了订单号，查库存的 SKU 从哪来？”</p>
+<p>这就是我在第一课里最容易跳过的一步。我知道 Go 怎么把两个函数并发跑起来，却还没看清这两个函数分别需要什么数据。下面用一笔订单走完 Function Calling，再复盘三轮模拟面试里的十道题。每题先留着我当时的思路，方便下次遮住答案再答一遍。</p>
+<span id="more"></span>
+
+<h2 id="一、基础知识：模型提出调用，谁负责执行？"><a href="#一、基础知识：模型提出调用，谁负责执行？" class="headerlink" title="一、基础知识：模型提出调用，谁负责执行？"></a>一、基础知识：模型提出调用，谁负责执行？</h2><h3 id="从一次订单查询看完整协议"><a href="#从一次订单查询看完整协议" class="headerlink" title="从一次订单查询看完整协议"></a>从一次订单查询看完整协议</h3><p>用户问：“订单 ORD-10001 发货了吗？”模型了解“发货”的含义，但当前订单的状态保存在业务系统里。<strong>Function Calling</strong> 是模型以结构化形式提出函数调用请求、应用执行并回传结果的机制。</p>
+<p>这里用 Chat Completions 风格的消息举例。先把当前可用工具的定义交给模型。</p>
+<pre><code class="json">&#123;
+  &quot;type&quot;: &quot;function&quot;,
+  &quot;function&quot;: &#123;
+    &quot;name&quot;: &quot;get_order&quot;,
+    &quot;description&quot;: &quot;按订单号查询订单的支付和履约状态。只读，不创建退款。&quot;,
+    &quot;parameters&quot;: &#123;
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: &#123;
+        &quot;order_id&quot;: &#123; &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 &#125;
+      &#125;,
+      &quot;required&quot;: [&quot;order_id&quot;],
+      &quot;additionalProperties&quot;: false
+    &#125;
+  &#125;
+&#125;
+</code></pre>
+<p><code>name</code> 供程序定位工具，<code>description</code> 帮助模型判断适用场景，<code>parameters</code> 用 JSON Schema 声明参数结构。Go 函数实现、数据库连接和访问凭证都留在服务端。</p>
+<p>模型可能返回下面这条 Assistant 消息。<strong>此时还没有查询数据库。</strong></p>
+<pre><code class="json">&#123;
+  &quot;role&quot;: &quot;assistant&quot;,
+  &quot;tool_calls&quot;: [
+    &#123;
+      &quot;id&quot;: &quot;call_01&quot;,
+      &quot;type&quot;: &quot;function&quot;,
+      &quot;function&quot;: &#123;
+        &quot;name&quot;: &quot;get_order&quot;,
+        &quot;arguments&quot;: &quot;&#123;\&quot;order_id\&quot;:\&quot;ORD-10001\&quot;&#125;&quot;
+      &#125;
+    &#125;
+  ]
+&#125;
+</code></pre>
+<p>运行时（Runtime）根据名称查找工具，解析参数，检查当前用户能否读取这笔订单，再调用订单服务。假设服务明确返回已支付、尚未发货，运行时把下面这条消息接在原始 Assistant 消息之后。</p>
+<pre><code class="json">&#123;
+  &quot;role&quot;: &quot;tool&quot;,
+  &quot;tool_call_id&quot;: &quot;call_01&quot;,
+  &quot;content&quot;: &quot;&#123;\&quot;payment_status\&quot;:\&quot;PAID\&quot;,\&quot;fulfillment_status\&quot;:\&quot;NOT_SHIPPED\&quot;&#125;&quot;
+&#125;
+</code></pre>
+<p>下一次请求包含用户问题、模型发出的工具调用和对应结果。现在模型就有依据回答“订单已支付，尚未发货”。在这条最短路径上，用户提问一次，调用模型两次，执行业务工具一次。如果第一次只返回 <code>PAID</code>，仍然缺少发货证据。</p>
+<h3 id="一张表区分容易混淆的概念"><a href="#一张表区分容易混淆的概念" class="headerlink" title="一张表区分容易混淆的概念"></a>一张表区分容易混淆的概念</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+<th>订单场景里的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool Schema</td>
+<td>描述工具及其输入契约</td>
+<td><code>get_order</code> 要求传入字符串 <code>order_id</code></td>
+</tr>
+<tr>
+<td>Tool Call</td>
+<td>模型提出的一次调用请求</td>
+<td>用 <code>ORD-10001</code> 查询订单</td>
+</tr>
+<tr>
+<td>Tool Result</td>
+<td>运行时回传的结果或错误</td>
+<td>已发货、无权限或查询超时</td>
+</tr>
+<tr>
+<td>Tool Registry</td>
+<td>从工具名找到定义和执行实现的注册表</td>
+<td>查找 <code>get_order</code> 对应的 Go 实现</td>
+</tr>
+<tr>
+<td>Agent Loop</td>
+<td>模型决策、执行工具、观察结果和再次决策的循环</td>
+<td>先查订单，再查物流，最后回答</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>可供恢复的持久化进度</td>
+<td>已取得退款单号，通知待发送</td>
+</tr>
+<tr>
+<td>幂等性</td>
+<td>对同一业务操作重复提交，业务效果与成功执行一次相同</td>
+<td>请求重试三次，实际只退款一次</td>
+</tr>
+</tbody></table>
+<h3 id="一个任务中为什么会有这么多-ID？"><a href="#一个任务中为什么会有这么多-ID？" class="headerlink" title="一个任务中为什么会有这么多 ID？"></a>一个任务中为什么会有这么多 ID？</h3><pre><code class="text">Session s1  一段对话
+└── Run r1  处理这次用户请求
+    ├── Operation op1  查询订单
+    │   └── Tool Call c1
+    ├── Operation op2  退回这笔款项
+    │   ├── Tool Call c2  首次请求，响应丢失
+    │   └── Tool Call c3  模型再次提出同一操作，先核对 op2
+    └── Operation op3  发送退款结果通知
+        └── Tool Call c4
+</code></pre>
+<p>这里的 <code>Operation ID</code> 是应用为逻辑业务操作设计的标识。模型协议里的 <code>Tool Call ID</code> 负责把请求与结果配对，无法自动判断 <code>c2</code> 和 <code>c3</code> 是不是同一笔退款。运行时要保存这种对应关系。一次 HTTP 重试甚至可能完全没有新的 Tool Call。</p>
+<p>我的记法是，<strong>结果要回给哪次调用，找 Call ID。业务上究竟要做几笔，找 Operation ID。整次任务执行到哪里了，查 Run 和 Checkpoint。</strong></p>
+<h2 id="二、第一轮面试：工具调用、选择与幂等"><a href="#二、第一轮面试：工具调用、选择与幂等" class="headerlink" title="二、第一轮面试：工具调用、选择与幂等"></a>二、第一轮面试：工具调用、选择与幂等</h2><p>以下“我的初答”按当时的回答整理，保留原来的判断和不确定之处。“面试回答”是复盘后可以直接口述的版本。</p>
+<h3 id="01-Function-Calling-的原理是什么？模型和-Runtime-各做什么？"><a href="#01-Function-Calling-的原理是什么？模型和-Runtime-各做什么？" class="headerlink" title="01. Function Calling 的原理是什么？模型和 Runtime 各做什么？"></a>01. Function Calling 的原理是什么？模型和 Runtime 各做什么？</h3><p><strong>我的初答</strong>　模型结合用户问题、上下文和工具信息推理，返回 Tool Call。Agent 执行后把结果和之前的信息一起发给模型，直到得出结果。</p>
+<p><strong>复盘</strong>　主流程已经讲清楚了。最容易被追问的是“之前的信息”具体包含什么，以及模型一直请求工具时谁来停。</p>
+<p><strong>面试回答</strong>　Runtime 提供可用工具的名称、描述和参数 Schema。模型可以直接回答，也可以输出一个或多个带 ID 的调用请求。Runtime 校验参数、权限和业务条件，执行后保留原始调用消息，并按 ID 回传结果。模型基于新证据继续决策。运行时还要处理取消、超时、最大步数和重复调用。到达预算上限时应说明已完成和未完成的部分，不能把中断标为成功。</p>
+<h3 id="02-有-100-个工具时怎么选？选错工具和填错参数怎么处理？"><a href="#02-有-100-个工具时怎么选？选错工具和填错参数怎么处理？" class="headerlink" title="02. 有 100 个工具时怎么选？选错工具和填错参数怎么处理？"></a>02. 有 100 个工具时怎么选？选错工具和填错参数怎么处理？</h3><p><strong>我的初答</strong>　显式指定时按名称找，否则可能有某种算法选出最合适的工具。参数错了就给清晰的错误提示，选错工具也许可以类似处理。</p>
+<p><strong>复盘</strong>　当时我把两个问题混在一起了。一个是“哪些工具值得放进上下文”，另一个是“模型看见这些工具以后选哪个”。还有一个危险的反例，用户问“退款到账了吗”，模型却调用了 <code>create_refund</code>。即使订单号和金额完全合法，这次操作仍然越过了用户的授权。</p>
+<p><strong>面试回答</strong>　先按租户、用户权限和任务范围过滤工具。候选少时，模型可以直接根据问题、描述和参数定义做选择。候选很多时，可以再用业务路由、BM25 或向量检索缩小集合，然后让模型选择。显式命令可以走确定性路由，支持 <code>tool_choice</code> 的接口也可以限制选择范围。执行前仍需鉴权。</p>
+<table>
+<thead>
+<tr>
+<th>出错位置</th>
+<th>例子</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参数格式</td>
+<td>订单号传成数字</td>
+<td>返回字段名、预期类型，允许有限次修正</td>
+</tr>
+<tr>
+<td>必要信息缺失</td>
+<td>用户有两个订单，没说查哪个</td>
+<td>先查可用上下文，仍有歧义就询问</td>
+</tr>
+<tr>
+<td>工具语义</td>
+<td>用户查退款进度，模型要创建退款</td>
+<td>拦截写请求，改用只读工具</td>
+</tr>
+<tr>
+<td>数据权限</td>
+<td>查询其他用户的订单</td>
+<td>服务端拒绝，不能靠换参数绕过</td>
+</tr>
+<tr>
+<td>工具结果过大</td>
+<td>批量查询把整页明细塞回模型</td>
+<td>优先投影、分页或聚合，必要时保存受控回执，回传引用及完整性说明</td>
+</tr>
+</tbody></table>
+<p>工具是否选对，可以用带预期工具和允许操作范围的样本评估。参数通过率和 HTTP 成功率无法告诉我们用户到底要查退款还是发起退款。</p>
+<h3 id="03-库存调拨已经成功，响应却丢了，模型又请求一次怎么办？"><a href="#03-库存调拨已经成功，响应却丢了，模型又请求一次怎么办？" class="headerlink" title="03. 库存调拨已经成功，响应却丢了，模型又请求一次怎么办？"></a>03. 库存调拨已经成功，响应却丢了，模型又请求一次怎么办？</h3><p><strong>我的初答</strong>　当时没有完整方案。</p>
+<p><strong>复盘</strong>　后来想到用 Operation ID，是因为我先把问题改写成“下游凭什么知道这是上一笔调拨的重试”。只在 Agent 进程里加锁，挡不住其他实例或重启后的重复提交。</p>
+<p><strong>面试回答</strong>　我会在第一次写入前为这笔调拨分配稳定的操作 ID 并持久化，重试和恢复时复用它。业务服务用租户和操作 ID 做唯一约束，用规范化业务参数的指纹检测冲突。相同操作、相同参数且已经成功，就返回原调拨单。相同操作却更改了数量，需要拒绝冲突。库存变更、调拨单和幂等结果在同库时放进一个事务。跨服务调用还要依赖下游的幂等或结果查询能力。</p>
+<h3 id="一个-Go-练习：到底哪个键生效了？"><a href="#一个-Go-练习：到底哪个键生效了？" class="headerlink" title="一个 Go 练习：到底哪个键生效了？"></a>一个 Go 练习：到底哪个键生效了？</h3><p>在本地库存模拟器里，执行器把键写进 HTTP Header，业务 Handler 却从 JSON Body 解码 <code>idempotency_key</code>。只看执行器，很容易误以为幂等已经贯通。下面是一次本地 Handler 测试的结果，初始库存 18 件，每次调拨 2 件，四次请求按表中顺序执行。</p>
+<table>
+<thead>
+<tr>
+<th>Header 中的键</th>
+<th>Body 中的键</th>
+<th>结果</th>
+<th align="right">剩余库存</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>call1</td>
+<td>空</td>
+<td>400，缺少幂等键</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>call1</td>
+<td>op1</td>
+<td>创建 TR-0001</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>call2</td>
+<td>op1</td>
+<td>返回 TR-0001</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>call2</td>
+<td>op2</td>
+<td>创建 TR-0002</td>
+<td align="right">14</td>
+</tr>
+</tbody></table>
+<p>第二、三行只换 Header，库存没有再扣。第三、四行只换 Body，库存又少了两件。<strong>这个接口实际认的是 Body 里的键。</strong> 这组测试覆盖了业务 Handler 和内存服务，不能据此声称已经验证多实例或重启恢复。</p>
+<p>如果要改，我会先约定由可信 Runtime 注入业务操作 ID，统一请求字段。迁移期如果同时接收两处的键，值冲突就拒绝请求，并补一条从执行器到业务服务的集成测试。</p>
+<h2 id="三、第二轮追问：工具定义、并发和-ID"><a href="#三、第二轮追问：工具定义、并发和-ID" class="headerlink" title="三、第二轮追问：工具定义、并发和 ID"></a>三、第二轮追问：工具定义、并发和 ID</h2><h3 id="04-模型已经学过很多知识，为什么还要提供工具定义？"><a href="#04-模型已经学过很多知识，为什么还要提供工具定义？" class="headerlink" title="04. 模型已经学过很多知识，为什么还要提供工具定义？"></a>04. 模型已经学过很多知识，为什么还要提供工具定义？</h3><p><strong>我的初答</strong>　工具太多，上下文加载会很慢。</p>
+<p><strong>复盘</strong>　这解释了为什么要减少工具数量，却没有回答为什么要提供定义。想象我刚刚上线一个内部查询接口，模型凭什么知道它今天改了参数，又对哪个租户开放？</p>
+<p><strong>面试回答</strong>　训练知识无法反映当前系统安装了哪些工具、启用哪个版本、接受什么参数。模型推理时需要能访问本轮有效的工具定义。无状态调用通常由应用显式传入，服务端会话或缓存可以复用部分信息。工具定义越多，输入预算和选择难度通常越高，所以还要做按需加载。最终权限以执行时的校验为准。</p>
+<h3 id="05-三个查询能否并发？结果乱序返回怎么配对？"><a href="#05-三个查询能否并发？结果乱序返回怎么配对？" class="headerlink" title="05. 三个查询能否并发？结果乱序返回怎么配对？"></a>05. 三个查询能否并发？结果乱序返回怎么配对？</h3><p><strong>我的初答</strong>　没有依赖就能并发，有依赖就设计工作流。也许可以看返回结构来判断，或者用 Tool Call ID。</p>
+<p><strong>复盘</strong>　“没有依赖”是对的，但需要列出证据。至于结果配对，只要同时查询两个订单，两份结果的结构完全相同，靠结构猜就失效了。</p>
+<p><strong>面试回答</strong>　我先检查每个调用的入参是否齐全、是否依赖前一步结论、会不会争用共享资源，再看下游并发限额。独立查询可以限并发执行。每个结果都带对应的 <code>tool_call_id</code>，完成顺序不影响配对。存在依赖时，后续步骤可以由工作流调度，也可以等上一轮工具结果回传后让模型继续决策。</p>
+<p>Go 里可以预分配结果切片，让每个 goroutine 只写自己的下标。下面的函数假设调用已经通过授权和依赖检查，<code>execute</code> 支持并发、遵守 Context，返回可安全展示的结果或内部错误。</p>
+<pre><code class="go">type Call struct &#123;
+    ID, Name, Arguments string
+&#125;
+
+type Result struct &#123;
+    CallID, Content string
+    Err             error
+&#125;
+
+func runBatch(ctx context.Context, calls []Call,
+    execute func(context.Context, Call) (string, error),
+) []Result &#123;
+    out := make([]Result, len(calls))
+    slots := make(chan struct&#123;&#125;, 5)
+    var wg sync.WaitGroup
+
+    for i, call := range calls &#123;
+        wg.Add(1)
+        go func(i int, c Call) &#123;
+            defer wg.Done()
+            select &#123;
+            case slots &lt;- struct&#123;&#125;&#123;&#125;:
+                defer func() &#123; &lt;-slots &#125;()
+            case &lt;-ctx.Done():
+                out[i] = Result&#123;CallID: c.ID, Err: ctx.Err()&#125;
+                return
+            &#125;
+
+            child, cancel := context.WithTimeout(ctx, 10*time.Second)
+            defer cancel()
+            content, err := execute(child, c)
+            out[i] = Result&#123;CallID: c.ID, Content: content, Err: err&#125;
+        &#125;(i, call)
+    &#125;
+    wg.Wait()
+    return out
+&#125;
+</code></pre>
+<p>这段示例需要 <code>context</code>、<code>sync</code> 和 <code>time</code>。下标保留原顺序，Call ID 负责协议关联。切片长度固定、各自写不同元素、主协程在 <code>Wait</code> 后读取，所以这里不用给切片加锁。换成多个 goroutine 同时 <code>append</code> 到同一个切片就不安全了。</p>
+<p>还有两个边界值得追问。信号量只限制同时执行的工具数量，大批量任务可改用固定 worker 池。单工具的 10 秒从取得执行名额后才开始算，整个批次的等待上限需要由父 Context 控制。</p>
+<h3 id="06-为什么不能直接拿-Run-ID-做所有工具的幂等键？"><a href="#06-为什么不能直接拿-Run-ID-做所有工具的幂等键？" class="headerlink" title="06. 为什么不能直接拿 Run ID 做所有工具的幂等键？"></a>06. 为什么不能直接拿 Run ID 做所有工具的幂等键？</h3><p><strong>我的初答</strong>　有些工具已经调过，只用 Run ID 可能还会重复执行。</p>
+<p><strong>复盘</strong>　我意识到 ID 的粒度有问题，却把典型后果说反了。同一 Run 内复用一个键，最直观的风险是第二笔合法业务被误拦。换成每次都变的 Call ID，又可能漏掉真正的重试。</p>
+<p><strong>面试回答</strong>　用户要求“从美国仓分两笔调拨，每笔 10 件到深圳仓”。同一个 Run、同一个工具、相同参数，仍然要创建两张调拨单。两笔操作应分别分配 <code>op_A</code> 和 <code>op_B</code>。第一笔超时重试仍用 <code>op_A</code>。参数指纹负责检测同一笔的内容有没有变，不能替用户决定总共要做几笔。</p>
+<table>
+<thead>
+<tr>
+<th>只用这个值做幂等键</th>
+<th>反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Run ID</td>
+<td>一次任务要调拨两笔，第二笔被误拦</td>
+</tr>
+<tr>
+<td>Run ID + 工具名</td>
+<td>同一工具在一次任务里合法执行两次</td>
+</tr>
+<tr>
+<td>参数 Hash</td>
+<td>用户明确要求分成两笔相同数量的调拨</td>
+</tr>
+<tr>
+<td>Tool Call ID</td>
+<td>模型重提同一操作时可能换了 ID</td>
+</tr>
+</tbody></table>
+<p>如果模型再次提出相同参数的写请求，运行时还需要结合已确认的计划步骤、审批记录或业务单号判断它指向哪一笔。证据不足时先查状态，仍有歧义就向用户确认。</p>
+<h2 id="四、第三轮综合题：查物流、查库存、退款和通知"><a href="#四、第三轮综合题：查物流、查库存、退款和通知" class="headerlink" title="四、第三轮综合题：查物流、查库存、退款和通知"></a>四、第三轮综合题：查物流、查库存、退款和通知</h2><blockquote>
+<p>帮我查询订单 ORD-10001 的物流状态和商品库存。如果订单还没有发货，就帮我退款，并发送消息通知我。</p>
+</blockquote>
+<p>这一题有五个工具。先看签名，再决定执行顺序。</p>
+<pre><code class="go">type OrderTools interface &#123;
+    GetOrder(orderID string) (Order, error)
+    GetInventory(sku string) (Inventory, error)
+    GetLogistics(logisticsID string) (Logistics, error)
+    CreateRefund(orderID string, amount int) (Refund, error)
+    SendNotification(userID, content string) error
+&#125;
+</code></pre>
+<p>题目给出的订单查询结果只有下面这些信息。</p>
+<pre><code class="json">&#123;
+  &quot;order_id&quot;: &quot;ORD-10001&quot;,
+  &quot;sku&quot;: &quot;SKU-001&quot;,
+  &quot;user_id&quot;: &quot;U-001&quot;,
+  &quot;amount&quot;: 100,
+  &quot;logistics_id&quot;: &quot;SF-001&quot;,
+  &quot;status&quot;: &quot;PAID&quot;
+&#125;
+</code></pre>
+<h3 id="07-哪些工具可以并发？为什么？"><a href="#07-哪些工具可以并发？为什么？" class="headerlink" title="07. 哪些工具可以并发？为什么？"></a>07. 哪些工具可以并发？为什么？</h3><p><strong>我的初答</strong>　先并发查询订单和库存，再根据订单是否发货决定要不要退款。</p>
+<p><strong>复盘</strong>　用户只给了订单号。<code>GetInventory</code> 的 SKU 和 <code>GetLogistics</code> 的物流单号都来自 <code>GetOrder</code>。拿到订单以后，才出现第一组可以并发的调用。</p>
+<p><strong>面试回答</strong>　我会先把每个工具的入参来源列出来，再画执行顺序。</p>
+<pre><code class="text">用户给出 order_id
+  └─ GetOrder
+      ├─ sku ──────────→ GetInventory ──────────────→ 汇总库存
+      ├─ logistics_id ─→ GetLogistics ─→ 核对权威履约状态
+      │                                  ├─ 已发货 → 不退款
+      │                                  ├─ 未知   → 暂停退款，核实状态
+      │                                  └─ 未发货 → 校验授权和退款资格
+      │                                                └─ CreateRefund
+      └─ user_id ──────────────────────────→ 确认退款结果后通知收件人
+</code></pre>
+<p>这里有两类依赖。没有 SKU 就无法构造库存查询，属于<strong>数据依赖</strong>。拿到了金额和订单号，仍要满足“未发货”才能退款，属于<strong>控制依赖</strong>。物流单号存在也未必说明已经发货，面单可能只是预先创建好了。</p>
+<h3 id="08-模型决定退款，Runtime-还要检查什么？"><a href="#08-模型决定退款，Runtime-还要检查什么？" class="headerlink" title="08. 模型决定退款，Runtime 还要检查什么？"></a>08. 模型决定退款，Runtime 还要检查什么？</h3><p><strong>我的初答</strong>　先看订单是否满足退款要求，再看上下文和其他工具结果能否凑齐参数。</p>
+<p><strong>复盘</strong>　我检查了“能否构造这个请求”，还要补上“谁允许这样做”和“真正提交时条件还成立吗”。</p>
+<p><strong>面试回答</strong>　Runtime 从认证上下文获取身份，确认租户、订单归属、操作权限和用户授权范围。金额按业务系统的可退金额核对，不能只看模型生成的数字。按风险策略判断是否需要人工审批，审批应绑定具体订单、金额和操作 ID。提交时携带稳定幂等键，记录脱敏的审计结果。</p>
+<p>再看一个有时间差的例子。</p>
+<pre><code class="text">10:00:00  Agent 查到订单尚未发货
+10:00:02  仓库发货
+10:00:05  Agent 提交退款请求
+</code></pre>
+<p>这是检查与使用之间的竞态（TOCTOU）。订单服务需要在实际写入时通过事务、版本条件或状态机重新验证退款资格。只在 Prompt 中写“发货后禁止退款”，无法防止这五秒内发生的状态变化。</p>
+<h3 id="09-库存查询失败，整个-Agent-应该终止吗？"><a href="#09-库存查询失败，整个-Agent-应该终止吗？" class="headerlink" title="09. 库存查询失败，整个 Agent 应该终止吗？"></a>09. 库存查询失败，整个 Agent 应该终止吗？</h3><p><strong>我的初答</strong>　先分析错误，参数错了让模型自己修正，其他错误可以重试。</p>
+<p><strong>复盘</strong>　我只回答了“怎么重试”，漏了面试官真正要问的“失败会阻塞谁”。先分析依赖，再选择恢复方式。</p>
+<p><strong>面试回答</strong>　这个场景里，库存只影响库存回答。只读查询遇到瞬时故障可以在时间预算内有限重试，仍失败就标记库存未知，保留其他结果。若无法确认是否发货，退款分支必须暂停。若退款已成功而通知失败，只恢复通知，并向用户如实说明两项状态。</p>
+<table>
+<thead>
+<tr>
+<th>失败位置</th>
+<th>是否影响退款</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查订单</td>
+<td>阻塞</td>
+<td>核对订单号和访问权限，不猜 SKU 或金额</td>
+</tr>
+<tr>
+<td>查库存</td>
+<td>本题不阻塞</td>
+<td>有限重试，失败则告知库存暂不可用</td>
+</tr>
+<tr>
+<td>查物流</td>
+<td>缺少其他权威证据时阻塞</td>
+<td>核对履约状态，不能把查询失败当作未发货</td>
+</tr>
+<tr>
+<td>提交退款超时</td>
+<td>结果未知</td>
+<td>核对原操作，暂不发送退款成功通知</td>
+</tr>
+<tr>
+<td>发送通知</td>
+<td>不撤销已成功的退款</td>
+<td>恢复通知步骤，必要时按通知 ID 去重</td>
+</tr>
+</tbody></table>
+<p>修正参数需要模型理解语义。处理限流、退避、超时和取消通常可以交给运行时。权限不足不应反复请求，写操作发生超时也不能套用普通查询的重试策略。</p>
+<h3 id="10-退款已经成功，但模型又生成一个-Tool-Call，怎么办？"><a href="#10-退款已经成功，但模型又生成一个-Tool-Call，怎么办？" class="headerlink" title="10. 退款已经成功，但模型又生成一个 Tool Call，怎么办？"></a>10. 退款已经成功，但模型又生成一个 Tool Call，怎么办？</h3><p><strong>我的初答</strong>　根据 Operation ID 判断是否已经执行过。</p>
+<p><strong>复盘</strong>　方向正确，还差一个状态机。查到一条记录，只能证明平台登记过这笔操作。它可能在执行，也可能是下游成功但本地没有收到响应。</p>
+<p><strong>面试回答</strong>　将新调用关联到原退款操作，核对参数指纹，再根据持久化状态决定行为。</p>
+<table>
+<thead>
+<tr>
+<th>操作状态</th>
+<th>收到重复调用时怎么做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pending</td>
+<td>原子领取，避免两个实例同时执行</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>等待或查进度，超时后先核实原执行结果</td>
+</tr>
+<tr>
+<td>Succeeded</td>
+<td>复用原退款单号和结果</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>确认没有成功副作用且错误可恢复后，再决定是否重试</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>用原业务请求号向下游查询或对账，无法确认时转人工核验</td>
+</tr>
+</tbody></table>
+<p>这道题还有个隐藏条件。题目只给了 <code>CreateRefund(orderID, amount)</code>，没有展示幂等键，也没有提供退款结果查询工具。需要确认适配层能否传递稳定请求号、下游是否支持去重或核验。<strong>如果这些能力都没有，单靠本地 Operation ID 无法保证第三方只退款一次。</strong> 此时应停止自动重放，把“结果待核实”说清楚。</p>
+<p>如果退款已确认成功，Checkpoint 可以记录退款单号和待发通知。恢复时单独补发通知。还要考虑下游已经成功、进程却在写 Checkpoint 前崩溃的情况，这也是执行进度与业务幂等都需要保留的原因。</p>
+<h2 id="五、我的复盘：下次面试先拿纸画什么？"><a href="#五、我的复盘：下次面试先拿纸画什么？" class="headerlink" title="五、我的复盘：下次面试先拿纸画什么？"></a>五、我的复盘：下次面试先拿纸画什么？</h2><p>三轮回答里，我对“模型提出请求，程序执行并回传结果”已经能讲清楚。遇到综合题，我却很容易从“可以并发”“可以重试”开始回答。现在我会先画三样东西。</p>
+<ol>
+<li><strong>参数来源表。</strong> 哪些来自用户，哪些来自认证上下文，哪些必须等前一个工具返回？这一步能发现缺失的 SKU，也能避免信任模型生成的用户身份。</li>
+<li><strong>依赖图。</strong> 哪些结果决定业务上能不能继续？把库存失败和物流失败各代入一次，看看影响的是哪条分支。</li>
+<li><strong>操作记录。</strong> 哪两次调用对应同一笔业务？用“一笔调拨重试两次”和“两笔完全相同的调拨”检验幂等设计，两个例子都得成立。</li>
+</ol>
+<h3 id="面试前的一分钟口述"><a href="#面试前的一分钟口述" class="headerlink" title="面试前的一分钟口述"></a>面试前的一分钟口述</h3><blockquote>
+<p>用户只给了订单号，我先查订单，拿到 SKU 和物流单号后再并发查库存和物流。每个结果用 Tool Call ID 关联。库存失败只影响库存回答，无法确认发货状态则暂停退款。提交退款前要核对身份、权限、金额和必要审批，由业务服务在写入时重新检查履约状态。每笔退款有稳定的 Operation ID，超时后先查原操作，成功就复用结果，未知就核验，不能确认时不自动重放。如果只有通知失败，就从通知步骤恢复，最后把各项结果分别告诉用户。</p>
+</blockquote>
+<h3 id="合上文章再答一遍"><a href="#合上文章再答一遍" class="headerlink" title="合上文章再答一遍"></a>合上文章再答一遍</h3><ul>
+<li><input disabled="" type="checkbox"> 能否画出一次订单查询的两次模型请求，并指出哪条消息带有 <code>tool_call_id</code>？</li>
+<li><input disabled="" type="checkbox"> 为什么“工具太多会慢”没有回答“为什么模型需要工具定义”？</li>
+<li><input disabled="" type="checkbox"> 两次查询同一个工具，结果结构相同且乱序返回，怎样配对？</li>
+<li><input disabled="" type="checkbox"> 如果用户同时给了 SKU 和订单号，哪些步骤现在可以提前？若要求查的是订单里的商品，还要验证什么？</li>
+<li><input disabled="" type="checkbox"> 一次 Run 里有两笔合法退款，第一笔又重试了一次。需要几个业务操作 ID？</li>
+<li><input disabled="" type="checkbox"> 退款服务既不支持幂等键，也不能查询结果，超时后能对用户承诺什么？</li>
+</ul>
+<p>我会用最后一道题检查自己是否分清了三件事：模型提出了请求、服务端执行了操作、客户端拿到了确定结果。它们发生在不同的时刻，任何两步之间都可能中断。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
