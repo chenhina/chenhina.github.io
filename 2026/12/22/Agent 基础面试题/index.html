@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Agent 基础面试题 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Agent 基础面试题</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/22
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ffa2c4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>“上次定的是哪天发布？”群里有人问完，又补了一句“那就帮我发个通知”。回答第一句要找到当时的决定，处理第二句还得确认发到哪里、有没有权限、到底发成功了没有。</p>
+<p>我把最近整理的 Agent 面试题按主题放在一起。复习时先看问题，试着用一句话回答，再看加粗的要点。项目题以飞书群聊助手为例，Go + Eino 的部分是备选实现。</p>
+<span id="more"></span>
+
+<p><a href="#Agent-%E5%9F%BA%E7%A1%80%E4%B8%8E%E7%BC%96%E6%8E%92">Agent 编排</a> · <a href="#Function-Calling-%E4%B8%8E%E5%B7%A5%E5%85%B7%E6%89%A7%E8%A1%8C">Function Calling</a> · <a href="#Skill%E3%80%81MCP-%E4%B8%8E-A2A">Skill、MCP 与 A2A</a> · <a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8E%E8%AE%B0%E5%BF%86">上下文与记忆</a> · <a href="#RAG-%E4%B8%8E%E7%9F%A5%E8%AF%86%E5%BA%93">RAG</a> · <a href="#%E4%BB%BB%E5%8A%A1%E6%81%A2%E5%A4%8D%E4%B8%8E%E5%B9%82%E7%AD%89">任务恢复与幂等</a> · <a href="#Prompt-%E4%B8%8E%E8%AF%84%E6%B5%8B">Prompt 与评测</a> · <a href="#%E4%B8%89%E4%B8%AA%E9%A1%B9%E7%9B%AE%E9%9A%BE%E9%A2%98">三个项目难题</a></p>
+<h2 id="Agent-基础与编排"><a href="#Agent-基础与编排" class="headerlink" title="Agent 基础与编排"></a>Agent 基础与编排</h2><h3 id="从用户提问到收到回答，项目里走了哪些步骤？"><a href="#从用户提问到收到回答，项目里走了哪些步骤？" class="headerlink" title="从用户提问到收到回答，项目里走了哪些步骤？"></a>从用户提问到收到回答，项目里走了哪些步骤？</h3><p><strong>Go 网关管消息和任务，TypeScript 写的 Pi Agent 调模型和工具，控制面管理可用的工具和 Skill。</strong></p>
+<p>用户在群里 @ 机器人，网关先去重、落库。同一会话串行执行，不同会话可以并行。网关向 Pi 提交任务，通过 SSE 接收进度和结果，最后更新飞书卡片。</p>
+<h3 id="最小的-Agent-Loop-是什么？"><a href="#最小的-Agent-Loop-是什么？" class="headerlink" title="最小的 Agent Loop 是什么？"></a>最小的 Agent Loop 是什么？</h3><p><strong>模型选下一步，程序执行，结果再交给模型。</strong> 第一轮带上任务指令、用户问题、必要的历史消息和可用工具，之后每轮补上工具调用和结果。</p>
+<p>答完就结束，需要审批就暂停。用户取消、预算耗尽或遇到无法恢复的错误，也要退出循环。</p>
+<h3 id="如果用-Go-Eino-来写，怎么分工？"><a href="#如果用-Go-Eino-来写，怎么分工？" class="headerlink" title="如果用 Go + Eino 来写，怎么分工？"></a>如果用 Go + Eino 来写，怎么分工？</h3><p><strong>我会保留 Go 网关，用 Eino 实现原来 Pi 负责的模型和工具循环。</strong> 把模型、指令和工具配给 <a target="_blank" rel="noopener" href="https://www.cloudwego.io/zh/docs/eino/core_modules/eino_adk/agent_implementation/chat_model/">ChatModelAgent</a>，用 <code>Runner.Run</code> 启动，从 <code>AgentEvent</code> 里取进度和答案。任务落库、工具鉴权和飞书投递仍由业务代码负责。</p>
+<h3 id="Workflow-和-Agent-怎么分工？"><a href="#Workflow-和-Agent-怎么分工？" class="headerlink" title="Workflow 和 Agent 怎么分工？"></a>Workflow 和 Agent 怎么分工？</h3><p><strong>确定的规则写进流程，需要看结果再判断的步骤交给模型。</strong> 比如查发布日期，可以先搜群记忆，证据不足再查原消息。发通知前校验目标群和权限，这一步必须由程序执行。</p>
+<h3 id="ReAct、Plan-and-Execute、Reflection-怎么选？"><a href="#ReAct、Plan-and-Execute、Reflection-怎么选？" class="headerlink" title="ReAct、Plan-and-Execute、Reflection 怎么选？"></a>ReAct、Plan-and-Execute、Reflection 怎么选？</h3><ul>
+<li><strong>ReAct 边查边决定。</strong> 排查一次发布失败，先看报错，再决定查日志还是配置。</li>
+<li><strong>Plan-and-Execute 先拆再做。</strong> 跨多个服务排查时，先列出依赖和步骤，拿到新证据后再调整计划。</li>
+<li><strong>Reflection 根据反馈修正。</strong> 比如按失败的测试改代码。可以叠加在前两种方式上，要限制轮次。</li>
+</ul>
+<h3 id="Harness-是什么？"><a href="#Harness-是什么？" class="headerlink" title="Harness 是什么？"></a>Harness 是什么？</h3><p>我把它理解成<strong>让模型能持续做事的一套运行环境</strong>。模型说“查一下日志”，Harness 负责提供工具、检查权限、执行调用、把结果送回去，还要管超时、状态和日志。</p>
+<h3 id="ReAct-和-Multi-Agent-有什么区别？什么时候需要多-Agent？"><a href="#ReAct-和-Multi-Agent-有什么区别？什么时候需要多-Agent？" class="headerlink" title="ReAct 和 Multi-Agent 有什么区别？什么时候需要多 Agent？"></a>ReAct 和 Multi-Agent 有什么区别？什么时候需要多 Agent？</h3><p><strong>ReAct 讲一个 Agent 怎么做决定，Multi-Agent 讲多个 Agent 怎么分工。</strong> 每个成员内部都可以跑 ReAct。</p>
+<p>单个 Agent 能完成就先用一个。需要分开权限、知识或上下文时再拆。比如一个查代码，一个查工单。动态派活可以用 Supervisor，固定交接可以用 Pipeline。</p>
+<h3 id="多个-Agent-怎么管理状态、汇总结果？"><a href="#多个-Agent-怎么管理状态、汇总结果？" class="headerlink" title="多个 Agent 怎么管理状态、汇总结果？"></a>多个 Agent 怎么管理状态、汇总结果？</h3><p><strong>独立任务并行做，有依赖的按顺序做，写同一份数据要控制冲突。</strong> 每个子任务按 ID 记录输入、依赖、状态和证据。主 Agent 按 ID 汇总结果，标出失败和冲突，缺关键证据就继续查。</p>
+<h2 id="Function-Calling-与工具执行"><a href="#Function-Calling-与工具执行" class="headerlink" title="Function Calling 与工具执行"></a>Function Calling 与工具执行</h2><h3 id="Function-Calling-是怎么工作的？结果怎么和请求对应？"><a href="#Function-Calling-是怎么工作的？结果怎么和请求对应？" class="headerlink" title="Function Calling 是怎么工作的？结果怎么和请求对应？"></a>Function Calling 是怎么工作的？结果怎么和请求对应？</h3><p><strong>模型给出工具名和参数，程序校验后执行，再把结果交还模型。</strong> 以 <a href="/2026/12/18/Go-Agent-Function-Calling/">Chat Completions 风格的消息</a>为例，<code>system</code> 给指令，<code>user</code> 提问题，<code>assistant</code> 发起调用，<code>tool</code> 返回结果。</p>
+<p>一次查两个订单，即使工具同名、结果乱序返回，也能用 <code>tool_call_id</code> 对上各自的调用 ID。</p>
+<h3 id="同一轮里有多个-Tool-Call，能并发吗？"><a href="#同一轮里有多个-Tool-Call，能并发吗？" class="headerlink" title="同一轮里有多个 Tool Call，能并发吗？"></a>同一轮里有多个 Tool Call，能并发吗？</h3><p><strong>先看输入依赖，再看有没有写冲突。</strong> 已知两个订单号，可以并发查订单。只知道订单号，查库存要用订单里的 SKU，就得先查订单。并发时还要限流，按调用 ID 配对后再交给模型。</p>
+<h3 id="统一的-Tool-Executor-怎么设计？"><a href="#统一的-Tool-Executor-怎么设计？" class="headerlink" title="统一的 Tool Executor 怎么设计？"></a>统一的 Tool Executor 怎么设计？</h3><p><strong>模型看工具说明，执行器管校验、授权、超时和结果。</strong> 用 <a href="/2026/12/07/Eino-Components/#%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7">Eino 的同步工具</a>举例，<code>Info</code> 描述名称、用途和参数，<code>InvokableRun</code> 接收 <code>ctx</code> 和 JSON 参数。用户身份从服务端取，不能让模型自己填。</p>
+<p>返回时要分清成功、明确失败和结果未知。比如发通知超时，不能直接说“没发出去”。</p>
+<h3 id="工具返回几十-MB-的日志或-JSON-怎么办？"><a href="#工具返回几十-MB-的日志或-JSON-怎么办？" class="headerlink" title="工具返回几十 MB 的日志或 JSON 怎么办？"></a>工具返回几十 MB 的日志或 JSON 怎么办？</h3><p><strong>先过滤、分页或聚合，模型只看需要的部分。</strong> 项目把受管 CLI 和 MCP 的大回执存成文件，先返回路径和执行状态，再按需读取。上游已截断就标明不完整，保存失败也不能重做写操作。</p>
+<h3 id="沙盒有哪些隔离方式？项目怎么做？"><a href="#沙盒有哪些隔离方式？项目怎么做？" class="headerlink" title="沙盒有哪些隔离方式？项目怎么做？"></a>沙盒有哪些隔离方式？项目怎么做？</h3><p><strong>项目按需用 OpenSandbox 创建短期 Docker 沙盒。</strong> 同一轮的命令可共用工作区，限制资源和执行时间，结束后回收。普通代码沙盒能访问公网，Git 凭证由代理保管。</p>
+<p>其他选择还有受限进程、gVisor 和虚拟机。普通容器共享宿主内核，虚拟机有独立的来宾内核。</p>
+<h2 id="Skill、MCP-与-A2A"><a href="#Skill、MCP-与-A2A" class="headerlink" title="Skill、MCP 与 A2A"></a>Skill、MCP 与 A2A</h2><h3 id="Skill-怎么封装？它跟-Tool-有什么区别？"><a href="#Skill-怎么封装？它跟-Tool-有什么区别？" class="headerlink" title="Skill 怎么封装？它跟 Tool 有什么区别？"></a>Skill 怎么封装？它跟 Tool 有什么区别？</h3><p><strong>Tool 提供一个动作，Skill 说明一类任务怎么做。</strong> 比如查 PR 是工具，审查 PR 是 Skill。用 <code>SKILL.md</code> 写清名称、适用场景、操作步骤、要找的证据和交付格式，长参考资料单独放。</p>
+<h3 id="Skill-为什么渐进加载？权限靠谁管？"><a href="#Skill-为什么渐进加载？权限靠谁管？" class="headerlink" title="Skill 为什么渐进加载？权限靠谁管？"></a>Skill 为什么渐进加载？权限靠谁管？</h3><p><strong>按需读说明，执行时再验权限。</strong> 项目先用 <code>search_agent_skills</code> 看目录，选中后用 <code>read_agent_skill</code> 读正文，避免把所有流程都塞进上下文。</p>
+<p>比如自动回答只允许读，即使 Skill 写了“提交修改”，执行端也会拒绝。</p>
+<h3 id="MCP-的-Host、Client、Server-各做什么？"><a href="#MCP-的-Host、Client、Server-各做什么？" class="headerlink" title="MCP 的 Host、Client、Server 各做什么？"></a>MCP 的 Host、Client、Server 各做什么？</h3><p>按 <a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 的分工</a>，<strong>Host 管应用和权限，Client 负责连接，Server 提供工具、资源或提示模板。</strong> 一个 Host 可以管理多个 Client，每个 Client 对接一个 Server。能发现工具，调用时仍要鉴权。</p>
+<h3 id="stdio、Streamable-HTTP-和-SSE-是什么关系？"><a href="#stdio、Streamable-HTTP-和-SSE-是什么关系？" class="headerlink" title="stdio、Streamable HTTP 和 SSE 是什么关系？"></a>stdio、Streamable HTTP 和 SSE 是什么关系？</h3><p><strong>项目用 stdio 和 Streamable HTTP 接 MCP，SSE 是服务端推送事件的方式。</strong> stdio 通过子进程的标准输入输出交换 JSON-RPC 消息，日志走 stderr。</p>
+<p><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">Streamable HTTP</a> 取代了旧版 HTTP+SSE，既能直接返回 JSON，也能用 SSE 发事件。网关和 Pi 之间也用 SSE 传进度，和 MCP 是两条独立的链路。</p>
+<h3 id="A2A-和-MCP-有什么区别？项目里怎么接？"><a href="#A2A-和-MCP-有什么区别？项目里怎么接？" class="headerlink" title="A2A 和 MCP 有什么区别？项目里怎么接？"></a>A2A 和 MCP 有什么区别？项目里怎么接？</h3><p><strong>用 MCP 接工具，用 <a target="_blank" rel="noopener" href="https://a2a-protocol.org/latest/topics/key-concepts/">A2A</a> 把任务交给另一个 Agent。</strong> 比如查工单是调工具，委托远端助手调查故障就适合用 A2A。</p>
+<p>项目已接 MCP。如果要接 A2A，我会读 Agent Card 确认能力和鉴权方式，再发 Message。对方返回 Task 就按 ID 跟踪，最后核验产物 Artifact。</p>
+<h2 id="上下文与记忆"><a href="#上下文与记忆" class="headerlink" title="上下文与记忆"></a>上下文与记忆</h2><h3 id="项目里的短期记忆和长期记忆怎么做？"><a href="#项目里的短期记忆和长期记忆怎么做？" class="headerlink" title="项目里的短期记忆和长期记忆怎么做？"></a>项目里的短期记忆和长期记忆怎么做？</h3><p><strong>短期记忆跟着会话走，长期群记忆可以跨话题复用。</strong> Pi 会话保存对话上下文。Go 网关分批读群历史，调用 Pi 提炼群画像和长期记忆，核对出处后保存。画像说明群的用途，记忆保留决定、规则和经验。不同群互相隔离。</p>
+<h3 id="上下文窗口变大，还要做上下文工程吗？"><a href="#上下文窗口变大，还要做上下文工程吗？" class="headerlink" title="上下文窗口变大，还要做上下文工程吗？"></a>上下文窗口变大，还要做上下文工程吗？</h3><p>要。<strong>能放下，不代表模型能用对。</strong> 同一件事先定周五、后来改到周六，把两段记录都放进去却不标时间和状态，模型就可能答错。我会先挑相关、有效的证据，再给工具结果和最终回答留出空间。</p>
+<h3 id="长会话怎么压缩，怎么避免丢掉关键事实？"><a href="#长会话怎么压缩，怎么避免丢掉关键事实？" class="headerlink" title="长会话怎么压缩，怎么避免丢掉关键事实？"></a>长会话怎么压缩，怎么避免丢掉关键事实？</h3><p><strong>压缩讨论经过，保留任务状态和操作凭据。</strong> 比如“通知已发送，消息 ID 是多少”要留着，“讨论过哪几种措辞”可以摘要。</p>
+<p>项目会等整批工具结果保存完，在下一次请求模型前按需压缩，优先保留本轮问题和最近一批完整调用。结果未知的写操作要标明“待核实”，防止下一轮重复执行。</p>
+<h2 id="RAG-与知识库"><a href="#RAG-与知识库" class="headerlink" title="RAG 与知识库"></a>RAG 与知识库</h2><h3 id="从文档导入到生成答案，RAG-怎么走？"><a href="#从文档导入到生成答案，RAG-怎么走？" class="headerlink" title="从文档导入到生成答案，RAG 怎么走？"></a>从文档导入到生成答案，RAG 怎么走？</h3><p><strong>RAG 就是检索增强生成，先查资料，再根据证据回答。</strong></p>
+<ul>
+<li>入库时解析文档，按段落或章节切分，保留来源、版本和访问范围，建关键词索引。需要语义检索时，再算向量、建向量索引。</li>
+<li>查询时先限定用户能看的范围，再召回、合并候选，按需重排。把选中的片段和问题一起给模型，回答附出处，证据不足就说明还缺什么。</li>
+</ul>
+<h3 id="向量化是什么？换-Embedding-模型要注意什么？"><a href="#向量化是什么？换-Embedding-模型要注意什么？" class="headerlink" title="向量化是什么？换 Embedding 模型要注意什么？"></a>向量化是什么？换 Embedding 模型要注意什么？</h3><p><strong>把问题和文档片段映射到兼容的向量空间，用距离或相似度找语义接近的内容。</strong> 比如“什么时候能上线”可能匹配“预计发布时间”。</p>
+<p>用 <a target="_blank" rel="noopener" href="https://github.com/pgvector/pgvector">pgvector</a> 举例，<code>&lt;=&gt;</code> 表示余弦距离，越小越近。换模型时，维度相同也未必能混用。向量空间变了，就要重新计算文档向量并验证召回效果。</p>
+<h3 id="项目用的是混合检索吗？什么时候值得加？"><a href="#项目用的是混合检索吗？什么时候值得加？" class="headerlink" title="项目用的是混合检索吗？什么时候值得加？"></a>项目用的是混合检索吗？什么时候值得加？</h3><p><strong>群知识目前靠关键词匹配。</strong> 中文取相邻双字，比如“发布计划”拆成“发布、布计、计划”，英文按词匹配。需要核实时，再按关键词或消息 ID 查群里可见的原文。</p>
+<p>如果评测发现换个说法就搜不到，我会加向量召回。关键词擅长找工单号、错误码，向量能补同义表达，两路合起来再排序。</p>
+<h3 id="RRF-怎么把两路结果合起来？"><a href="#RRF-怎么把两路结果合起来？" class="headerlink" title="RRF 怎么把两路结果合起来？"></a>RRF 怎么把两路结果合起来？</h3><p><strong>按名次算贡献，同一片段的贡献相加。</strong> <a target="_blank" rel="noopener" href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion">RRF</a> 每路贡献是 <code>1 / (k + 名次)</code>，没上榜的那路记 0。比如一个片段两路分别排第 1 和第 3，取 <code>k = 60</code>，得分就是 <code>1/61 + 1/63</code>。</p>
+<p>这样不用直接比较关键词分数和向量距离。这里的 <code>k</code> 是平滑常数，和最后取几条结果无关。</p>
+<h3 id="已经有-RRF-了，为什么还要-Rerank？"><a href="#已经有-RRF-了，为什么还要-Rerank？" class="headerlink" title="已经有 RRF 了，为什么还要 Rerank？"></a>已经有 RRF 了，为什么还要 Rerank？</h3><p><strong>RRF 看排名，Rerank 再看问题和原文是否匹配。</strong> 比如“计划周五发布”和“改到周六发布”都容易被召回。融合后可以用 <a target="_blank" rel="noopener" href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">Cross-Encoder</a> 把问题和候选片段放在一起打分，再选少量片段给模型。代价是多一次计算，版本是否有效还得另查。</p>
+<h3 id="知识库频繁更新，怎么保证一致性和可追溯？"><a href="#知识库频繁更新，怎么保证一致性和可追溯？" class="headerlink" title="知识库频繁更新，怎么保证一致性和可追溯？"></a>知识库频繁更新，怎么保证一致性和可追溯？</h3><p><strong>新版本建好再切换，每条结果都能追到原文。</strong> 给文档稳定的 ID，记录内容哈希、版本和原文位置。单篇用事务替换片段，整库重建可以先建新索引，校验后切换。</p>
+<p>项目里，同一个任务固定群知识版本，读取时重新检查权限。比如任务开始时读到“周五发布”，后来新消息说改到周六，原任务重试还读旧版。但原消息一旦撤回，就不能再引用它。</p>
+<h3 id="固定-RAG-和-Agentic-RAG-怎么选？"><a href="#固定-RAG-和-Agentic-RAG-怎么选？" class="headerlink" title="固定 RAG 和 Agentic RAG 怎么选？"></a>固定 RAG 和 Agentic RAG 怎么选？</h3><p><strong>看下一次查什么，是否取决于这一次查到了什么。</strong> 查制度里的报销上限，用固定流程就够了。问“为什么没按计划发布”，可能先查群里的决定，再根据提到的工单查进度，适合让 Agent 动态补查，同时限制次数和耗时。</p>
+<h3 id="怎么减少-RAG-和-Agent-的幻觉？"><a href="#怎么减少-RAG-和-Agent-的幻觉？" class="headerlink" title="怎么减少 RAG 和 Agent 的幻觉？"></a>怎么减少 RAG 和 Agent 的幻觉？</h3><p>我会把<strong>资料、推断和执行结果</strong>分开。资料要对上来源、时间和适用对象，推断要说明依据，缺证据就追问。涉及操作时只认工具回执或查到的真实状态。搜到“计划发布”不能说“已经上线”，拿到“待审批”也不能说“已执行”。</p>
+<h2 id="任务恢复与幂等"><a href="#任务恢复与幂等" class="headerlink" title="任务恢复与幂等"></a>任务恢复与幂等</h2><h3 id="模型限流或不可用，怎么重试和降级？"><a href="#模型限流或不可用，怎么重试和降级？" class="headerlink" title="模型限流或不可用，怎么重试和降级？"></a>模型限流或不可用，怎么重试和降级？</h3><p><strong>临时故障有限重试，配置和额度问题先处理原因。</strong> 遇到限流、网络抖动或部分服务端错误，按指数退避加随机抖动，遵守 <code>Retry-After</code>。鉴权失败、参数错误就别反复试。</p>
+<p>项目重试沿用原任务的截止时间。要切备用模型，我会先确认数据能否发过去、上下文能否装下、工具是否兼容，再用典型任务验证效果。</p>
+<h3 id="任务执行到一半停了，怎么继续？"><a href="#任务执行到一半停了，怎么继续？" class="headerlink" title="任务执行到一半停了，怎么继续？"></a>任务执行到一半停了，怎么继续？</h3><p><strong>先分清停的是连接、任务还是某一步。</strong></p>
+<ul>
+<li>连接断了，先查原任务状态，能继续接收结果就重新连接。</li>
+<li>等审批或补充信息，保存待办的动作，条件满足后再继续。</li>
+<li>临时故障只重试失败的步骤。写操作结果未知，先查实际状态。</li>
+<li>用户明确取消、权限被拒或总预算用完，就结束本轮。</li>
+</ul>
+<p>项目里，网关重启可以重新跟进原任务。Pi 进程重启时，正在跑的任务会标记失败，无法从模型计算到一半的位置接着跑。</p>
+<h3 id="Checkpoint-和聊天记录有什么区别？"><a href="#Checkpoint-和聊天记录有什么区别？" class="headerlink" title="Checkpoint 和聊天记录有什么区别？"></a>Checkpoint 和聊天记录有什么区别？</h3><p><strong>聊天记录回答“说过什么”，Checkpoint 还要回答“做到哪了，下一步能做什么”。</strong> 除了必要的消息，还要保存执行位置、工具调用和回执、待处理的中断，并关联会话和配置版本。</p>
+<h3 id="如果用-Eino-做人工审批，批准后怎么找到原来的那一步？"><a href="#如果用-Eino-做人工审批，批准后怎么找到原来的那一步？" class="headerlink" title="如果用 Eino 做人工审批，批准后怎么找到原来的那一步？"></a>如果用 Eino 做人工审批，批准后怎么找到原来的那一步？</h3><p><strong>Checkpoint ID 找到哪次运行，Interrupt ID 找到等审批的那一步。</strong></p>
+<p>我会在敏感操作前触发<a target="_blank" rel="noopener" href="https://www.cloudwego.io/zh/docs/eino/core_modules/eino_adk/agent_hitl/">中断</a>，让 Runner 用 <code>CheckPointStore</code> 保存状态。从 <code>Action.Interrupted</code> 取出中断 ID，批准后核对身份和参数，带上两个 ID 和审批结果调用 <code>ResumeWithParams</code>。</p>
+<h3 id="用户重复批准，或者队列重复投递，怎么防止执行两次？"><a href="#用户重复批准，或者队列重复投递，怎么防止执行两次？" class="headerlink" title="用户重复批准，或者队列重复投递，怎么防止执行两次？"></a>用户重复批准，或者队列重复投递，怎么防止执行两次？</h3><p><strong>本地先抢执行权，外部写入再做业务幂等。</strong> 项目单独保存高风险 MCP 操作的审批记录，绑定用户、会话和参数。只有一个请求能把“已批准”改成“执行中”，执行那次调用。结果未知就先核实。</p>
+<p>比如同一笔退款重试时，复用退款单号让下游去重。模型重新发起调用时，Tool Call ID 可能已经变了。</p>
+<h3 id="分布式锁、租约和执行令牌各解决什么问题？"><a href="#分布式锁、租约和执行令牌各解决什么问题？" class="headerlink" title="分布式锁、租约和执行令牌各解决什么问题？"></a>分布式锁、租约和执行令牌各解决什么问题？</h3><p><strong>锁管谁能干，租约管能占多久，执行令牌防止旧任务写回来。</strong> 比如 A 卡住，租约过期后 B 接手。A 恢复后也可能继续写，所以写入端要校验当前令牌，拒绝旧持有者的结果。外部操作仍要单独做幂等。</p>
+<h3 id="用户要求停止，Go-里怎么取消-Agent？"><a href="#用户要求停止，Go-里怎么取消-Agent？" class="headerlink" title="用户要求停止，Go 里怎么取消 Agent？"></a>用户要求停止，Go 里怎么取消 Agent？</h3><p><strong>本地用 <code>context</code> 传递取消信号，跨进程还要通知执行服务。</strong> 项目里网关先把停止请求落库，取消本地调用，再按原任务 ID 通知 Pi 终止执行。已发出去的通知不会自动撤回。</p>
+<h3 id="怎么证明取消真的生效了？"><a href="#怎么证明取消真的生效了？" class="headerlink" title="怎么证明取消真的生效了？"></a>怎么证明取消真的生效了？</h3><p><strong>看工具是否退出、后续步骤是否停下、资源是否释放。</strong> 我会让测试工具阻塞，点停止后检查它有没有收到取消信号。再模拟网关重启和迟到的完成事件，确认停止请求还能送到，任务也不会被改回成功。</p>
+<h2 id="Prompt-与评测"><a href="#Prompt-与评测" class="headerlink" title="Prompt 与评测"></a>Prompt 与评测</h2><h3 id="Prompt-怎么优化，才能避免凭感觉？"><a href="#Prompt-怎么优化，才能避免凭感觉？" class="headerlink" title="Prompt 怎么优化，才能避免凭感觉？"></a>Prompt 怎么优化，才能避免凭感觉？</h3><p><strong>先看失败样本和调用记录，找到错在哪一步。</strong> 比如模型把“待审批”说成“已发送”，先看传给它的回执。回执丢了就修上下文，回执正确却说错了，再改提示词。</p>
+<p>我会明确哪些状态能说“成功”，补一条反例。固定模型、工具和样本，每次只改一处，最后用没参与调优的题做回归。</p>
+<h3 id="RAG-回答错了，怎么判断该调检索还是调模型？"><a href="#RAG-回答错了，怎么判断该调检索还是调模型？" class="headerlink" title="RAG 回答错了，怎么判断该调检索还是调模型？"></a>RAG 回答错了，怎么判断该调检索还是调模型？</h3><p><strong>看正确证据在哪一步丢了。</strong> 没召回就查切分和检索，召回了却没进上下文就查排序和截断，原文在上下文里还答错才重点看生成。也可以直接把正确片段给模型，再答一次做对照。</p>
+<h3 id="Agent-成功率怎么算？怎么证明数字可信？"><a href="#Agent-成功率怎么算？怎么证明数字可信？" class="headerlink" title="Agent 成功率怎么算？怎么证明数字可信？"></a>Agent 成功率怎么算？怎么证明数字可信？</h3><p><strong>成功率 &#x3D; 成功的任务数 &#x2F; 评测任务总数。</strong> 先定验收条件。查发布日期要答对、有出处。发通知要发对群、只发一次、有回执。越权请求要正确拒绝。</p>
+<p>重试三次仍算一个任务，超时也进分母。报告样本量、题型和版本，保留调用记录和业务回执供抽查。波动大的题多跑几轮，越权和重复执行单独统计。</p>
+<h2 id="三个项目难题"><a href="#三个项目难题" class="headerlink" title="三个项目难题"></a>三个项目难题</h2><h3 id="群消息太多，模型提炼记忆时输出被截断，怎么保证不漏消息？"><a href="#群消息太多，模型提炼记忆时输出被截断，怎么保证不漏消息？" class="headerlink" title="群消息太多，模型提炼记忆时输出被截断，怎么保证不漏消息？"></a>群消息太多，模型提炼记忆时输出被截断，怎么保证不漏消息？</h3><p>一批消息没处理完，原样重试很可能再次超限。直接跳到下一批，又会漏掉这一批里的决定。</p>
+<p><strong>项目的做法是缩小批次，保留原来的处理进度。</strong> 遇到整批输出超限就把批量减半，等这批提炼成功并保存后，才往前移动游标。</p>
+<p><strong>追问 · 怎么验证没跳过？</strong> 测试里让 40 条消息第一次处理失败。重试从第 1 条取 20 条，成功后下一批从第 21 条开始。</p>
+<h3 id="模型已经答完，网关却报超时，怎么处理？"><a href="#模型已经答完，网关却报超时，怎么处理？" class="headerlink" title="模型已经答完，网关却报超时，怎么处理？"></a>模型已经答完，网关却报超时，怎么处理？</h3><p>Pi 可能在截止前就保存了答案，但网关和 Pi 之间的 SSE 断了，最后一条完成事件没到。如果重新提交整轮任务，已经调用过的工具就可能再跑一遍。</p>
+<p><strong>网关按原任务 ID 查快照，用已保存的游标补进度。</strong> 到了截止时间，还可以短暂补查，只接受原截止时间内已经保存的最终结果。拿到结果就走投递流程。</p>
+<p><strong>追问 · 补查是不是变相延长超时？</strong> 补查只读结果，不给模型加时间。测试里即使能读到草稿或截止后才完成的答案，也不能按成功处理。</p>
+<h3 id="后台已经失败，为什么飞书卡片还显示“正在思考”？"><a href="#后台已经失败，为什么飞书卡片还显示“正在思考”？" class="headerlink" title="后台已经失败，为什么飞书卡片还显示“正在思考”？"></a>后台已经失败，为什么飞书卡片还显示“正在思考”？</h3><p>本地能复现一种情况。飞书收到了进度更新，但回执丢了。网关以为上次没发成功，发失败提示时又用了同一个 UUID。飞书把新内容当成了重复请求，卡片就停在旧状态。</p>
+<p><strong>把一次更新的内容、UUID 和序号先一起落库，再发请求。</strong> 同一次更新重试复用原值，内容变了就换 UUID、递增序号。这样可以在原卡片上补发最终状态，无需重跑 Agent。</p>
+<p><strong>追问 · 怎么测？</strong> 模拟飞书已更新但响应丢失，再重启网关，检查原卡片最后显示的是成功、失败、超时或停止对应的内容。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

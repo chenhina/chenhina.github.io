@@ -181,6 +181,104 @@
         
 
 <div class="post">
+    <a href="/2026/12/22/Agent%20%E5%9F%BA%E7%A1%80%E9%9D%A2%E8%AF%95%E9%A2%98/">
+        <h2 class="post-title">Agent 基础面试题</h2>
+    </a>
+    <div class="category-and-date">
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/22
+        </span>
+        
+        
+    </div>
+    <div class="description">
+        <div class="content" v-pre>
+            
+            <p>“上次定的是哪天发布？”群里有人问完，又补了一句“那就帮我发个通知”。回答第一句要找到当时的决定，处理第二句还得确认发到哪里、有没有权限、到底发成功了没有。</p>
+<p>我把最近整理的 Agent 面试题按主题放在一起。复习时先看问题，试着用一句话回答，再看加粗的要点。项目题以飞书群聊助手为例，Go + Eino 的部分是备选实现。</p>
+            
+        </div>
+    </div>
+    <div class="post-tags">
+        
+        <span class="icon">
+            <i class="fa-solid fa-tags fa-fw"></i>
+        </span>
+        
+        
+        
+        <span class="tag">
+            
+            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
+        </span>
+        
+    </div>
+    <a href="/2026/12/22/Agent%20%E5%9F%BA%E7%A1%80%E9%9D%A2%E8%AF%95%E9%A2%98/" class="go-post">阅读全文</a>
+</div>
+
+<div class="post">
+    <a href="/2026/12/19/Go-Agent-Tool-Registry/">
+        <h2 class="post-title">Go Agent 面试复盘（二）从 Tool Registry 到工具版本管理</h2>
+    </a>
+    <div class="category-and-date">
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/19
+        </span>
+        
+        
+    </div>
+    <div class="description">
+        <div class="content" v-pre>
+            
+            <p>假设上午模型看见的 <code>get_order</code> 要求传 <code>order_id</code>。它生成参数的几秒钟里，管理员把工具升级到 V2，新接口改收 <code>order_no</code> 和 <code>region</code>。我的注册表全程加了锁，为什么调用还是会失败？</p>
+<p><a href="/2026/12/18/Go-Agent-Function-Calling/">第一课</a>讨论了一笔业务可能对应多次 Tool Call。这一课换个角度看，同一个工具名在不同租户、不同版本里究竟指向哪段实现？我从自己写的第一版 Go 接口开始，复盘三轮模拟面试里的九道题，最后用本地测试验证升级和回滚会影响哪些会话。</p>
+            
+        </div>
+    </div>
+    <div class="post-tags">
+        
+        <span class="icon">
+            <i class="fa-solid fa-tags fa-fw"></i>
+        </span>
+        
+        
+        
+        <span class="tag">
+            
+            <a href="/tags/LLM/" style="color: #03a9f4">LLM</a>
+        </span>
+        
+    </div>
+    <a href="/2026/12/19/Go-Agent-Tool-Registry/" class="go-post">阅读全文</a>
+</div>
+
+<div class="post">
     <a href="/2026/12/18/Go-Agent-Function-Calling/">
         <h2 class="post-title">Go Agent 面试复盘（一）从 Function Calling 到退款幂等</h2>
     </a>
@@ -270,7 +368,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
+            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
         </span>
         
     </div>
@@ -318,7 +416,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #ffa2c4">LLM</a>
+            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
         </span>
         
     </div>
@@ -366,7 +464,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
+            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
         </span>
         
     </div>
@@ -414,7 +512,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
+            <a href="/tags/LLM/" style="color: #03a9f4">LLM</a>
         </span>
         
     </div>
@@ -462,7 +560,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
+            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
         </span>
         
     </div>
@@ -559,107 +657,11 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
-        </span>
-        
-    </div>
-    <a href="/2026/12/03/Prompt-Context-Engineering/" class="go-post">阅读全文</a>
-</div>
-
-<div class="post">
-    <a href="/2026/12/03/LLM-Providers/">
-        <h2 class="post-title">LLM Providers</h2>
-    </a>
-    <div class="category-and-date">
-        
-        <span class="category">
-            <a href="/categories/AI/">
-                <span class="icon">
-                    <i class="fa-solid fa-bookmark fa-fw"></i>
-                </span>
-                AI
-            </a>
-        </span>
-        
-        <span class="date">
-            <span class="icon">
-                <i class="fa-solid fa-calendar fa-fw"></i>
-            </span>
-            2026/12/3
-        </span>
-        
-        
-    </div>
-    <div class="description">
-        <div class="content" v-pre>
-            
-            <p>OpenAI、Anthropic、Gemini 三家的 API 协议在端点、消息、流式和工具调用上都有根本差异。这一篇把差异收敛到 Provider 层：统一请求与响应、OpenAI 兼容层复用、Claude 适配器、SSE 流式解析，最后落在一个可降级的多模型路由网关上。</p>
-            
-        </div>
-    </div>
-    <div class="post-tags">
-        
-        <span class="icon">
-            <i class="fa-solid fa-tags fa-fw"></i>
-        </span>
-        
-        
-        
-        <span class="tag">
-            
             <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
         </span>
         
     </div>
-    <a href="/2026/12/03/LLM-Providers/" class="go-post">阅读全文</a>
-</div>
-
-<div class="post">
-    <a href="/2026/12/02/LLM-Engineering/">
-        <h2 class="post-title">LLM Engineering</h2>
-    </a>
-    <div class="category-and-date">
-        
-        <span class="category">
-            <a href="/categories/AI/">
-                <span class="icon">
-                    <i class="fa-solid fa-bookmark fa-fw"></i>
-                </span>
-                AI
-            </a>
-        </span>
-        
-        <span class="date">
-            <span class="icon">
-                <i class="fa-solid fa-calendar fa-fw"></i>
-            </span>
-            2026/12/2
-        </span>
-        
-        
-    </div>
-    <div class="description">
-        <div class="content" v-pre>
-            
-            <p>上一篇完成了最小可用的大模型调用。这一篇按结尾的路线图，把代码从“能跑”补到“能用”：流式输出、Context 取消与超时、Provider 抽象、生产级 HTTP 客户端、复杂 JSON 处理和测试。</p>
-            
-        </div>
-    </div>
-    <div class="post-tags">
-        
-        <span class="icon">
-            <i class="fa-solid fa-tags fa-fw"></i>
-        </span>
-        
-        
-        
-        <span class="tag">
-            
-            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
-        </span>
-        
-    </div>
-    <a href="/2026/12/02/LLM-Engineering/" class="go-post">阅读全文</a>
+    <a href="/2026/12/03/Prompt-Context-Engineering/" class="go-post">阅读全文</a>
 </div>
 
 
@@ -671,6 +673,10 @@
         2
     </a>
     
+    
+    <a class="page-num" href="/page/3">
+        3
+    </a>
     
     
     

@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Go Agent 面试复盘（二）从 Tool Registry 到工具版本管理 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Go Agent 面试复盘（二）从 Tool Registry 到工具版本管理</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/19
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00bcd4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>假设上午模型看见的 <code>get_order</code> 要求传 <code>order_id</code>。它生成参数的几秒钟里，管理员把工具升级到 V2，新接口改收 <code>order_no</code> 和 <code>region</code>。我的注册表全程加了锁，为什么调用还是会失败？</p>
+<p><a href="/2026/12/18/Go-Agent-Function-Calling/">第一课</a>讨论了一笔业务可能对应多次 Tool Call。这一课换个角度看，同一个工具名在不同租户、不同版本里究竟指向哪段实现？我从自己写的第一版 Go 接口开始，复盘三轮模拟面试里的九道题，最后用本地测试验证升级和回滚会影响哪些会话。</p>
+<span id="more"></span>
+
+<h2 id="一、先把四个容易混淆的概念分开"><a href="#一、先把四个容易混淆的概念分开" class="headerlink" title="一、先把四个容易混淆的概念分开"></a>一、先把四个容易混淆的概念分开</h2><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>回答的问题</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool Definition</td>
+<td>模型这一轮能看到什么？</td>
+<td>名称、用途、输入 Schema</td>
+</tr>
+<tr>
+<td>Tool Registry</td>
+<td>到哪里查定义和版本？</td>
+<td>在工作空间 A 中解析工具版本 1001</td>
+</tr>
+<tr>
+<td>Tool Binding</td>
+<td>这个 Agent 选中了哪一版？</td>
+<td>客服助手 V1 将 <code>get_order</code> 绑定到版本 1001</td>
+</tr>
+<tr>
+<td>Tool Executor</td>
+<td>这次调用能不能执行，怎样执行？</td>
+<td>鉴权、校验参数、设置超时、发起调用</td>
+</tr>
+</tbody></table>
+<p>工具定义里的 <code>input_schema</code> 描述允许的输入，模型生成的 <code>arguments</code> 是某一次调用的实际值。把两份 JSON 并排写在一个示意对象里，区别就清楚了。</p>
+<pre><code class="json">&#123;
+  &quot;input_schema&quot;: &#123;
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: &#123;
+      &quot;order_id&quot;: &#123; &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 &#125;
+    &#125;,
+    &quot;required&quot;: [&quot;order_id&quot;],
+    &quot;additionalProperties&quot;: false
+  &#125;,
+  &quot;arguments&quot;: &#123; &quot;order_id&quot;: &quot;ORD-10001&quot; &#125;
+&#125;
+</code></pre>
+<p>能够解析这段 JSON，只说明语法成立。还要检查定义符合平台支持的 Schema 规则，再用那份 Schema 验证实际参数。即使验证通过，用户有没有权查看这笔订单仍要单独检查。</p>
+<h2 id="二、代码评审：第一版写对了什么？"><a href="#二、代码评审：第一版写对了什么？" class="headerlink" title="二、代码评审：第一版写对了什么？"></a>二、代码评审：第一版写对了什么？</h2><p>最初的题目要求工具能描述自己、接收 Context 执行，注册表支持并发注册和查找。我的第一版如下。</p>
+<pre><code class="go">type Tool interface &#123;
+    GetName() string
+    GetDescription() string
+    GetArguments() json.RawMessage
+    Execute(ctx context.Context, arguments json.RawMessage) (*schema.Message, error)
+&#125;
+
+type ToolRegistry struct &#123;
+    tools map[string]Tool
+    mu    sync.Mutex
+&#125;
+
+func NewToolRegistry() *ToolRegistry &#123;
+    return &amp;ToolRegistry&#123;tools: make(map[string]Tool)&#125;
+&#125;
+
+func (t *ToolRegistry) RegisterTool(tool Tool) &#123;
+    t.mu.Lock()
+    defer t.mu.Unlock()
+    t.tools[tool.GetName()] = tool
+&#125;
+
+func (t *ToolRegistry) GetTool(name string) Tool &#123;
+    t.mu.Lock()
+    defer t.mu.Unlock()
+    return t.tools[name]
+&#125;
+</code></pre>
+<p>用接口封装工具、用 Map 按名称查找、把 Context 传到执行层，这三点可以保留。<code>sync.Mutex</code> 也能保护这张表。真正让我修改接口的是下面几个调用方的问题。</p>
+<table>
+<thead>
+<tr>
+<th>调用方遇到的问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GetArguments()</code> 返回的是模板还是这次的实参？</td>
+<td>将名称、说明、<code>InputSchema</code> 合成 <code>Definition()</code>，实参交给 <code>Execute</code></td>
+</tr>
+<tr>
+<td>同名注册时，谁决定覆盖旧工具？</td>
+<td>普通注册拒绝重名，把版本发布做成单独的操作</td>
+</tr>
+<tr>
+<td>查不到工具，调用方会不会直接执行空接口？</td>
+<td><code>Get</code> 返回 <code>(Tool, bool)</code>，让调用方显式判断是否找到了工具</td>
+</tr>
+<tr>
+<td>一个本地库存函数为什么要拼 Eino 消息？</td>
+<td>工具返回业务结果，框架适配层补上 Call ID 和消息角色</td>
+</tr>
+<tr>
+<td>读注册表时为什么要等远程工具返回？</td>
+<td>注册阶段先取定义，锁内只维护共享数据，执行放在锁外</td>
+</tr>
+</tbody></table>
+<p>如果项目只服务一种框架，直接返回它的消息类型也很方便。做通用工具层时，我会把消息转换留给适配器。比如库存服务能明确回答“还剩 5 件”，和调用超时没有拿到任何业务结果，就应该走不同的处理路径。</p>
+<h2 id="三、第一轮：列表、排序和租户隔离"><a href="#三、第一轮：列表、排序和租户隔离" class="headerlink" title="三、第一轮：列表、排序和租户隔离"></a>三、第一轮：列表、排序和租户隔离</h2><h3 id="01-如何实现并发安全的-Definitions？"><a href="#01-如何实现并发安全的-Definitions？" class="headerlink" title="01. 如何实现并发安全的 Definitions？"></a>01. 如何实现并发安全的 Definitions？</h3><p><strong>我的初答</strong>　加读锁，预分配返回切片，遍历 Map 取出每个工具的定义。</p>
+<pre><code class="go">func (r *ToolRegistry) Definitions() []ToolDefinition &#123;
+    r.mu.RLock()
+    defer r.mu.RUnlock()
+    res := make([]ToolDefinition, 0, len(r.tools))
+    for _, tool := range r.tools &#123;
+        res = append(res, tool.Definition())
+    &#125;
+    return res
+&#125;
+</code></pre>
+<p><strong>复盘</strong>　我当时关注的是外层切片。<code>json.RawMessage</code> 底层是 <code>[]byte</code>，复制结构体时仍可能共享同一块字节数组。如果 <code>Definition()</code> 返回内部保存的 Schema，调用方执行 <code>defs[0].InputSchema[0] = &#39;X&#39;</code>，下一次请求可能就会拿到非法 JSON。这里还在读锁内调用了外部实现，锁持有多久也变得难以预测。</p>
+<p><strong>面试回答</strong>　我会在注册前拿到定义并复制可变字段，避免注册者事后修改原始切片。读取时再复制一份交给调用方，释放读锁后按唯一名称排序。只有注册表自己持有的元数据需要这把锁，工具实例的并发安全要另外保证。</p>
+<h3 id="02-为什么要稳定排序？需要加-Index-吗？"><a href="#02-为什么要稳定排序？需要加-Index-吗？" class="headerlink" title="02. 为什么要稳定排序？需要加 Index 吗？"></a>02. 为什么要稳定排序？需要加 Index 吗？</h3><p><strong>我的初答</strong>　可以给工具加一个 Index，取出来之后按 Index 排序。</p>
+<p><strong>复盘</strong>　我回答了“怎么排”，漏了“为什么排”。这里问的是两次输入是否能保持一致。如果没有产品层面的展示优先级，唯一名称就足够了。若允许配置优先级，相同优先级下再按名称打破平局。</p>
+<p><strong>面试回答</strong>　Go 的 Map 遍历顺序没有保证。工具顺序变化，会让快照对比和故障复现出现额外差异，也可能影响模型选择。对于按输入前缀匹配、且保留工具顺序的缓存实现，差异出现得越早，可复用的前缀可能越短。</p>
+<pre><code class="text">请求 A   [系统指令][查询订单][查询库存][历史消息][问题 A]
+请求 B   [系统指令][查询库存][查询订单][历史消息][问题 B]
+                   ↑ 从这里开始，两个前缀出现差异
+</code></pre>
+<p>排序不会直接减少工具定义的 Token 数。要验证缓存收益，我会固定模型、会话内容和工具集合，对比稳定顺序与随机顺序下的缓存读取量、首个输出延迟和请求成本。供应商对缓存 Token 的统计口径可能不同，先确认它是否已包含在输入量里。</p>
+<h3 id="03-两个-Workspace-都有-get-order，怎么避免串用？"><a href="#03-两个-Workspace-都有-get-order，怎么避免串用？" class="headerlink" title="03. 两个 Workspace 都有 get_order，怎么避免串用？"></a>03. 两个 Workspace 都有 get_order，怎么避免串用？</h3><p><strong>我的初答</strong>　增加 Workspace 字段，把内部结构改成 <code>map[workspace]map[string]Tool</code>。</p>
+<p><strong>复盘</strong>　这个结构支持同名工具，也方便列出一个租户的所有工具。真正要追问的是，谁有权指定 Workspace？如果直接相信模型传来的租户 ID，Map 分得再细也可能查到别人的工具。</p>
+<p><strong>面试回答</strong>　由认证和授权逻辑确定当前用户有权进入的 Workspace。创建运行快照时校验工具归属，执行时再用可信 Workspace 和已绑定的版本号解析工具。工具名只在当前 Agent 的可见范围内查找。凭证由执行层获取，不进模型的工具定义。</p>
+<h3 id="把前两题写成可以运行的-Go-代码"><a href="#把前两题写成可以运行的-Go-代码" class="headerlink" title="把前两题写成可以运行的 Go 代码"></a>把前两题写成可以运行的 Go 代码</h3><p>下面先实现单个 Workspace 的注册表。它只接受非空、已初始化的工具实例，工具名称区分大小写，注册后保持不变。<code>ToolResult</code> 的 <code>Code</code> 可表示调用已完成但业务条件不满足，例如库存不足。Go <code>error</code> 用于没有正常得到业务结果的情况。</p>
+<pre><code class="go">package registry
+
+import (
+    &quot;bytes&quot;
+    &quot;context&quot;
+    &quot;encoding/json&quot;
+    &quot;errors&quot;
+    &quot;sort&quot;
+    &quot;strings&quot;
+    &quot;sync&quot;
+)
+
+type ToolDefinition struct &#123;
+    Name        string
+    Description string
+    InputSchema json.RawMessage
+&#125;
+
+func (d ToolDefinition) Clone() ToolDefinition &#123;
+    d.InputSchema = bytes.Clone(d.InputSchema)
+    return d
+&#125;
+
+type ToolResult struct &#123;
+    Code    string
+    Content json.RawMessage
+&#125;
+
+type Tool interface &#123;
+    Definition() ToolDefinition
+    Execute(context.Context, json.RawMessage) (ToolResult, error)
+&#125;
+
+type entry struct &#123;
+    def  ToolDefinition
+    tool Tool
+&#125;
+
+type Registry struct &#123;
+    mu    sync.RWMutex
+    tools map[string]entry
+&#125;
+
+var (
+    ErrInvalid = errors.New(&quot;invalid tool definition&quot;)
+    ErrExists  = errors.New(&quot;tool already registered&quot;)
+)
+
+func (r *Registry) Register(t Tool) error &#123;
+    if t == nil &#123;
+        return ErrInvalid
+    &#125;
+    d := t.Definition().Clone()
+    var schema struct &#123;
+        Type string `json:&quot;type&quot;`
+    &#125;
+    if d.Name == &quot;&quot; || strings.TrimSpace(d.Name) != d.Name ||
+        json.Unmarshal(d.InputSchema, &amp;schema) != nil || schema.Type != &quot;object&quot; &#123;
+        return ErrInvalid
+    &#125;
+
+    r.mu.Lock()
+    defer r.mu.Unlock()
+    if r.tools == nil &#123;
+        r.tools = make(map[string]entry)
+    &#125;
+    if _, ok := r.tools[d.Name]; ok &#123;
+        return ErrExists
+    &#125;
+    r.tools[d.Name] = entry&#123;def: d, tool: t&#125;
+    return nil
+&#125;
+
+func (r *Registry) Get(name string) (Tool, bool) &#123;
+    r.mu.RLock()
+    defer r.mu.RUnlock()
+    e, ok := r.tools[name]
+    return e.tool, ok
+&#125;
+
+func (r *Registry) Definitions() []ToolDefinition &#123;
+    r.mu.RLock()
+    defs := make([]ToolDefinition, 0, len(r.tools))
+    for _, e := range r.tools &#123;
+        defs = append(defs, e.def.Clone())
+    &#125;
+    r.mu.RUnlock()
+
+    sort.Slice(defs, func(i, j int) bool &#123;
+        return defs[i].Name &lt; defs[j].Name
+    &#125;)
+    return defs
+&#125;
+</code></pre>
+<p>这个版本只检查了输入 Schema 的顶层类型，完整的 Schema 编译和参数验证留给专门的校验器。<code>t == nil</code> 也拦不住接口中包装的空指针，工厂要保证返回有效实例。另一个约定是工具本身不再私自改变契约，更新需要发布新版本。</p>
+<p>把上面的实现存进 <code>registry.go</code>，再将下面的测试放进同包的 <code>registry_test.go</code>。我特意改两次字节，一次在注册后，一次在读取后。只测其中一次，就可能漏掉另一侧的共享。</p>
+<pre><code class="go">package registry
+
+import (
+    &quot;context&quot;
+    &quot;encoding/json&quot;
+    &quot;errors&quot;
+    &quot;testing&quot;
+)
+
+type stub struct&#123; ToolDefinition &#125;
+
+func (s stub) Definition() ToolDefinition &#123; return s.ToolDefinition &#125;
+
+func (stub) Execute(context.Context, json.RawMessage) (ToolResult, error) &#123;
+    return ToolResult&#123;&#125;, nil
+&#125;
+
+func TestDefinitions(t *testing.T) &#123;
+    var r Registry
+    raw := json.RawMessage(`&#123;&quot;type&quot;:&quot;object&quot;&#125;`)
+    for _, name := range []string&#123;&quot;z&quot;, &quot;a&quot;&#125; &#123;
+        if err := r.Register(stub&#123;ToolDefinition&#123;Name: name, InputSchema: raw&#125;&#125;); err != nil &#123;
+            t.Fatal(err)
+        &#125;
+    &#125;
+    duplicate := stub&#123;ToolDefinition&#123;Name: &quot;a&quot;, InputSchema: raw&#125;&#125;
+    if !errors.Is(r.Register(duplicate), ErrExists) &#123;
+        t.Fatal(&quot;duplicate accepted&quot;)
+    &#125;
+    raw[0] = &#39;X&#39;
+    got := r.Definitions()
+    if len(got) != 2 || got[0].Name != &quot;a&quot; || got[1].Name != &quot;z&quot; ||
+        !json.Valid(got[0].InputSchema) &#123;
+        t.Fatalf(&quot;bad order or shared input: %v&quot;, got)
+    &#125;
+    got[0].InputSchema[0] = &#39;Y&#39;
+    if !json.Valid(r.Definitions()[0].InputSchema) &#123;
+        t.Fatal(&quot;caller changed stored schema&quot;)
+    &#125;
+&#125;
+</code></pre>
+<p>在 Go 模块里运行 <code>go test -race ./...</code>。这条用例主要验证数据所有权和顺序。要实际覆盖并发读写，还需要让多个 goroutine 同时执行注册和列表查询。即使 Map 没有竞争，<code>Get</code> 返回的工具实例也可能被共享，工具内部的 <code>count++</code> 仍要单独同步。</p>
+<h2 id="四、第二轮：从一把锁到多个实例"><a href="#四、第二轮：从一把锁到多个实例" class="headerlink" title="四、第二轮：从一把锁到多个实例"></a>四、第二轮：从一把锁到多个实例</h2><h3 id="04-A-批量注册-500-个工具，B-查自己的工具也要等吗？"><a href="#04-A-批量注册-500-个工具，B-查自己的工具也要等吗？" class="headerlink" title="04. A 批量注册 500 个工具，B 查自己的工具也要等吗？"></a>04. A 批量注册 500 个工具，B 查自己的工具也要等吗？</h3><p><strong>我的初答</strong>　会。A 持有全局写锁时，B 拿不到读锁。能看出原因，但没想到好的改法。</p>
+<p><strong>复盘</strong>　我已经把数据按租户分开了，锁却还在最外层。更直接的优化是先在锁外取定义、校验和准备数据，缩短写锁持有时间。如果还存在明显的跨租户等待，再把锁拆到 Workspace 内部。</p>
+<p><strong>面试回答</strong>　外层锁只保护 Workspace 到注册表指针的映射，拿到指针后立刻释放。内层各自加锁，A 写自己的工具时，B 可以继续读取。下面的代码接在上一节的 <code>registry.go</code> 中，假设租户已验证，暂不支持并发删除 Workspace。</p>
+<pre><code class="go">type Workspaces struct &#123;
+    mu     sync.RWMutex
+    byID   map[string]*Registry
+&#125;
+
+func (w *Workspaces) getOrCreate(id string) *Registry &#123;
+    w.mu.RLock()
+    r := w.byID[id]
+    w.mu.RUnlock()
+    if r != nil &#123;
+        return r
+    &#125;
+
+    w.mu.Lock()
+    defer w.mu.Unlock()
+    if w.byID == nil &#123;
+        w.byID = make(map[string]*Registry)
+    &#125;
+    if r = w.byID[id]; r == nil &#123;
+        r = &amp;Registry&#123;&#125;
+        w.byID[id] = r
+    &#125;
+    return r
+&#125;
+</code></pre>
+<p>第一次读锁释放后，别的 goroutine 可能已创建该 Workspace，所以拿到写锁后必须再查一次。Map 里保存 <code>*Registry</code>，避免复制已经使用过的锁。只读查询应直接查找，不能让任意不存在的 ID 触发创建。</p>
+<p>如果模板和工具定义很少变化，我还会考虑写入时生成排好序的不可变快照，读请求一次加载完整版本。只做原子指针替换仍然需要约束底层切片的可变性。是否值得增加复杂度，可以看并发测试中的读请求 P95、锁等待和分配量。</p>
+<h3 id="05-三个实例各有一张-Map，实例-1-注册后，实例-2-怎么读到？"><a href="#05-三个实例各有一张-Map，实例-1-注册后，实例-2-怎么读到？" class="headerlink" title="05. 三个实例各有一张 Map，实例 1 注册后，实例 2 怎么读到？"></a>05. 三个实例各有一张 Map，实例 1 注册后，实例 2 怎么读到？</h3><p><strong>我的初答</strong>　把工具保存到数据库，实例 2 应该就能读到了。</p>
+<p><strong>复盘</strong>　这个答案成立有两个前提。事务已经提交，实例 2 也确实从能看见该提交的数据源读取。若它只读本地 Map，或者读到落后的副本，结果仍然可能过期。</p>
+<p><strong>面试回答</strong>　控制面把可持久化的工具定义、类型、执行配置和凭证引用存入数据库。Go 的方法实现留在运行程序里。数据面按版本加载配置，选择 HTTP、MCP 或内置执行器。内置实现还要确认所有实例都支持相应版本。</p>
+<pre><code class="text">控制面    校验工具 → 写入版本 → 更新环境生效指针
+                           ↓
+数据库    不可变版本内容 + 可变生效指针 + 发布事件
+                           ↓
+数据面    各实例加载快照 → 绑定具体版本 → 请求执行
+</code></pre>
+<p>我的第一版会先直读数据库。确认读取压力后，再区分两类缓存。</p>
+<table>
+<thead>
+<tr>
+<th>缓存对象</th>
+<th>可以怎样处理</th>
+<th>需要防范什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>workspace + tool_version_id</code> 对应的不可变配置</td>
+<td>版本不变时直接复用</td>
+<td>旧会话仍依赖的版本被清理</td>
+</tr>
+<tr>
+<td><code>workspace + agent + environment</code> 对应的生效版本</td>
+<td>变更通知失效，配合 TTL 和版本对账</td>
+<td>漏通知、乱序事件和旧值回填</td>
+</tr>
+</tbody></table>
+<p>如果在提交数据库事务后、发送通知前进程崩溃，可以将变更和待发送事件写进同一个事务，再由后台投递。这就是事务发件箱（Transactional Outbox）。消费者仍需要处理重复和乱序。对严格要求立即生效的安全撤权，还得单独设计执行时的检查。</p>
+<h3 id="06-上午创建的会话，晚上继续时要不要自动升级？"><a href="#06-上午创建的会话，晚上继续时要不要自动升级？" class="headerlink" title="06. 上午创建的会话，晚上继续时要不要自动升级？"></a>06. 上午创建的会话，晚上继续时要不要自动升级？</h3><p><strong>我的初答</strong>　让大模型分析工具更新，说明变更，再请用户选择。</p>
+<p><strong>复盘</strong>　保留用户选择是有价值的，但检测版本、判断兼容性和决定允许迁移的范围需要平台负责。模型可以把受影响的行为解释给用户。</p>
+<p><strong>面试回答</strong>　先明确版本固定在哪一层。按 Run 固定可以让下一轮更快用到新能力，按 Session 固定更利于多轮任务延续。对有审批和恢复需求的业务，我会让会话持有 Agent Version，引入显式迁移。无论是否迁移，当前权限撤销和紧急禁用都得生效。</p>
+<h2 id="五、第三轮：数据库、发布和紧急停用"><a href="#五、第三轮：数据库、发布和紧急停用" class="headerlink" title="五、第三轮：数据库、发布和紧急停用"></a>五、第三轮：数据库、发布和紧急停用</h2><h3 id="07-多个-Agent-可以共用工具，数据库如何设计？"><a href="#07-多个-Agent-可以共用工具，数据库如何设计？" class="headerlink" title="07. 多个 Agent 可以共用工具，数据库如何设计？"></a>07. 多个 Agent 可以共用工具，数据库如何设计？</h3><p><strong>我的初答</strong>　四张表，Workspace、Tool、Agent、Binding。Tool 和 Agent 各放一个 Version ID，Binding 关联 Agent ID 和 Tool ID。</p>
+<p><strong>复盘</strong>　第一版能回答“这个助手有什么工具”，答不出“昨天那次运行究竟用哪份 Schema”。在主表里只保存一个当前版本号，覆盖配置后就无法还原旧内容。</p>
+<p><strong>面试回答</strong>　把逻辑身份和每次发布的内容分开，绑定关系也精确到版本。下面是面试时我会先画的六张核心表，字段做了简化。</p>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>核心字段</th>
+<th>关键约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>workspaces</code></td>
+<td>id、name</td>
+<td>一个隔离范围</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>id、workspace_id、name、disabled</td>
+<td>租户内名称唯一，逻辑工具可整体停用</td>
+</tr>
+<tr>
+<td><code>tool_versions</code></td>
+<td>id、workspace_id、tool_id、version、input_schema、executor_config</td>
+<td>同一工具版本序号唯一，已发布配置不可变</td>
+</tr>
+<tr>
+<td><code>agents</code></td>
+<td>id、workspace_id、name</td>
+<td>保存助手的稳定身份</td>
+</tr>
+<tr>
+<td><code>agent_versions</code></td>
+<td>id、workspace_id、agent_id、version、prompt_version_id、model_version_id</td>
+<td>同一助手版本序号唯一</td>
+</tr>
+<tr>
+<td><code>agent_tool_bindings</code></td>
+<td>workspace_id、agent_version_id、tool_version_id、exposed_name</td>
+<td>同一 Agent 版本内的暴露名称唯一</td>
+</tr>
+</tbody></table>
+<p>如果按环境发布，再加一张 <code>agent_promotions</code>，由 <code>(workspace_id, agent_id, environment)</code> 指向生效版本。<code>conversations</code> 记录创建时选中的 <code>agent_version_id</code>。这两处指针的更新时机不同。</p>
+<p>数据库还要阻止跨租户绑定。在两张版本表上分别声明 <code>UNIQUE (workspace_id, id)</code> 后，可以让绑定表对两端都使用复合外键。</p>
+<pre><code class="sql">CREATE TABLE agent_tool_bindings (
+    workspace_id BIGINT NOT NULL,
+    agent_version_id BIGINT NOT NULL,
+    tool_version_id BIGINT NOT NULL,
+    exposed_name TEXT NOT NULL,
+    PRIMARY KEY (workspace_id, agent_version_id, exposed_name),
+    FOREIGN KEY (workspace_id, agent_version_id)
+        REFERENCES agent_versions (workspace_id, id),
+    FOREIGN KEY (workspace_id, tool_version_id)
+        REFERENCES tool_versions (workspace_id, id)
+);
+</code></pre>
+<p>假设 A 的助手版本是 2001，B 的工具版本是 1004。只检查两个版本 ID 各自存在，会允许这两个版本被错误关联。复合外键要求它们同时属于绑定行中的同一个 Workspace。版本和所属逻辑实体也需要同样的归属约束。</p>
+<h3 id="08-Tool-A-发布-V2，是否必须同时发布-Agent-V2？"><a href="#08-Tool-A-发布-V2，是否必须同时发布-Agent-V2？" class="headerlink" title="08. Tool A 发布 V2，是否必须同时发布 Agent V2？"></a>08. Tool A 发布 V2，是否必须同时发布 Agent V2？</h3><p><strong>我的初答</strong>　不应该直接修改 Agent V1 的绑定。感觉需要发 Agent V2，但不确定原因。</p>
+<p><strong>复盘</strong>　把三个动作拆开就能回答。仓库里有了工具新版、某个助手决定采用新版、生产环境开始使用新版，各有自己的时点。</p>
+<p><strong>面试回答</strong>　如果只是新增 Tool A V2，既有 Agent 不必变化。如果固定绑定的 Agent 要采用它，就从 Agent V1 创建新版本，替换所需绑定，检查兼容性并评测，再把目标环境指向新 Agent 版本。评测至少比较工具选择正确率、参数合法率、任务完成率、耗时和成本，同时验证不应执行的写操作能否被拦截。</p>
+<pre><code class="text">客服助手 V1   →   get_order V1   +   create_refund V1
+客服助手 V2   →   get_order V2   +   create_refund V1
+                       ↑ 只有这个绑定发生变化
+</code></pre>
+<p><strong>本地实验</strong>　我在 Go 练习项目中用两个 Agent 快照和两个工具版本 ID 跑了一个内存测试。<code>Publish</code> 保存快照，<code>Promote</code> 切换环境的默认版本，<code>CreateConversation</code> 在创建时记录选中的 Agent Version。重新打开老会话时，再按原版本读取快照。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>观察哪次会话</th>
+<th>实际读到的 Agent &#x2F; Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1 生效后只发布 V2，尚未切换</td>
+<td>此时新建的会话</td>
+<td>V1 &#x2F; V1</td>
+</tr>
+<tr>
+<td>把环境切到 V2</td>
+<td>切换前创建的老会话</td>
+<td>V1 &#x2F; V1</td>
+</tr>
+<tr>
+<td>把环境切到 V2</td>
+<td>此时创建的新会话</td>
+<td>V2 &#x2F; V2</td>
+</tr>
+<tr>
+<td>环境回滚到 V1</td>
+<td>在 V2 期间创建的会话</td>
+<td>V2 &#x2F; V2</td>
+</tr>
+<tr>
+<td>环境回滚到 V1</td>
+<td>回滚后新建的会话</td>
+<td>V1 &#x2F; V1</td>
+</tr>
+</tbody></table>
+<p>最值得记的是倒数第二行。<strong>回滚默认版本只改变后续选择，已经固定 V2 的会话仍指向 V2。</strong> 测试验证的是进程内会话和快照的选择，没有执行真实工具，也没有验证数据库持久化、跨实例同步或线上发布。</p>
+<h3 id="09-旧快照和本地缓存里仍有退款工具，如何紧急停用？"><a href="#09-旧快照和本地缓存里仍有退款工具，如何紧急停用？" class="headerlink" title="09. 旧快照和本地缓存里仍有退款工具，如何紧急停用？"></a>09. 旧快照和本地缓存里仍有退款工具，如何紧急停用？</h3><p><strong>我的初答</strong>　把工具状态放进 Redis，管理员禁用后同步更新，每次执行前查一下。</p>
+<p><strong>复盘</strong>　我已经找到了放检查的位置，但还需要确定“禁用成功”到底承诺什么。先把最难的一种时序写出来。</p>
+<pre><code class="text">10:00:00.001  实例 A 读到退款工具可用
+10:00:00.002  管理员完成禁用
+10:00:00.003  实例 A 准备把退款请求发给下游
+</code></pre>
+<p>即使第一次读到的是最新状态，检查完成后也可能发生变化。这和<a href="/2026/12/18/Go-Agent-Function-Calling/">第一课的退款竞态</a>是同一个问题。</p>
+<p><strong>面试回答</strong>　要分清三个承诺。</p>
+<ol>
+<li><strong>后续不再展示。</strong> 构建工具列表时过滤禁用项，通知各实例失效相关缓存。旧上下文里仍可能出现工具名，所以还要检查执行请求。</li>
+<li><strong>禁用生效后不再接受新调用。</strong> 所有调用入口都经过统一的执行准入检查，包括重试、审批续跑和历史任务恢复。严格场景让禁用和准入通过同一个权威状态机排序。高风险工具无法确认状态时拒绝执行，不能把 Redis 缺键当作允许。</li>
+<li><strong>已经获准的调用如何处理。</strong> 尝试取消在途请求，必要时撤销凭证或阻断执行。如果要求禁用后连先前已获准的写入也不能提交，真正提交副作用的服务需要参与校验，或者管理端等待旧执行排空再确认停用。已提交的退款需要核验和补偿，清缓存无法撤销。</li>
+</ol>
+<p>我会把版本和权限分开记。<strong>快照回答这次任务选的是哪一版，实时策略回答现在还能不能执行。</strong></p>
+<h2 id="六、回到-Go-项目：绑定失败时，谁先知道？"><a href="#六、回到-Go-项目：绑定失败时，谁先知道？" class="headerlink" title="六、回到 Go 项目：绑定失败时，谁先知道？"></a>六、回到 Go 项目：绑定失败时，谁先知道？</h2><p>读练习项目时，我发现了一个很适合当作下一课起点的问题。模型开始调用工具之前，<code>Bind</code> 负责把快照里的版本转换成模型能见到的工具定义。真正执行时，<code>Execute</code> 又会解析同一个版本。两处对错误的处理不同。</p>
+<pre><code class="go">// Bind 中的片段
+version, _ := e.registry.Resolve(ctx, workspaceID, id)
+var params jsonschema.Schema
+_ = json.Unmarshal(version.InputSchema, &amp;params)
+</code></pre>
+<p>用内存注册表和临时测试传入一个不存在的版本，观察到以下结果。</p>
+<pre><code class="text">Bind(&quot;missing&quot;)     → 1 条绑定，Name=&quot;&quot;，VersionID=&quot;&quot;，err=nil
+Execute(&quot;missing&quot;)  → resolve tool: tool version missing not found
+</code></pre>
+<p>配置加载阶段已经知道失败，却把错误丢掉了。这里不需要访问模型或发起 HTTP 请求就能复现。对于快照中明确要求的工具，我会在绑定失败时带上版本 ID 返回错误，阻止不完整的列表进入模型请求。可选工具若允许降级，需要单独定义策略并留下记录。</p>
+<h2 id="七、我的复盘和面试口述"><a href="#七、我的复盘和面试口述" class="headerlink" title="七、我的复盘和面试口述"></a>七、我的复盘和面试口述</h2><p>这节课我最常停在“用什么”的层面。想到 Map，接着就要问保护的是哪块共享内存。想到数据库，就要画出实例 2 下次究竟读哪一层。想到 Redis，就要推演最后一次检查到真正写入之间发生禁用怎么办。</p>
+<h3 id="一分钟回答"><a href="#一分钟回答" class="headerlink" title="一分钟回答"></a>一分钟回答</h3><blockquote>
+<p>我会把工具管理分成控制面和数据面。控制面保存工具版本和执行配置，Agent 版本绑定具体的工具版本。新会话按环境的生效指针选版本，已有会话按原快照恢复。数据面使用可信 Workspace 和版本 ID 解析工具，复制可变的 Schema，按确定顺序提供给模型。注册表锁只保护共享数据，工具在锁外执行。多实例共享持久化配置，按需缓存不可变版本，单独管理生效指针和失效通知。权限和紧急禁用要在执行时检查，高风险操作状态不明时暂停。这样我能分别回答某个任务用了哪一版，以及它今天还有没有资格执行。</p>
+</blockquote>
+<h3 id="合上文章再答一次"><a href="#合上文章再答一次" class="headerlink" title="合上文章再答一次"></a>合上文章再答一次</h3><ul>
+<li><input disabled="" type="checkbox"> 给调用方返回了新切片，为什么它还能改坏注册表中的 Schema？</li>
+<li><input disabled="" type="checkbox"> A 只更新自己的工具，为什么 B 的读请求会等待？写锁前后的两次查找分别解决什么问题？</li>
+<li><input disabled="" type="checkbox"> 两个租户分别拥有一个合法版本 ID，怎样在数据库层阻止错误绑定？</li>
+<li><input disabled="" type="checkbox"> 工具 V2 已发布，为什么生产环境新会话仍拿到 V1？回滚后哪些会话仍然使用 V2？</li>
+<li><input disabled="" type="checkbox"> 如果工具被禁用时，退款请求已经发出但还没有响应，平台可以承诺什么？</li>
+<li><input disabled="" type="checkbox"> 如果第二个必需工具绑定失败，第一个工具的定义应不应该交给模型？</li>
+</ul>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
