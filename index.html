@@ -181,6 +181,56 @@
         
 
 <div class="post">
+    <a href="/2026/12/26/AI-Agent-Prompt-Engineering/">
+        <h2 class="post-title">AI Agent 的提示词工程实践</h2>
+    </a>
+    <div class="category-and-date">
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/26
+        </span>
+        
+        
+    </div>
+    <div class="description">
+        <div class="content" v-pre>
+            
+            <p>在飞书群里，有人问“CAM 的统一账户在哪里配置”，过了一会儿又补了一句“配置完了，页面一直 loading，帮我看下源码”。</p>
+<p>两条消息说的是同一个页面，Agent 却要换一种工作方式。第一条要找到产品文档里的配置入口。第二条要去读对应版本的代码，顺着请求和状态变化往下查。把第一条回答写得再详细，也解释不了页面为什么卡住。</p>
+<p>之前写<a href="/2026/12/03/Prompt-Context-Engineering/">《Prompt 与上下文工程基础》</a>时，我主要讲了消息角色、提示词模板和上下文预算。这篇沿着 <code>1token-claw</code> 的实际调用链，看看一个飞书群聊 Agent 怎样把业务规则、用户消息和工具返回的证据组织起来。文中的代码做了简化，保留关键判断，省去了部署配置和具体仓库信息。</p>
+            
+        </div>
+    </div>
+    <div class="post-tags">
+        
+        <span class="icon">
+            <i class="fa-solid fa-tags fa-fw"></i>
+        </span>
+        
+        
+        
+        <span class="tag">
+            
+            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
+        </span>
+        
+    </div>
+    <a href="/2026/12/26/AI-Agent-Prompt-Engineering/" class="go-post">阅读全文</a>
+</div>
+
+<div class="post">
     <a href="/interview/">
         <h2 class="post-title">后端面试题汇总（Go、MySQL、Redis）</h2>
     </a>
@@ -222,7 +272,7 @@
         
         <span class="tag">
             
-            <a href="/tags/Basic/" style="color: #ffa2c4">Basic</a>
+            <a href="/tags/Basic/" style="color: #03a9f4">Basic</a>
         </span>
         
     </div>
@@ -271,7 +321,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
+            <a href="/tags/LLM/" style="color: #ffa2c4">LLM</a>
         </span>
         
     </div>
@@ -320,7 +370,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
+            <a href="/tags/LLM/" style="color: #ffa2c4">LLM</a>
         </span>
         
     </div>
@@ -369,7 +419,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #ff7d73">LLM</a>
+            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
         </span>
         
     </div>
@@ -465,7 +515,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00bcd4">LLM</a>
+            <a href="/tags/LLM/" style="color: #03a9f4">LLM</a>
         </span>
         
     </div>
@@ -561,7 +611,7 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
+            <a href="/tags/LLM/" style="color: #ffa2c4">LLM</a>
         </span>
         
     </div>
@@ -609,60 +659,11 @@
         
         <span class="tag">
             
-            <a href="/tags/LLM/" style="color: #03a9f4">LLM</a>
+            <a href="/tags/LLM/" style="color: #00a596">LLM</a>
         </span>
         
     </div>
     <a href="/2026/12/07/Eino-Components/" class="go-post">阅读全文</a>
-</div>
-
-<div class="post">
-    <a href="/2026/12/04/Agent-Core-Architecture/">
-        <h2 class="post-title">Agent Core Architecture</h2>
-    </a>
-    <div class="category-and-date">
-        
-        <span class="category">
-            <a href="/categories/AI/">
-                <span class="icon">
-                    <i class="fa-solid fa-bookmark fa-fw"></i>
-                </span>
-                AI
-            </a>
-        </span>
-        
-        <span class="date">
-            <span class="icon">
-                <i class="fa-solid fa-calendar fa-fw"></i>
-            </span>
-            2026/12/4
-        </span>
-        
-        
-    </div>
-    <div class="description">
-        <div class="content" v-pre>
-            
-            <p>Agent 是一种让模型在运行时持续决策、调用工具、观察结果并继续推进任务的程序结构。</p>
-<p>如果一个系统的每一步都由代码提前写死，模型只是某个步骤里的文本生成器，那么它更接近工作流。如果下一步做什么由模型在运行时根据上下文决定，代码只负责提供工具、状态和约束，这才进入 Agent 的范围。</p>
-            
-        </div>
-    </div>
-    <div class="post-tags">
-        
-        <span class="icon">
-            <i class="fa-solid fa-tags fa-fw"></i>
-        </span>
-        
-        
-        
-        <span class="tag">
-            
-            <a href="/tags/LLM/" style="color: #03a9f4">LLM</a>
-        </span>
-        
-    </div>
-    <a href="/2026/12/04/Agent-Core-Architecture/" class="go-post">阅读全文</a>
 </div>
 
 
