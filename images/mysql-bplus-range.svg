@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc">
+  <title id="title">InnoDB 主键索引从 105 扫描到 116</title>
+  <desc id="desc">根页按 108 和 116 分隔三个区间。先进入左侧叶页找到 105，再沿叶页链接依次读到 108、110、113 和 116。下一个值 120 已超出范围。</desc>
+  <rect width="960" height="364" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <g fill="#17324d" font-size="24" font-weight="600">
+      <text x="480" y="39">根页</text>
+      <rect x="180" y="55" width="600" height="60" rx="12" fill="#17324d"/>
+      <path d="M380 55v60m200-60v60" stroke="#69829a" stroke-width="2"/>
+      <g fill="#fff" font-size="25">
+        <text x="280" y="94">id &lt; 108</text>
+        <text x="480" y="94">108 ≤ id &lt; 116</text>
+        <text x="680" y="94">id ≥ 116</text>
+      </g>
+    </g>
+    <g fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M280 115v28H158v34" stroke="#007b68"/>
+      <path d="M480 115v62m200-62v28h122v34" stroke="#91a4b7"/>
+    </g>
+    <path d="M148 169h20l-10 13z" fill="#007b68"/>
+    <path d="M470 169h20l-10 13zM792 169h20l-10 13z" fill="#91a4b7"/>
+    <g fill="#fff" stroke="#becfdb" stroke-width="2">
+      <rect x="26" y="185" width="264" height="108" rx="12"/>
+      <rect x="348" y="185" width="264" height="108" rx="12"/>
+      <rect x="670" y="185" width="264" height="108" rx="12"/>
+    </g>
+    <g fill="#425a72" font-size="22" font-weight="600">
+      <text x="158" y="219">叶页 A</text>
+      <text x="480" y="219">叶页 B</text>
+      <text x="802" y="219">叶页 C</text>
+    </g>
+    <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M299 228h39l-9-8m9 8-9 8M621 228h39l-9-8m9 8-9 8" stroke="#007b68"/>
+      <path d="M338 251h-39l9-8m-9 8 9 8M660 251h-39l9-8m-9 8 9 8" stroke="#91a4b7"/>
+    </g>
+    <g fill="#007b68">
+      <rect x="196" y="231" width="76" height="47" rx="7"/>
+      <rect x="366" y="231" width="228" height="47" rx="7"/>
+      <rect x="688" y="231" width="76" height="47" rx="7"/>
+    </g>
+    <g font-size="28" font-weight="600" fill="#314b62">
+      <text x="82" y="264">101</text>
+      <text x="158" y="264">103</text>
+      <g fill="#fff">
+        <text x="234" y="264">105</text>
+        <text x="404" y="264">108</text>
+        <text x="480" y="264">110</text>
+        <text x="556" y="264">113</text>
+        <text x="726" y="264">116</text>
+      </g>
+      <text x="802" y="264">120</text>
+      <text x="878" y="264">122</text>
+    </g>
+    <g fill="#006652" font-size="23" font-weight="600">
+      <text x="234" y="337">从 105 开始</text>
+      <text x="480" y="337">沿叶页向右扫描</text>
+      <text x="726" y="337">到 116 为止</text>
+    </g>
+  </g>
+</svg>

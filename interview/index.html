@@ -1,0 +1,746 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后端面试题汇总（Go、MySQL、Redis） | HBlog</title>
+  <link rel="canonical" href="https://chenhina.github.io/interview/">
+  <style>:root {
+  --ink: #192f46;
+  --muted: #50667c;
+  --green: #086c5a;
+  --edge: #d9e3e9;
+  --paper: #fff;
+  --tint: #f0f6f7;
+  color: var(--ink);
+  background: #f6f8fa;
+  font: 17px/1.84 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+  scroll-padding-top: 28px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 850px);
+  max-width: 1220px;
+  column-gap: 48px;
+  padding: 56px 32px 120px;
+  margin: auto;
+}
+aside {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+}
+aside strong { font-size: 1.15rem; }
+nav { margin: 18px 0; border-top: 1px solid var(--edge); padding-top: 10px; }
+nav a {
+  display: block;
+  font-size: .89rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: .44rem .2rem;
+}
+a { color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:hover { color: #1848a4; }
+article { min-width: 0; }
+header { border-top: 4px solid var(--green); padding-top: 20px; }
+small { font-size: .83rem; color: var(--green); font-weight: 600; }
+.home { float: right; font-size: .83rem; }
+h1, h2, h3, summary { line-height: 1.45; }
+h1 { clear: both; font-size: clamp(1.6rem, 3.3vw, 2.15rem); margin: .5em 0; }
+h2 { font-size: 1.48rem; border-top: 1px solid var(--edge); margin: 2.4em 0 .9em; padding-top: 1.3em; }
+h3 { display: inline; margin: 0; font-size: 1.02rem; }
+p { margin: .8em 0; }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: .38em; }
+
+details { border: 1px solid var(--edge); background: var(--paper); border-radius: 10px; margin: 14px 0; }
+summary { cursor: pointer; padding: 17px 20px; font-weight: 600; }
+summary::marker { color: var(--green); }
+details[open] summary { background: var(--tint); border-radius: 10px 10px 0 0; }
+.answer { padding: 4px 22px 10px; min-width: 0; }
+.tools { margin-top: 18px; }
+button {
+  padding: 9px 15px;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  color: var(--green);
+  background: white;
+  border: 1px solid #9abdb4;
+  border-radius: 7px;
+}
+button:hover { background: #eef7f4; }
+button + button { margin-left: 8px; }
+:is(a, summary, button):focus-visible { outline: 3px solid #287e9d; outline-offset: 2px; }
+
+.scroll { overflow: auto; margin: 1em 0; }
+table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: .91rem; line-height: 1.65; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border: 1px solid var(--edge); min-width: 95px; }
+th { background: #e5eff0; font-weight: 600; }
+section:first-of-type td:first-child { width: 36%; }
+section:first-of-type :is(td, th):last-child { min-width: 60px; text-align: center; width: 65px; }
+img { display: block; width: 100%; height: auto; margin: 1em 0; }
+code { background: #ebf2f5; color: #214861; font-size: .89em; padding: .12em .24em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { overflow: auto; background: #142d40; color: #e2f5ef; padding: 15px 18px; border-radius: 8px; line-height: 1.5; }
+pre code { background: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+@media (max-width: 980px) {
+  main { display: block; padding: 24px 18px 70px; }
+  aside { display: none; }
+  .answer { padding: 2px 14px 10px; }
+  summary { padding: 14px; }
+  td, th { padding: 9px; }
+  body { font-size: 16px; }
+}
+@media print {
+  :root, body { background: white; font-size: 10.5pt; }
+  main { display: block; padding: 0; }
+  aside, .tools, .back, .home { display: none; }
+  details { border: 0; margin-top: 14pt; }
+  summary { padding: 0 0 5pt; break-after: avoid; }
+  summary::marker { content: ""; }
+  .answer { padding: 0; }
+  tr, pre, img { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .scroll { overflow: visible; }
+  td, th { min-width: auto; }
+  pre { white-space: pre-wrap; color: inherit; background: #eee; }
+  a { text-decoration: none; }
+}
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <main>
+    <aside>
+      <strong>HBlog · 面试笔记</strong>
+      <nav aria-label="章节">
+        
+          <a href="#复习目录">复习目录</a>
+        
+          <a href="#一、Go-调度与垃圾回收">一、Go 调度与垃圾回收</a>
+        
+          <a href="#二、MySQL-索引与-B-树">二、MySQL 索引与 B+ 树</a>
+        
+          <a href="#三、MySQL-MVCC-与版本可见性">三、MySQL MVCC 与版本可见性</a>
+        
+          <a href="#四、MySQL-事务与锁">四、MySQL 事务与锁</a>
+        
+          <a href="#五、MySQL-日志与恢复">五、MySQL 日志与恢复</a>
+        
+          <a href="#六、Redis-分布式锁">六、Redis 分布式锁</a>
+        
+          <a href="#面试前速记">面试前速记</a>
+        
+      </nav>
+    </aside>
+    <article>
+      <header>
+        <small>Hina　/　后端开发　/　40 道问答</small>
+        <a class="home" href="/">返回博客首页</a>
+        <h1>后端面试题汇总（Go、MySQL、Redis）</h1>
+        <p>同一笔订单，两个请求同时进来。Go 怎么调度这两个 goroutine？MySQL 怎么找到库存记录、避免超卖？如果 Redis 的锁先过期了，旧请求还能不能继续写？</p>
+<p>我把面试题按主题分组，每组从 1 开始编号。复习时可以先收起全部答案，试着用自己的话答一遍，再点开题目对照答案和例子。</p>
+
+
+
+        <div class="tools" hidden>
+          <button type="button" id="hide">收起全部答案</button>
+          <button type="button" id="show">展开全部答案</button>
+        </div>
+      </header>
+      
+        <section>
+          <h2 id="复习目录">复习目录</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>先试着回答</th>
+<th>题数</th></tr>
+</thead>
+<tbody><tr>
+<td><a href="#%E4%B8%80%E3%80%81Go-%E8%B0%83%E5%BA%A6%E4%B8%8E%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">一、Go 调度与垃圾回收</a></td>
+<td>goroutine 等消息时，线程和缓冲区分别怎么办？</td>
+<td>4</td></tr>
+<tr>
+<td><a href="#%E4%BA%8C%E3%80%81MySQL-%E7%B4%A2%E5%BC%95%E4%B8%8E-B-%E6%A0%91">二、MySQL 索引与 B+ 树</a></td>
+<td>哈希表查得快，为什么 InnoDB 选 B+ 树？</td>
+<td>9</td></tr>
+<tr>
+<td><a href="#%E4%B8%89%E3%80%81MySQL-MVCC-%E4%B8%8E%E7%89%88%E6%9C%AC%E5%8F%AF%E8%A7%81%E6%80%A7">三、MySQL MVCC 与版本可见性</a></td>
+<td>明明读到库存是 10，为什么扣一件会变成 6？</td>
+<td>6</td></tr>
+<tr>
+<td><a href="#%E5%9B%9B%E3%80%81MySQL-%E4%BA%8B%E5%8A%A1%E4%B8%8E%E9%94%81">四、MySQL 事务与锁</a></td>
+<td>两个人都查到还剩一件，怎么保证只卖一次？</td>
+<td>6</td></tr>
+<tr>
+<td><a href="#%E4%BA%94%E3%80%81MySQL-%E6%97%A5%E5%BF%97%E4%B8%8E%E6%81%A2%E5%A4%8D">五、MySQL 日志与恢复</a></td>
+<td>binlog 已经落盘，InnoDB 还没提交就断电了，怎么办？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#%E5%85%AD%E3%80%81Redis-%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81">六、Redis 分布式锁</a></td>
+<td>锁的有效期是 10 秒，业务跑了 12 秒，谁能解锁？</td>
+<td>7</td></tr>
+</tbody></table></div>
+<p><a href="#%E9%9D%A2%E8%AF%95%E5%89%8D%E9%80%9F%E8%AE%B0">面试前速记</a>整理了每组最值得记住的一句话。</p>
+
+          
+        </section>
+      
+        <section>
+          <h2 id="一、Go-调度与垃圾回收">一、Go 调度与垃圾回收</h2><p>一个 goroutine 把数据读进缓冲区，卡在 <code>&lt;-ch</code> 上，等收到信号再把数据发出去。这时候，线程能去干别的活吗？缓冲区能被回收吗？</p>
+<p><strong>线程可以去忙别的，数据还得留着。</strong> 这两个问题正好把 GMP 和 GC 串起来了。</p>
+<details open="" id="1-Go-的-GMP-调度模型和-GC-机制是怎么工作的？"><summary><h3>1. Go 的 GMP 调度模型和 GC 机制是怎么工作的？</h3></summary><div class="answer"><p><strong>答</strong>　我的理解是，GMP 解决的是怎么用一组线程跑大量 goroutine，GC 解决的是哪些堆内存可以回收。</p>
+<p>先说 <strong>GMP</strong>。G 是 goroutine，M 是操作系统线程，P 是逻辑处理器。<strong>M 拿到 P，才能执行 G 里的 Go 代码。</strong> <code>GOMAXPROCS</code> 决定了 P 的数量，也就限制了 Go 代码的并行度。</p>
+<p>调度时，M 通常从 P 的本地队列取 G，也会检查全局队列。没活干的时候，还可以从其他 P 的队列里偷一批 G 过来跑，这叫工作窃取。</p>
+<p>比如我在一个 G 里把数据读进缓冲区，然后等 channel 发来信号。如果暂时收不到信号，运行时会挂起这个 G，M 可以去跑别的 G。等信号到了，原来的 G 就能重新参与调度。</p>
+<p>再说 <strong>GC</strong>。Go 用的是<strong>并发标记清扫</strong>。从 goroutine 的栈、全局变量等根出发，沿着指针标记所有可达的堆对象，再清扫未标记的对象，让内存可以复用。这个标记过程可以用三色模型来理解。</p>
+<p>标记时业务代码也在跑，指针关系随时可能变。Go 用混合写屏障来防止漏标。标记开始和结束时，仍然需要短暂地暂停所有业务 goroutine，也就是 STW。</p>
+<p>回到刚才的例子，<strong>G 在等信号，线程可以让出来，缓冲区却得留着。</strong> 因为这个 G 醒来还要用它，GC 从栈上仍然能找到它。</p>
+</div></details><details open="" id="2-等-channel-和线程卡在系统调用里，调度上有什么区别？"><summary><h3>2. 等 channel 和线程卡在系统调用里，调度上有什么区别？</h3></summary><div class="answer"><p><strong>答</strong>　等 channel 时，运行时可以挂起当前 G，让 M 去跑别的 G。如果 M 卡在阻塞式系统调用里，运行时可以把 P 交给另一个 M，让其他 G 继续跑。系统调用返回后，原来的 M 要重新拿到 P，才能继续执行 Go 代码。</p>
+<p><strong>G 等消息，M 换个 G 跑。M 被阻塞，P 可以换个 M。</strong></p>
+</div></details><details open="" id="3-三色标记怎么理解？"><summary><h3>3. 三色标记怎么理解？</h3></summary><div class="answer"><p><strong>答</strong>　我把三种颜色理解成扫描进度。<strong>白色还没发现，灰色找到了但没扫完，黑色已经扫完了。</strong></p>
+<p>比如栈上有个指针指向 A，A 又指向 B。先找到 A，A 变灰。扫描 A 时发现 B，B 变灰，A 扫完变黑。再把 B 扫完，B 也变黑。等所有根都扫完、没有灰色对象了，剩下的白色对象就可以回收了。</p>
+</div></details><details open="" id="4-goroutine-一直等不到信号，缓冲区会被回收吗？"><summary><h3>4. goroutine 一直等不到信号，缓冲区会被回收吗？</h3></summary><div class="answer"><p><strong>答</strong>　只要它还持有那块缓冲区，醒来后还要用，GC 就会一直保留这块内存。所以排查内存持续增长时，我也会看看有没有 goroutine 一直阻塞，迟迟没退出。</p>
+<p>参考 Go 官方的 <a target="_blank" rel="noopener" href="https://go.dev/src/runtime/HACKING">G、M、P 定义</a>、<a target="_blank" rel="noopener" href="https://go.dev/src/runtime/proc.go">调度器源码</a>、<a target="_blank" rel="noopener" href="https://go.dev/src/runtime/mgc.go">GC 各阶段说明</a>和<a target="_blank" rel="noopener" href="https://go.dev/src/runtime/mbarrier.go">混合写屏障说明</a>。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="二、MySQL-索引与-B-树">二、MySQL 索引与 B+ 树</h2><p>下面四组 MySQL 题以 MySQL 8.4 的 InnoDB 为例。</p>
+<p>“哈希表按订单号查一笔订单，平均时间复杂度是 O(1)，为什么 InnoDB 还要用 B+ 树？”</p>
+<p>我会把单条查询换成范围查询。要按订单号从小到大查出 105 到 116 之间的所有订单，找到 105 之后，怎么找到下一条？</p>
+<p>我觉得 B+ 树适合数据库，主要有两个原因，<strong>查一条时经过的页少，查一段时能顺着读。</strong></p>
+<p>第一，InnoDB 按页读写数据。B+ 树是一棵多路平衡查找树，非叶子节点主要存分隔键和子页指针，一页能指向很多个子页。分支越多，同样的数据量需要的层数通常就越少。</p>
+<p>第二，索引记录都放在同一层的叶子页里，叶子页按键值顺序双向连接。查一笔订单，就从根页往下定位。查一段订单，找到起点以后，顺着叶子页往后扫就行。</p>
+<p>哈希表擅长等值查找，但不保留键的大小顺序。红黑树能保持有序，但每个节点最多两个孩子，树容易更高。经典 B 树也是多路的，不过内部节点还可以存放数据记录，留给分支的空间就少了。<strong>B+ 树兼顾了单条查找、范围扫描和按索引顺序读取。</strong></p>
+<details open="" id="1-MySQL-索引有哪些数据结构？分别适合什么场景？"><summary><h3>1. MySQL 索引有哪些数据结构？分别适合什么场景？</h3></summary><div class="answer"><p><strong>答</strong>　MySQL 索引用什么数据结构，要看存储引擎和查询场景。常见的有 B+ 树、哈希表、全文检索用的倒排索引，以及空间查询用的 R 树。我平时用的是 InnoDB，它的主键索引和普通二级索引都用 B+ 树。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>数据结构</th>
+<th>MySQL 里的例子</th>
+<th>适合回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B+ 树</td>
+<td>InnoDB 的主键索引、普通二级索引</td>
+<td>订单 110 在哪？105 到 116 之间有哪些订单？</td>
+</tr>
+<tr>
+<td>哈希表</td>
+<td><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/memory-storage-engine.html">MEMORY 引擎的 HASH 索引</a></td>
+<td>给定完整的订单号，能否快速找到对应记录？</td>
+</tr>
+<tr>
+<td>倒排索引</td>
+<td><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-fulltext-index.html">InnoDB 全文索引</a></td>
+<td>哪些商品描述包含某个词？</td>
+</tr>
+<tr>
+<td>R 树</td>
+<td><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html">空间索引</a></td>
+<td>地图上这个矩形范围里有哪些门店？</td>
+</tr>
+</tbody></table></div>
+<p>我会把“索引用什么结构”和“索引有什么约束”分开答。比如唯一索引要求键值满足唯一性约束，联合索引表示索引由多列组成，它们在 InnoDB 里都可以用 B+ 树实现。</p>
+</div></details><details open="" id="2-为什么-SHOW-INDEX-看到的是-BTREE？InnoDB-能建哈希索引吗？"><summary><h3>2. 为什么 SHOW INDEX 看到的是 BTREE？InnoDB 能建哈希索引吗？</h3></summary><div class="answer"><p><strong>答</strong>　MySQL 手册用 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/glossary.html#glos_b_tree">B-tree 统称这类树形索引</a>。面试说 B+ 树，讲的是 InnoDB 具体怎么组织内部页和叶子页。</p>
+<p>在 InnoDB 里，不能像 MEMORY 那样给普通索引自由选择 HASH。听说过的<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html">自适应哈希索引</a>，是开启该功能后引擎根据访问模式，为部分热点索引页自动建立的内存加速结构。底层的 B+ 树仍然保留。</p>
+</div></details><details open="" id="3-按主键查一笔订单，B-树怎么走？"><summary><h3>3. 按主键查一笔订单，B+ 树怎么走？</h3></summary><div class="answer"><p><strong>答</strong>　假设订单表 <code>orders</code> 的主键是 <code>id</code>，我用下面这棵两层的树举例。为了看清查询过程，叶子页只标出主键值。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMzY0IiB2aWV3Qm94PSIwIDAgOTYwIDM2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPklubm9EQiDkuLvplK7ntKLlvJXku44gMTA1IOaJq+aPj+WIsCAxMTY8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj7moLnpobXmjIkgMTA4IOWSjCAxMTYg5YiG6ZqU5LiJ5Liq5Yy66Ze044CC5YWI6L+b5YWl5bem5L6n5Y+26aG15om+5YiwIDEwNe+8jOWGjeayv+WPtumhtemTvuaOpeS+neasoeivu+WIsCAxMDjjgIExMTDjgIExMTMg5ZKMIDExNuOAguS4i+S4gOS4quWAvCAxMjAg5bey6LaF5Ye66IyD5Zu044CCPC9kZXNjPgogIDxyZWN0IHdpZHRoPSI5NjAiIGhlaWdodD0iMzY0IiByeD0iMjAiIGZpbGw9IiNmNGY3ZmEiLz4KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsICdQaW5nRmFuZyBTQycsICdNaWNyb3NvZnQgWWFIZWknLCBzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDxnIGZpbGw9IiMxNzMyNGQiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI2MDAiPgogICAgICA8dGV4dCB4PSI0ODAiIHk9IjM5Ij7moLnpobU8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjE4MCIgeT0iNTUiIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzE3MzI0ZCIvPgogICAgICA8cGF0aCBkPSJNMzgwIDU1djYwbTIwMC02MHY2MCIgc3Ryb2tlPSIjNjk4MjlhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPGcgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIyNSI+CiAgICAgICAgPHRleHQgeD0iMjgwIiB5PSI5NCI+aWQgJmx0OyAxMDg8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNDgwIiB5PSI5NCI+MTA4IOKJpCBpZCAmbHQ7IDExNjwvdGV4dD4KICAgICAgICA8dGV4dCB4PSI2ODAiIHk9Ijk0Ij5pZCDiiaUgMTE2PC90ZXh0PgogICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cGF0aCBkPSJNMjgwIDExNXYyOEgxNTh2MzQiIHN0cm9rZT0iIzAwN2I2OCIvPgogICAgICA8cGF0aCBkPSJNNDgwIDExNXY2Mm0yMDAtNjJ2MjhoMTIydjM0IiBzdHJva2U9IiM5MWE0YjciLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik0xNDggMTY5aDIwbC0xMCAxM3oiIGZpbGw9IiMwMDdiNjgiLz4KICAgIDxwYXRoIGQ9Ik00NzAgMTY5aDIwbC0xMCAxM3pNNzkyIDE2OWgyMGwtMTAgMTN6IiBmaWxsPSIjOTFhNGI3Ii8+CiAgICA8ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiNiZWNmZGIiIHN0cm9rZS13aWR0aD0iMiI+CiAgICAgIDxyZWN0IHg9IjI2IiB5PSIxODUiIHdpZHRoPSIyNjQiIGhlaWdodD0iMTA4IiByeD0iMTIiLz4KICAgICAgPHJlY3QgeD0iMzQ4IiB5PSIxODUiIHdpZHRoPSIyNjQiIGhlaWdodD0iMTA4IiByeD0iMTIiLz4KICAgICAgPHJlY3QgeD0iNjcwIiB5PSIxODUiIHdpZHRoPSIyNjQiIGhlaWdodD0iMTA4IiByeD0iMTIiLz4KICAgIDwvZz4KICAgIDxnIGZpbGw9IiM0MjVhNzIiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiPgogICAgICA8dGV4dCB4PSIxNTgiIHk9IjIxOSI+5Y+26aG1IEE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ4MCIgeT0iMjE5Ij7lj7bpobUgQjwvdGV4dD4KICAgICAgPHRleHQgeD0iODAyIiB5PSIyMTkiPuWPtumhtSBDPC90ZXh0PgogICAgPC9nPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8cGF0aCBkPSJNMjk5IDIyOGgzOWwtOS04bTkgOC05IDhNNjIxIDIyOGgzOWwtOS04bTkgOC05IDgiIHN0cm9rZT0iIzAwN2I2OCIvPgogICAgICA8cGF0aCBkPSJNMzM4IDI1MWgtMzlsOS04bS05IDggOSA4TTY2MCAyNTFoLTM5bDktOG0tOSA4IDkgOCIgc3Ryb2tlPSIjOTFhNGI3Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjMDA3YjY4Ij4KICAgICAgPHJlY3QgeD0iMTk2IiB5PSIyMzEiIHdpZHRoPSI3NiIgaGVpZ2h0PSI0NyIgcng9IjciLz4KICAgICAgPHJlY3QgeD0iMzY2IiB5PSIyMzEiIHdpZHRoPSIyMjgiIGhlaWdodD0iNDciIHJ4PSI3Ii8+CiAgICAgIDxyZWN0IHg9IjY4OCIgeT0iMjMxIiB3aWR0aD0iNzYiIGhlaWdodD0iNDciIHJ4PSI3Ii8+CiAgICA8L2c+CiAgICA8ZyBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMzE0YjYyIj4KICAgICAgPHRleHQgeD0iODIiIHk9IjI2NCI+MTAxPC90ZXh0PgogICAgICA8dGV4dCB4PSIxNTgiIHk9IjI2NCI+MTAzPC90ZXh0PgogICAgICA8ZyBmaWxsPSIjZmZmIj4KICAgICAgICA8dGV4dCB4PSIyMzQiIHk9IjI2NCI+MTA1PC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjQwNCIgeT0iMjY0Ij4xMDg8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNDgwIiB5PSIyNjQiPjExMDwvdGV4dD4KICAgICAgICA8dGV4dCB4PSI1NTYiIHk9IjI2NCI+MTEzPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjcyNiIgeT0iMjY0Ij4xMTY8L3RleHQ+CiAgICAgIDwvZz4KICAgICAgPHRleHQgeD0iODAyIiB5PSIyNjQiPjEyMDwvdGV4dD4KICAgICAgPHRleHQgeD0iODc4IiB5PSIyNjQiPjEyMjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGZpbGw9IiMwMDY2NTIiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI2MDAiPgogICAgICA8dGV4dCB4PSIyMzQiIHk9IjMzNyI+5LuOIDEwNSDlvIDlp4s8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQ4MCIgeT0iMzM3Ij7msr/lj7bpobXlkJHlj7Pmiavmj488L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjcyNiIgeT0iMzM3Ij7liLAgMTE2IOS4uuatojwvdGV4dD4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="InnoDB 主键索引从根页定位到 105，再沿三个双向相连的叶子页扫描到 116，绿色标出命中的五条记录"></p>
+<pre><code class="sql">SELECT * FROM orders WHERE id = 110;
+</code></pre>
+<p>根页里，110 落在 <code>[108, 116)</code> 这个区间。根据<a target="_blank" rel="noopener" href="https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/btr/btr0btr.cc#L101-L116">子页指针</a>进入叶页 B，在页内找到 110 对应的行记录。</p>
+<p>即使查的是 108，根页上已经出现了 108，也得去叶页 B 拿订单。<strong>根页里的 108 用来指路，订单记录在叶子页里。</strong></p>
+</div></details><details open="" id="4-查一个范围，为什么不用反复回到根页？"><summary><h3>4. 查一个范围，为什么不用反复回到根页？</h3></summary><div class="answer"><p><strong>答</strong>　只需要从根页定位一次起点，之后沿叶子页往后扫。比如按订单号查一个区间。</p>
+<pre><code class="sql">SELECT * FROM orders
+WHERE id BETWEEN 105 AND 116
+ORDER BY id;
+</code></pre>
+<p>假设走主键范围扫描，我会沿着图里的绿色路径讲。</p>
+<ol>
+<li>从根页找到叶页 A，定位到第一条满足条件的记录 105。</li>
+<li>沿<a target="_blank" rel="noopener" href="https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/include/fil0types.h#L48-L53">叶子页之间的链接</a>进入 B，依次读出 108、110、113。</li>
+<li>进入 C，读出 116。下一条 120 超过上界，结束扫描。</li>
+</ol>
+<p>查到的五条记录已经按 <code>id</code> 升序排列，这个执行计划可以省掉额外排序。这里的“顺着读”指按索引顺序访问，相邻的叶子页在磁盘上不一定挨着。</p>
+</div></details><details open="" id="5-哈希表平均-O-1-，为什么不用哈希表？"><summary><h3>5. 哈希表平均 O(1)，为什么不用哈希表？</h3></summary><div class="answer"><p><strong>答</strong>　如果只按完整订单号做等值查询，哈希表很合适。问题在于，105 和 108 虽然数值接近，哈希后却可能落在完全不同的桶里。找到 105，也不知道下一笔更大的订单在哪。</p>
+<p>所以<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html">哈希索引</a>没法像 B+ 树一样直接按键值范围扫描，也没法利用键的顺序满足 <code>ORDER BY id</code>。这和有没有哈希冲突是两回事。</p>
+</div></details><details open="" id="6-红黑树也有序，为什么不用红黑树？"><summary><h3>6. 红黑树也有序，为什么不用红黑树？</h3></summary><div class="answer"><p><strong>答</strong>　红黑树解决了普通二叉查找树可能退化成链表的问题，但每个节点仍然最多只有两个孩子。数据库一次读进来的是一整页，我希望这一页能帮我在更多分支之间做选择。</p>
+<p>比如一个内部页能指向 500 个子页，一次就可以把查找范围缩小到其中一个分支。这个分支数叫<strong>扇出</strong>。比较磁盘索引时，我更关心沿途要访问多少页，单看两种树的查找复杂度都是对数级还不够。</p>
+</div></details><details open="" id="7-B-树也是多路平衡树，和-B-树差在哪？"><summary><h3>7. B 树也是多路平衡树，和 B+ 树差在哪？</h3></summary><div class="answer"><p><strong>答</strong>　经典 B 树的内部节点也能存数据记录，查一条数据时有机会提前命中。B+ 树把索引记录集中放在叶子页，内部页专门用来导航。</p>
+<p>在页大小相同、内部节点还要存较大记录的情况下，B+ 树一页通常能容纳更多分支。另外，经典 B 树也能做范围查询，只是按序遍历时可能要在不同层之间移动。B+ 树定位起点后，沿叶子层扫描就可以了。</p>
+</div></details><details open="" id="8-三层-B-树能存多少行？查一次就要读三次磁盘吗？"><summary><h3>8. 三层 B+ 树能存多少行？查一次就要读三次磁盘吗？</h3></summary><div class="answer"><p><strong>答</strong>　我会先给出假设。比如根页和中间页平均都能指向 500 个子页，每个叶子页平均存 80 行，那么三层主键索引大约能存 <code>500 × 500 × 80 = 2000 万</code> 行。</p>
+<p>InnoDB <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html">默认页大小是 16 KiB</a>。实际能存多少取决于键的宽度、行大小和页的填充程度，500 和 80 都是估算用的示例值。</p>
+<p>从根页走到叶子页经过三层，表示这条路径要访问三个索引页。如果根页和中间页已经在<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html">缓冲池</a>里，就可能只需要从磁盘读叶子页。三个页都命中缓存时，这次查找就不需要读盘。</p>
+</div></details><details open="" id="9-所有-B-树的叶子页都存整行数据吗？"><summary><h3>9. 所有 B+ 树的叶子页都存整行数据吗？</h3></summary><div class="answer"><p><strong>答</strong>　得看是哪棵树。以有显式主键 <code>id</code> 的订单表为例，<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html">聚簇索引和二级索引</a>的叶子记录内容不同。</p>
+<ul>
+<li>主键索引的叶子页存行记录。</li>
+<li>假设给 <code>user_id</code> 建了普通二级索引，叶子记录里有 <code>user_id</code> 和主键 <code>id</code>。只查这两列时可以走覆盖索引。如果还要取没在索引里的 <code>amount</code>，通常得拿着 <code>id</code> 再查主键索引，这一步叫回表。</li>
+</ul>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="三、MySQL-MVCC-与版本可见性">三、MySQL MVCC 与版本可见性</h2><p>库存表是 <code>inventory</code>，<code>id</code> 是商品主键，<code>stock</code> 是库存。下面用一次库存从 10 变成 7 的更新，看看不同事务各自能读到什么。</p>
+<details open="" id="1-什么是-MVCC？它解决了什么问题？"><summary><h3>1. 什么是 MVCC？它解决了什么问题？</h3></summary><div class="answer"><p><strong>答</strong>　MVCC 就是多版本并发控制。<strong>同一行数据可以有多个版本，每次读都要判断哪个版本对自己可见。</strong></p>
+<p>比如你正在把库存从 10 改成 7，还没提交。我做普通查询时，可以沿着版本链读到之前的 10，不用等你释放行锁。要是我也想改这行，两次写入仍然要靠锁协调。</p>
+</div></details><details open="" id="2-旧版本存在哪里？版本链是怎么串起来的？"><summary><h3>2. 旧版本存在哪里？版本链是怎么串起来的？</h3></summary><div class="answer"><p><strong>答</strong>　我会从聚簇索引记录里的<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html">两个隐藏字段</a>讲起。</p>
+<ul>
+<li><code>DB_TRX_ID</code> 记录最后插入或修改这一行的事务 ID。</li>
+<li><code>DB_ROLL_PTR</code> 指向 undo 记录。根据其中的修改前信息，可以重建上一个版本。</li>
+</ul>
+<p>比如库存先从 10 改成 7，又从 7 改成 6。读的时候先看 6，如果不可见，就沿着回滚指针往前找 7，再找 10。找到可见版本就停，如果这行在快照里还不存在，就查不到它。</p>
+</div></details><details open="" id="3-Read-View-怎么判断一个版本能不能看？"><summary><h3>3. Read View 怎么判断一个版本能不能看？</h3></summary><div class="answer"><p><strong>答</strong>　我先看是不是自己写的，再看创建快照时，写这个版本的事务是否已经提交。<strong>自己写的能看，别人当时还没提交的不能看。</strong></p>
+<p>如果追问 <a target="_blank" rel="noopener" href="https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/include/read0types.h#L150-L169">Read View 的判断规则</a>，我会举个例子。假设创建快照时，活跃的读写事务集合（<code>m_ids</code>）里有 101 和 104，最小活跃 ID（<code>m_up_limit_id</code>）是 101，下一个待分配的 ID（<code>m_low_limit_id</code>）是 106。先排除自己的写入，再看其他事务。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>版本的事务 ID</th>
+<th>能不能看</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100</td>
+<td>能</td>
+<td>小于最小活跃 ID 101</td>
+</tr>
+<tr>
+<td>101、104</td>
+<td>不能</td>
+<td>创建快照时仍在活跃集合里</td>
+</tr>
+<tr>
+<td>103、105</td>
+<td>能</td>
+<td>当时已分配，且已不在活跃集合里</td>
+</tr>
+<tr>
+<td>106 及以上</td>
+<td>不能</td>
+<td>创建快照时还没分配</td>
+</tr>
+</tbody></table></div>
+<p>所以只比较事务 ID 的大小不够。104 可能还在执行，105 却已经提交了。</p>
+</div></details><details open="" id="4-RC-和-RR-有什么区别？执行-BEGIN-就创建快照吗？"><summary><h3>4. RC 和 RR 有什么区别？执行 BEGIN 就创建快照吗？</h3></summary><div class="answer"><p><strong>答</strong>　我记的是<strong>读已提交看这一次，可重复读沿用第一次</strong>。这里说的是同一事务里的<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html">普通快照读</a>。</p>
+<ul>
+<li><strong>RC（读已提交）</strong> 每次快照读都创建新的 Read View。</li>
+<li><strong>RR（可重复读）</strong> 普通 <code>BEGIN</code> 之后，第一次快照读才建立 Read View，后续快照读复用它。</li>
+</ul>
+<p>如果我只是执行了 <code>BEGIN</code>，还没查库存，你就把 10 改成 7 并提交了，那我在 RR 下第一次查也会读到 7。要在 RR 下开启事务时就建立快照，可以用 <code>START TRANSACTION WITH CONSISTENT SNAPSHOT</code>。</p>
+</div></details><details open="" id="5-快照读和当前读有什么区别？为什么查到-10-却要从-7-开始扣？"><summary><h3>5. 快照读和当前读有什么区别？为什么查到 10 却要从 7 开始扣？</h3></summary><div class="answer"><p>商品还剩 10 件。我在 RR 事务里用普通 <code>SELECT</code> 查了库存，另一个人买走 3 件并提交了。我再查，库存还是 10。这时我执行 <code>UPDATE ... SET stock = stock - 1</code>，最后库存是 9 还是 6？</p>
+<p><strong>答</strong>　最后是 <strong>6</strong>。普通 <code>SELECT</code> 按快照读，<code>SELECT ... FOR UPDATE</code> 是<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html">加锁读</a>，会读取当前可用的最新版本。<code>UPDATE</code> 也会锁定当前记录再修改，遇到锁冲突可能需要等。</p>
+<p>下面用两个会话重现这个过程。A 每次普通查询用的都是同一条 SQL，期间只有 A 和 B 修改这件商品的库存。</p>
+<pre><code class="sql">SELECT stock FROM inventory WHERE id = 1;
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>会话 A</th>
+<th>会话 B</th>
+<th>A 看到的库存</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>BEGIN;</code> 然后普通查库存</td>
+<td></td>
+<td>10，建立快照</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>把商品 1 的库存改为 7 并提交</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>普通查库存</td>
+<td></td>
+<td>10，沿用快照</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>SELECT stock FROM inventory WHERE id = 1 FOR UPDATE;</code></td>
+<td></td>
+<td>7，锁定当前记录</td>
+</tr>
+<tr>
+<td>5</td>
+<td>再普通查库存</td>
+<td></td>
+<td>10，原快照仍然有效</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>UPDATE inventory SET stock = stock - 1 WHERE id = 1;</code></td>
+<td></td>
+<td>按 7 扣一件</td>
+</tr>
+<tr>
+<td>7</td>
+<td>普通查库存，然后 <code>COMMIT;</code></td>
+<td></td>
+<td>6，自己写的版本可见</td>
+</tr>
+</tbody></table></div>
+<p>最容易答错的是第 5 步。<strong>加锁读不会刷新原来的 Read View。</strong> 即使省掉第 4、5 步，直接执行第 6 步，结果也是 6。</p>
+</div></details><details open="" id="6-一个只读事务为什么也可能拖慢数据库？"><summary><h3>6. 一个只读事务为什么也可能拖慢数据库？</h3></summary><div class="answer"><p><strong>答</strong>　如果它在 RR 下长时间持有旧快照，其他事务又在不停更新，后台清理线程就得保留这个快照可能要用的历史版本。时间一长，undo 越积越多，读旧数据时也可能要沿着更长的版本链查找。</p>
+<p>我会先查 <code>information_schema.innodb_trx</code> 里的 <code>trx_started</code>，看哪些事务很久没结束，再结合 <code>SHOW ENGINE INNODB STATUS</code> 里的 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-purge-configuration.html"><code>History list length</code></a> 看历史版本是否持续积压。只看到一个长事务，还得确认它有没有持有旧快照。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="四、MySQL-事务与锁">四、MySQL 事务与锁</h2><details open="" id="1-事务的-ACID-分别是什么？怎么保证？"><summary><h3>1. 事务的 ACID 分别是什么？怎么保证？</h3></summary><div class="answer"><p><strong>答</strong>　我拿同一个数据库里的下单和扣库存来讲 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html">ACID</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>放到下单场景里怎么说</th>
+<th>主要靠什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原子性 A</td>
+<td>订单和扣库存一起成功，失败就一起撤销</td>
+<td>事务边界和 undo 回滚</td>
+</tr>
+<tr>
+<td>一致性 C</td>
+<td>提交后库存不能为负，同一请求不能重复下单</td>
+<td>条件更新、唯一约束和业务逻辑</td>
+</tr>
+<tr>
+<td>隔离性 I</td>
+<td>两个人同时下单，彼此能看到什么、谁需要等待都有规则</td>
+<td>隔离级别、MVCC 和锁</td>
+</tr>
+<tr>
+<td>持久性 D</td>
+<td>提交成功的订单在崩溃后能恢复</td>
+<td>redo、刷盘策略和可靠存储</td>
+</tr>
+</tbody></table></div>
+<p>比如扣库存影响了 0 行，SQL 本身也可能执行成功。业务代码得检查结果并回滚订单，数据库才知道这笔下单不能提交。</p>
+</div></details><details open="" id="2-四种隔离级别怎么记？脏读、不可重复读、幻读怎么区分？"><summary><h3>2. 四种隔离级别怎么记？脏读、不可重复读、幻读怎么区分？</h3></summary><div class="answer"><p><strong>答</strong>　我会先说读到了什么，再说<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">隔离级别</a>。</p>
+<ul>
+<li><strong>脏读</strong>看到了别人还没提交的修改。比如读到库存 7，对方随后回滚了。</li>
+<li><strong>不可重复读</strong>关注同一行。两次查商品 1，库存从 10 变成 7。</li>
+<li><strong>幻读</strong>关注同一条件下的结果集。两次查库存大于 0 的商品，第二次多了一条别人新插入的记录。</li>
+</ul>
+<p>读未提交（RU）可能脏读。读已提交（RC）避免脏读，两次查询之间别人提交的变化仍然可见。可重复读（RR）是 InnoDB 的默认级别，普通读复用快照。串行化（Serializable）隔离最强，并发冲突时等待也可能更多。</p>
+</div></details><details open="" id="3-InnoDB-的-RR-能解决幻读吗？"><summary><h3>3. InnoDB 的 RR 能解决幻读吗？</h3></summary><div class="answer"><p><strong>答</strong>　我会先问是哪种读。<strong>普通读靠快照，范围加锁读靠锁住索引区间。</strong></p>
+<p>同一个 RR 事务里，两次相同的普通查询沿用同一份快照，看不到别人中途提交的新行。如果第一次就用 <code>FOR UPDATE</code> 做范围查询，InnoDB 会用间隙锁或临键锁等保护扫描范围，阻止其他事务往受保护的间隙里插入。</p>
+<p>如果第一次用普通读，第二次改用加锁读，就可能看到别人刚提交的新行。两次读的规则变了，旧快照依然在。</p>
+</div></details><details open="" id="4-记录锁、间隙锁、临键锁分别锁什么？"><summary><h3>4. 记录锁、间隙锁、临键锁分别锁什么？</h3></summary><div class="answer"><p><strong>答</strong>　假设索引里相邻的两个值是 10 和 20，我会直接画出<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html">锁的范围</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>锁</th>
+<th>举例</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录锁（Record Lock）</td>
+<td><code>20</code></td>
+<td>锁住索引记录 20</td>
+</tr>
+<tr>
+<td>间隙锁（Gap Lock）</td>
+<td><code>(10, 20)</code></td>
+<td>阻止插入 15 这样的新值</td>
+</tr>
+<tr>
+<td>临键锁（Next-Key Lock）</td>
+<td><code>(10, 20]</code></td>
+<td>同时锁住记录 20 和它前面的间隙</td>
+</tr>
+</tbody></table></div>
+<p>在 RR 下，用完整主键等值查询并命中已有记录，<code>FOR UPDATE</code> 通常只加记录锁。如果查的是一个不存在的值，就可能锁住它所在的间隙。具体范围要看实际扫描的索引。</p>
+</div></details><details open="" id="5-两个人同时买最后一件商品，怎么防止超卖？"><summary><h3>5. 两个人同时买最后一件商品，怎么防止超卖？</h3></summary><div class="answer"><p><strong>答</strong>　我会把库存判断和扣减写在同一条 SQL 里，再检查受影响行数。</p>
+<pre><code class="sql">UPDATE inventory
+SET stock = stock - 1
+WHERE id = 1 AND stock &gt; 0;
+</code></pre>
+<p>假设只剩一件，第一个事务扣完还没提交，第二个事务更新同一行就要等。第一个提交后，第二个再判断时库存已经是 0，影响行数就是 0。如果第一个回滚，第二个还有机会成功。</p>
+<p>下单和扣库存放进同一事务，扣减成功才提交。另一个问题是请求超时后重试，我会给业务请求号加唯一约束，避免同一笔请求扣两次。</p>
+</div></details><details open="" id="6-死锁和锁等待超时有什么区别？能直接重试吗？"><summary><h3>6. 死锁和锁等待超时有什么区别？能直接重试吗？</h3></summary><div class="answer"><p><strong>答</strong>　A 先锁商品 1 再等商品 2，B 先锁商品 2 再等商品 1，互相等成了环就是死锁。单纯等一把锁太久也会超时，不一定存在环。</p>
+<p>InnoDB <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html">检测到死锁</a>后会选一个事务整体回滚。锁等待超时默认只回滚超时的那条语句，前面的修改可能还在。</p>
+<p>我会让下单失败的事务先完整回滚，再按业务请求号做有限次重试。平时按商品 ID 排序后依次加锁，把外部调用移出持锁区间。排查时用 <code>SHOW ENGINE INNODB STATUS</code> 看最近一次死锁的加锁顺序。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="五、MySQL-日志与恢复">五、MySQL 日志与恢复</h2><p>这组题假设 MySQL 开启了 binlog，讨论普通的本地读写事务。</p>
+<details open="" id="1-undo-log、redo-log、binlog-有什么区别？"><summary><h3>1. undo log、redo log、binlog 有什么区别？</h3></summary><div class="answer"><p><strong>答</strong>　我按用途记，<strong>回滚和读旧版本找 undo，宕机恢复数据页靠 redo，复制和按时间点恢复用 binlog。</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>日志</th>
+<th>谁负责</th>
+<th>库存从 10 改成 7 时记什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>undo log</td>
+<td>InnoDB</td>
+<td>能重建修改前版本的信息，回滚或快照读可能要找回 10</td>
+</tr>
+<tr>
+<td>redo log</td>
+<td>InnoDB</td>
+<td>重做数据页修改所需的信息，崩溃后可以重新应用</td>
+</tr>
+<tr>
+<td>binlog</td>
+<td>MySQL Server</td>
+<td>数据变更事件，ROW 格式下记录行变更，供副本或恢复工具重放</td>
+</tr>
+</tbody></table></div>
+<p>已经提交的更新，旧快照可能还要读它的历史版本，所以提交后相关的 update undo 也可能保留一段时间。</p>
+</div></details><details open="" id="2-什么是-WAL？为什么提交时不用把数据页全部刷盘？"><summary><h3>2. 什么是 WAL？为什么提交时不用把数据页全部刷盘？</h3></summary><div class="answer"><p><strong>答</strong>　WAL 就是预写日志。<strong>脏页写回磁盘之前，对应的 redo 必须先持久化。</strong></p>
+<p>扣库存时，InnoDB 在缓冲池里修改数据页，内存里改过、还没写回磁盘的页叫脏页。提交时可以先保证日志持久化，脏页留到之后再刷。</p>
+<p>如果此时宕机，<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-recovery.html">恢复时</a>先用 redo 补上数据文件里缺的修改。redo 里也可能有未提交事务的修改，最终需要回滚的部分再用 undo 撤销。</p>
+</div></details><details open="" id="3-有了-redo，为什么还需要-binlog？两阶段提交解决什么问题？"><summary><h3>3. 有了 redo，为什么还需要 binlog？两阶段提交解决什么问题？</h3></summary><div class="answer"><p><strong>答</strong>　redo 面向 InnoDB 的数据页恢复，binlog 面向复制和按时间点恢复。同一笔扣库存，主库认定成功，副本却拿不到这笔变更，就会少扣一次。</p>
+<p>所以，开启 binlog 后，普通 InnoDB 写事务的提交过程可以简化成三步。</p>
+<ol>
+<li>InnoDB 进入 <strong>prepare</strong>，事务已经准备好，等待最终决定。</li>
+<li>Server 写入这笔事务的 <strong>binlog</strong>，按配置同步到磁盘。</li>
+<li>InnoDB 完成 <strong>commit</strong>，确认提交。</li>
+</ol>
+<p>两阶段指的是引擎的 prepare 和 commit。中间的 binlog 为崩溃后判断这笔事务的结果提供依据。</p>
+</div></details><details open="" id="4-如果正好在两阶段提交中间宕机，重启后提交还是回滚？"><summary><h3>4. 如果正好在两阶段提交中间宕机，重启后提交还是回滚？</h3></summary><div class="answer"><p><strong>答</strong>　我先确认 InnoDB 中这笔事务是否还停在 prepare。如果是，就看<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/binary-log.html">恢复时有效的 binlog</a> 里能不能找到它的完整提交记录。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>重启时看到的状态</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>InnoDB 已 prepare，binlog 没有这笔事务或只有不完整的事件</td>
+<td>回滚</td>
+</tr>
+<tr>
+<td>InnoDB 已 prepare，binlog 中有匹配的完整事务提交记录（XID）</td>
+<td>补提交</td>
+</tr>
+<tr>
+<td>InnoDB 已提交，部分数据页还没写回磁盘</td>
+<td>用 redo 恢复缺失的页修改</td>
+</tr>
+</tbody></table></div>
+<p>所以“写过 binlog”还不够。写进系统缓存后如果没来得及同步，断电时仍可能丢失。恢复依据是重启后实际保留下来的有效记录。</p>
+</div></details><details open="" id="5-MySQL-的“双-1”是什么？每笔事务都要单独刷两次盘吗？"><summary><h3>5. MySQL 的“双 1”是什么？每笔事务都要单独刷两次盘吗？</h3></summary><div class="answer"><p><strong>答</strong>　两个 1 分别管 redo 和 binlog 的持久化。</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit"><code>innodb_flush_log_at_trx_commit=1</code></a> 要求事务提交时写入并刷盘 redo。</li>
+<li><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_sync_binlog"><code>sync_binlog=1</code></a> 要求每个 binlog 提交组在引擎提交前同步到磁盘。</li>
+</ul>
+<p>组提交可以让多个事务共享一次同步操作。双 1 降低了断电时丢失已提交事务的风险，前提是底层存储确实执行了刷盘请求。</p>
+<p>如果追问 redo 参数的 0 和 2，我会分清“写”和“刷”。设为 0，定期写日志并刷盘。设为 2，每次提交都写到操作系统缓存，再定期刷盘。默认周期约为一秒，实际间隔会波动。</p>
+</div></details><details open="" id="6-redo-log-空间快用完了会怎样？checkpoint-有什么用？"><summary><h3>6. redo log 空间快用完了会怎样？checkpoint 有什么用？</h3></summary><div class="answer"><p><strong>答</strong>　<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html">redo 的空间</a>有限。随着脏页写回磁盘，checkpoint 可以向前推进，恢复时已经用不到的旧日志空间就能复用。</p>
+<p>如果更新太快，<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool-flushing.html">刷脏页</a>跟不上，InnoDB 会加快刷盘，写入也可能被迫等待。表现出来就是更新突然变慢，磁盘写入压力升高。</p>
+</div></details><details open="" id="7-binlog-有哪几种格式？一条-UPDATE-改十万行有什么区别？"><summary><h3>7. binlog 有哪几种格式？一条 UPDATE 改十万行有什么区别？</h3></summary><div class="answer"><p><strong>答</strong>　我用批量更新来记这<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html">三种格式</a>。</p>
+<ul>
+<li><strong>STATEMENT</strong> 记录 SQL，批量更新的日志可能很小，但某些语句在副本上重新执行时结果可能不同。</li>
+<li><strong>ROW</strong> 记录具体的行变更。改十万行就要记录这些行的变更，日志量可能很大。MySQL 8.4 默认用这种格式。</li>
+<li><strong>MIXED</strong> 通常按语句记录，遇到不适合按语句复制的情况会切到行格式。</li>
+</ul>
+</div></details><details open="" id="8-误删了一批订单，已经提交了，怎么恢复？"><summary><h3>8. 误删了一批订单，已经提交了，怎么恢复？</h3></summary><div class="answer"><p><strong>答</strong>　我会先确认有没有误删前的可用备份，以及从备份位置开始连续保留的 binlog。已提交的删除，直接执行 <code>ROLLBACK</code> 已经撤不回来。</p>
+<p>我会在独立实例还原备份，用 <code>mysqlbinlog</code> 定位误删事务的起点，再把备份之后的变更<a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html">重放到这笔事务之前</a>。核对订单、明细和库存后，只补回确认需要修复的数据，保留误删之后正常产生的新订单。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="六、Redis-分布式锁">六、Redis 分布式锁</h2><p>面试官问我，给一笔订单加了 10 秒的锁，业务 2 秒就做完了，要等剩下的 8 秒吗？如果业务跑了 12 秒，又会发生什么？</p>
+<p><strong>2 秒做完就主动释放。跑到第 12 秒，得先考虑这把锁可能已经是别人的了。</strong></p>
+<p>我会用 Redis 的 <code>SET key token NX PX 10000</code> 加锁。key 对应要保护的资源，token 是每次抢锁新生成的唯一值。只有 key 不存在时才能设置成功，同时给锁设上 10 秒的有效期。</p>
+<p><strong>正常做完就主动释放，进程崩溃了靠过期兜底。</strong> 如果锁保护的是数据库事务，我会等事务提交或回滚完成再解锁。解锁时用 Lua 把比较 token 和删除 key 放在一起执行，避免误删别人刚拿到的锁。</p>
+<p>过期时间我会看持锁期间的实际耗时，给网络延迟和进程暂停留出余量。耗时波动大就提前续期，续期也得校验 token。如果锁已经过期，旧任务仍可能继续执行，所以扣库存这类操作还得靠数据库条件更新和业务幂等保证结果。</p>
+<details open="" id="1-为什么不能先-SETNX，再-EXPIRE？"><summary><h3>1. 为什么不能先 SETNX，再 EXPIRE？</h3></summary><div class="answer"><p><strong>答</strong>　如果 <code>SETNX</code> 成功后进程就崩了，<code>EXPIRE</code> 根本没机会执行，这把锁就没有过期时间。我会用<a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/set/">一条 SET 命令</a>把两件事一起做完。</p>
+<pre><code class="redis">SET lock:order:42 token-A NX PX 10000
+</code></pre>
+<p>所有处理订单 42 的请求都竞争同一个 key。<code>NX</code> 表示 key 不存在时才能写入，<code>PX 10000</code> 表示有效期为 10000 毫秒。只有确认返回 <code>OK</code> 才进入受保护的代码。</p>
+<p>这里的 <code>token-A</code> 只是示例。即使同一个进程第二次抢同一把锁，也要生成新的随机值。</p>
+</div></details><details open="" id="2-业务执行完，直接-DEL-有什么问题？"><summary><h3>2. 业务执行完，直接 DEL 有什么问题？</h3></summary><div class="answer"><p><strong>答</strong>　我可能删掉别人刚拿到的锁。即使我先用 <code>GET</code> 查了一下，分两条命令执行也有风险。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>客户端 A</th>
+<th>客户端 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 0 秒</td>
+<td>拿到锁，有效期 10 秒</td>
+<td></td>
+</tr>
+<tr>
+<td>第 9 秒</td>
+<td><code>GET</code> 发现是自己的 token，随后进程暂停</td>
+<td></td>
+</tr>
+<tr>
+<td>第 10 秒后</td>
+<td>原来的锁已过期</td>
+<td>抢锁成功，写入 <code>token-B</code></td>
+</tr>
+<tr>
+<td>第 12 秒</td>
+<td>恢复执行，直接 <code>DEL</code></td>
+<td>正在处理订单，锁却被 A 删了</td>
+</tr>
+</tbody></table></div>
+<p>问题出在检查和删除之间，锁的归属可能变了。我会用 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/develop/programmability/eval-intro/">Lua 脚本</a>让 Redis 原子地执行这两步。</p>
+<pre><code class="lua">-- KEYS[1] 是锁的 key，ARGV[1] 是本次加锁的 token
+if redis.call("GET", KEYS[1]) ~= ARGV[1] then
+    return 0
+end
+return redis.call("DEL", KEYS[1])
+</code></pre>
+<p>返回 1 表示成功删除。返回 0 表示锁已经不存在或属于别人，这时不能再补一条 <code>DEL</code>。从 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/delex/">Redis 8.4</a> 开始，也可以直接用 <code>DELEX lock:order:42 IFEQ token-A</code>。</p>
+</div></details><details open="" id="3-到底什么时候释放？等方法返回，还是等事务提交？"><summary><h3>3. 到底什么时候释放？等方法返回，还是等事务提交？</h3></summary><div class="answer"><p><strong>答</strong>　看锁要保护的最后一步。比如我先查订单状态，再写入处理结果，得等这笔事务提交或回滚完成，才能让下一个请求接手。</p>
+<p>我会把顺序安排成 <strong>加锁成功 → 开启事务 → 处理订单 → 提交或回滚 → 校验 token 并解锁</strong>。</p>
+<p>在 Go 里可以拿到锁后用 <code>defer</code> 安排解锁，前提是函数返回前事务已经结束。如果只是启动了一个 goroutine 就返回，外层的 <code>defer</code> 会先把锁释放掉，真正的工作可能才刚开始。</p>
+</div></details><details open="" id="4-抢锁等多久、锁能持有多久、业务能跑多久，是一个时间吗？"><summary><h3>4. 抢锁等多久、锁能持有多久、业务能跑多久，是一个时间吗？</h3></summary><div class="answer"><p><strong>答</strong>　我会把这三个时间分开说。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>回答的问题</th>
+<th>举例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>等待超时</td>
+<td>别人占着锁，我最多等多久？</td>
+<td>最多等 200 毫秒，抢不到就返回忙</td>
+</tr>
+<tr>
+<td>锁的有效期（TTL）</td>
+<td>成功加锁后，如果不续期，多久会过期？</td>
+<td>10 秒</td>
+</tr>
+<tr>
+<td>业务超时</td>
+<td>这次处理超过多久就要取消？</td>
+<td>5 秒后请求取消，处理代码还要响应取消</td>
+</tr>
+</tbody></table></div>
+<p>单次 <code>SET ... NX</code> 发现锁已存在就会返回。要等 200 毫秒，需要客户端在这个期限内做有间隔的重试。想知道锁还剩多久，可以用 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/pttl/"><code>PTTL lock:order:42</code></a> 查看剩余毫秒数。</p>
+</div></details><details open="" id="5-为什么设-10-秒？设成-30-秒是不是更保险？"><summary><h3>5. 为什么设 10 秒？设成 30 秒是不是更保险？</h3></summary><div class="answer"><p><strong>答</strong>　10 秒只是例子。我会先量从拿到锁到事务结束的耗时，重点看慢请求，比如 P99，再看业务超时、数据库锁等待、网络抖动和进程暂停。</p>
+<p>比如 P99 是 2 秒，业务通常能在 5 秒内完成或退出，我可以先用 10 秒做压测，观察有没有任务跑过租期，以及实例宕机后其他请求要等多久。P99 只说明 99% 的请求有多快，剩下的请求仍可能超时。</p>
+<p><strong>设得太短，两个任务可能同时跑。设得太长，持锁进程一旦崩溃，其他请求就要等更久。</strong></p>
+</div></details><details open="" id="6-业务没执行完，锁快过期了怎么办？看门狗怎么工作？"><summary><h3>6. 业务没执行完，锁快过期了怎么办？看门狗怎么工作？</h3></summary><div class="answer"><p><strong>答</strong>　我会在到期前续期。比如租期 10 秒，每 3 秒尝试一次，给网络抖动留点时间。每次都先确认 token 还是自己的，再把剩余有效期重新设为 10 秒。</p>
+<pre><code class="lua">-- ARGV[1] 是本次加锁的 token，ARGV[2] 是新的有效期，单位为毫秒
+if redis.call("GET", KEYS[1]) ~= ARGV[1] then
+    return 0
+end
+return redis.call("PEXPIRE", KEYS[1], ARGV[2])
+</code></pre>
+<p>业务结束就停止续期并主动解锁，也要给任务设总时限，避免业务卡死却一直续期。返回 0 表示已经失去锁。如果请求超时，在原租期的安全期限内仍无法确认续期成功，我会按失去锁处理，停止发起依赖这把锁的新写入。</p>
+<p>如果面试官问的是 Java 的 <a target="_blank" rel="noopener" href="https://redisson.pro/docs/data-and-services/locks-and-synchronizers/">Redisson RLock</a>，没有指定固定租期时，看门狗会自动续期，默认超时时间是 30 秒。显式调用 <code>tryLock(2, 10, TimeUnit.SECONDS)</code> 表示最多等 2 秒，抢到后租期固定为 10 秒，不会由看门狗自动续期。</p>
+</div></details><details open="" id="7-已经用-Lua-安全解锁了，还会重复处理订单吗？"><summary><h3>7. 已经用 Lua 安全解锁了，还会重复处理订单吗？</h3></summary><div class="answer"><p><strong>答</strong>　会。<strong>Lua 能防止 A 误删 B 的锁，却不能阻止恢复运行的 A 继续写数据库。</strong></p>
+<p>比如 A 暂停了 12 秒，B 在第 10 秒后接手并完成了订单。A 醒来时，Redis 不会自动终止它。即使 A 写库前再查一次 token，检查和写库之间仍可能发生切换。</p>
+<p>如果业务要求订单只能从待处理变成已处理一次，我会让数据库直接判断状态。</p>
+<pre><code class="sql">UPDATE orders
+SET status = 'processed'
+WHERE id = 42 AND status = 'pending';
+</code></pre>
+<p>B 已经改过状态，A 再执行就会影响 0 行。要是还有退款等外部操作，我会用同一笔退款单号做幂等。若要防止旧任务覆盖新结果，还可以用<a target="_blank" rel="noopener" href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">递增令牌（fencing token）</a>，由写入端记录已接受的最大编号，拒绝更旧的写入。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="面试前速记">面试前速记</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>一句话回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#%E4%B8%80%E3%80%81Go-%E8%B0%83%E5%BA%A6%E4%B8%8E%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">Go 调度与 GC</a></td>
+<td>G 等消息时 M 可以跑别的 G，醒来还要用的缓冲区仍然可达，GC 会保留它。</td>
+</tr>
+<tr>
+<td><a href="#%E4%BA%8C%E3%80%81MySQL-%E7%B4%A2%E5%BC%95%E4%B8%8E-B-%E6%A0%91">MySQL 索引</a></td>
+<td>上层指路，叶子存记录。查一条从上往下，查一段先往下、再横着走。</td>
+</tr>
+<tr>
+<td><a href="#%E4%B8%89%E3%80%81MySQL-MVCC-%E4%B8%8E%E7%89%88%E6%9C%AC%E5%8F%AF%E8%A7%81%E6%80%A7">MVCC</a></td>
+<td>快照读看 Read View，当前读看当前记录，自己改的自己能看见。</td>
+</tr>
+<tr>
+<td><a href="#%E5%9B%9B%E3%80%81MySQL-%E4%BA%8B%E5%8A%A1%E4%B8%8E%E9%94%81">事务与锁</a></td>
+<td>把库存判断和扣减写进同一条 SQL，检查影响行数，再决定订单能否提交。</td>
+</tr>
+<tr>
+<td><a href="#%E4%BA%94%E3%80%81MySQL-%E6%97%A5%E5%BF%97%E4%B8%8E%E6%81%A2%E5%A4%8D">日志与恢复</a></td>
+<td>回滚找 undo，崩溃恢复数据页靠 redo，卡在 prepare 就去有效的 binlog 里找提交记录。</td>
+</tr>
+<tr>
+<td><a href="#%E5%85%AD%E3%80%81Redis-%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81">Redis 分布式锁</a></td>
+<td>加锁设过期，解锁和续期都要原子校验 token。锁过期不会让旧任务自动停止。</td>
+</tr>
+</tbody></table></div>
+
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+    </article>
+  </main>
+  <script>
+    const questions = Array.from(document.querySelectorAll('article details'));
+    const setOpen = open => questions.forEach(question => question.open = open);
+    document.getElementById('hide').onclick = () => setOpen(false);
+    document.getElementById('show').onclick = () => setOpen(true);
+    document.querySelector('.tools').hidden = false;
+    if (location.protocol === 'file:') {
+      document.querySelector('.home').href = "https://chenhina.github.io";
+    }
+
+    // Print all answers without changing the reader's current revision state.
+    let wasOpen;
+    window.addEventListener('beforeprint', () => {
+      if (!wasOpen) wasOpen = questions.map(question => question.open);
+      setOpen(true);
+    });
+    window.addEventListener('afterprint', () => {
+      if (wasOpen) questions.forEach((question, i) => question.open = wasOpen[i]);
+      wasOpen = null;
+    });
+  </script>
+</body>
+</html>
