@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AI Agent 的上下文管理实践 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>AI Agent 的上下文管理实践</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/26
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #ff7d73">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>假设周一，群里有人说“统一账户这周五上线”。周三，排期改到了周六，原来的消息也被撤回了。到了周四，我在上次讨论的话题里追问了一句。</p>
+<blockquote>
+<p>上次定的是哪天？帮我核对一下原话，再列一下还没关的阻塞项，先别发通知。</p>
+</blockquote>
+<p>这句话里，“上次”要靠会话历史理解，“哪天”要靠仍然有效的群消息确认，“还没关”得去查项目的当前状态，<strong>“先别发”则是这次任务必须保留的约束</strong>。 如果把旧聊天记录一股脑交给模型，它很可能从自己上次的回答里找出一个已经过时的“周五”。</p>
+<p><a href="/2026/12/26/AI-Agent-Prompt-Engineering/">上一篇</a>讲了怎么写提示词，告诉 Agent 应该依据什么回答。这一篇接着看 <code>1token-claw</code> 的实现，沿着这条群消息，从选择会话、取回证据，一直走到工具调用、上下文压缩和失败恢复。</p>
+<span id="more"></span>
+
+<style>
+.article h1, .article .content h2, .article .content h3 { word-break: normal; scroll-margin-top: 68px; }
+.article .content > h2 { margin-top: 1.6em; }
+.article .content > p > img { max-width: 100%; height: auto; }
+.article .content > table { display: block; overflow-x: auto; line-height: 1.7; }
+.article .content > table td:first-child { white-space: nowrap; }
+.article .content :is(p, li, td) code { overflow-wrap: anywhere; }
+.article .content pre > code { display: block; overflow: auto; white-space: pre; line-height: 1.7; padding: 1em; }
+@media (max-width: 650px) {
+  .article h1 { font-size: clamp(20px, 6.5vw, 30px); text-wrap: balance; }
+  .article .content > table tr :is(td, th) { padding: 8px 10px; }
+  .article .content > table td:first-child { white-space: normal; }
+  .article .content > table td { min-width: 6.5em; }
+}
+</style>
+
+<h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><ul>
+<li><a href="#%E4%B8%80%E3%80%81%E4%B8%80%E6%AC%A1%E5%AF%B9%E8%AF%9D%E9%87%8C%E7%9A%84%E4%B8%89%E7%A7%8D%E4%B8%8A%E4%B8%8B%E6%96%87">一、一次对话里的三种上下文</a></li>
+<li><a href="#%E4%BA%8C%E3%80%81%E4%BB%8E%E9%A3%9E%E4%B9%A6%E8%AF%9D%E9%A2%98%E6%89%BE%E5%88%B0%E4%BC%9A%E8%AF%9D">二、从飞书话题找到会话</a></li>
+<li><a href="#%E4%B8%89%E3%80%81%E5%9C%A8%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E8%A1%A5%E5%85%85%E7%BE%A4%E7%9F%A5%E8%AF%86%E5%92%8C-FAQ">三、在模型请求前补充群知识和 FAQ</a></li>
+<li><a href="#%E5%9B%9B%E3%80%81%E7%BB%99%E6%AF%8F%E6%AC%A1%E8%AF%B7%E6%B1%82%E8%AE%A1%E7%AE%97-Token-%E9%A2%84%E7%AE%97">四、给每次请求计算 Token 预算</a></li>
+<li><a href="#%E4%BA%94%E3%80%81%E6%8A%8A%E5%A4%A7%E6%AE%B5%E5%B7%A5%E5%85%B7%E7%BB%93%E6%9E%9C%E7%95%99%E5%9C%A8%E7%AA%97%E5%8F%A3%E5%A4%96">五、把大段工具结果留在窗口外</a></li>
+<li><a href="#%E5%85%AD%E3%80%81%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E4%B9%8B%E9%97%B4%E5%8E%8B%E7%BC%A9%E5%92%8C%E6%81%A2%E5%A4%8D">六、在工具调用之间压缩和恢复</a></li>
+<li><a href="#%E4%B8%83%E3%80%81%E7%94%A8%E6%8F%90%E4%BA%A4%E4%BD%8D%E7%BD%AE%E9%9A%94%E7%A6%BB%E5%A4%B1%E8%B4%A5%E8%BD%AE%E6%AC%A1">七、用提交位置隔离失败轮次</a></li>
+<li><a href="#%E5%85%AB%E3%80%81%E5%88%86%E6%B8%85%E8%B7%A8%E8%BD%AE%E4%BF%9D%E7%95%99%E7%9A%84%E6%96%87%E4%BB%B6%E5%92%8C%E8%AF%81%E6%8D%AE">八、分清跨轮保留的文件和证据</a></li>
+<li><a href="#%E4%B9%9D%E3%80%81%E6%B2%BF%E7%9D%80%E4%B8%80%E6%AC%A1%E8%BF%BD%E9%97%AE%E6%8E%92%E6%9F%A5%E4%B8%8A%E4%B8%8B%E6%96%87%E9%97%AE%E9%A2%98">九、沿着一次追问排查上下文问题</a></li>
+</ul>
+<h2 id="一、一次对话里的三种上下文"><a href="#一、一次对话里的三种上下文" class="headerlink" title="一、一次对话里的三种上下文"></a>一、一次对话里的三种上下文</h2><p><strong>上下文管理是 Agent 在每次调用模型前，决定带上哪些信息、从哪里取、保留多久，以及什么时候需要重新核实。</strong> 模型一次能处理的内容有长度上限，通常用 Token 衡量，这就是上下文窗口。系统还得判断这些内容现在是否适用。</p>
+<p>在<a href="/2026/12/04/Agent-Core-Architecture/#Function-Calling-%E5%BE%AA%E7%8E%AF">最初的 Agent 循环</a>里，把用户消息、模型的工具调用和工具结果依次追加到 <code>messages</code> 就能跑起来。落到群聊场景，我习惯先把三个容易混用的概念分开。</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>在项目里的含义</th>
+<th>这次任务中的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>会话（Session）</td>
+<td>同一条讨论里可以延续的历史</td>
+<td>上一轮在讨论统一账户上线</td>
+</tr>
+<tr>
+<td>执行（Execution）</td>
+<td>一次任务从开始到结束的过程</td>
+<td>这次要核对日期和阻塞项，只读不发通知</td>
+</tr>
+<tr>
+<td>模型请求（Request）</td>
+<td>模型这一次实际看到的输入</td>
+<td>当前问题、可见群资料、已返回的工具结果和可用工具</td>
+</tr>
+</tbody></table>
+<p>一条用户消息可以触发好几次模型请求。第一次，模型知道要核对原话，但手里可能只有群知识的摘要。它请求检索，第二次才看到相应的群消息。接下来去查项目，第三次拿到第一页结果，发现还得翻页。</p>
+<p>这几个请求共用一次执行，输入却一直在变化。任务结束以后，有的内容会进入会话，有的只留下文件和编号，还有的下次必须重新取。<strong>把这三种范围分开，就能解释为什么数据库里有一条记录，模型这次却没有看到它。</strong></p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="二、从飞书话题找到会话"><a href="#二、从飞书话题找到会话" class="headerlink" title="二、从飞书话题找到会话"></a>二、从飞书话题找到会话</h2><p>假设同一个群里同时在讨论两件事。一条话题是统一账户上线，另一条是报表迁移。两边都有人追问“上次定的是哪天”。如果只用群 ID 查历史，两个项目的日期就会混到一起。如果只按用户 ID 划分，同事换个人追问，又接不上原来的讨论。</p>
+<p><code>1token-claw</code> 先在 Go 网关里确认消息属于哪个话题。飞书事件可能同时带有根消息 ID、父消息 ID 和原生话题 ID，也可能只有其中一部分。新发的一条顶层消息如果还没有话题 ID，可以先用自己的消息 ID 作为根。后续回复带来了原生话题 ID，网关再根据两者的关联找到原来的会话。</p>
+<p>我在本地跑了 <code>TestTopicRootAndReplyKeepTheSameConversation</code>。其中一个用例刻意让第一条消息没有原生话题 ID，第二条回复才带上它。测试检查了两件事，首条消息和回复最终使用相同的 <code>SessionKey</code>，归一化后的话题标识也一致。</p>
+<h3 id="会话归属与操作者身份"><a href="#会话归属与操作者身份" class="headerlink" title="会话归属与操作者身份"></a>会话归属与操作者身份</h3><p>在普通群话题中，下面两组信息分别用来定位会话和识别操作者。这里省略具体的标识生成算法。</p>
+<pre><code class="text">SessionKey  ← 租户 + 群 + 归一化后的话题
+PrincipalID ← 租户 + 当前用户
+</code></pre>
+<p>同事可以在话题里接着聊，但工具执行时仍然要核对这一轮是谁发起的。这个区别在恢复上一轮的文件时尤其重要。能看到前面的讨论，不代表能直接取回另一位成员查出来的业务数据。</p>
+<p>网关拿到 <code>SessionKey</code> 后，先查它绑定的 Pi Session。已有有效绑定就继续使用，找不到或会话已经过期才创建新的绑定。真正的模型历史由 TypeScript 的 Pi Agent 服务管理，网关通过会话 ID 提交这次执行。</p>
+<p>排查“机器人突然忘了上文”时，我会先核对两条消息最后绑定的会话。要是追问被发成了一条新的顶层消息，即使把上下文窗口扩大一倍，模型也不会因此读到另一条话题的会话历史。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="三、在模型请求前补充群知识和-FAQ"><a href="#三、在模型请求前补充群知识和-FAQ" class="headerlink" title="三、在模型请求前补充群知识和 FAQ"></a>三、在模型请求前补充群知识和 FAQ</h2><p>会话能帮我们找回“统一账户”这个讨论对象，发布时间还得另查。尤其是原来的消息撤回以后，上一轮助手写下的“周五”仍可能留在历史里。</p>
+<h3 id="群画像、主题记忆和原文"><a href="#群画像、主题记忆和原文" class="headerlink" title="群画像、主题记忆和原文"></a>群画像、主题记忆和原文</h3><p>启用群知识后，项目把群资料分成几个层次。</p>
+<ul>
+<li><strong>群画像（profile）</strong> 描述群的用途、讨论方向和相关系统，帮助理解“我们这个群里说的上线”大致指什么。</li>
+<li><strong>主题记忆（memory）</strong> 按当前问题的相关性选择，提供某个主题先前形成的决定、提议或冲突信息。</li>
+<li><strong>原始证据（evidence）</strong> 保留消息出处和可见的原文片段，用来核对“周六”究竟是有人提议改期，还是负责人已经确认改期。</li>
+</ul>
+<p>群画像和主题记忆各自有版本。网关的 <code>PinTask</code> 会为一次执行绑定群和知识快照，重复请求不能换到另一个群或另一个知识版本。但每次取资料时还会复核来源，已经撤回的消息不能继续支撑原来的知识条目。</p>
+<p>项目里有一个很直观的测试。<code>TestTaskContextPinsVersionAndRevalidatesEvidence</code> 先写入“确认周五发布”，然后给任务固定版本 1。接着发布“确认周六发布”的新版本，再用同一个执行 ID 读取，原任务仍沿用版本 1。等周五那条来源消息被撤回，旧任务里的对应知识条目就消失了。</p>
+<p>这里有个容易误读的结果。<strong>撤回旧证据，只能说明不能再拿它证明周五发布。要说已经改到周六，还需要找到周六那条有效的确认消息。</strong> 固定版本解决的是同一次执行引用哪份知识，重新核对来源解决的是这份知识现在还能不能用。</p>
+<h3 id="一次检索跨了两次模型请求"><a href="#一次检索跨了两次模型请求" class="headerlink" title="一次检索跨了两次模型请求"></a>一次检索跨了两次模型请求</h3><p>需要核对原话时，模型可以调用 <code>search_group_evidence</code>，参数只有关键词或消息 ID。目标群由网关根据执行记录确定。这个工具先返回“已请求检索”，实际资料要等下一次调用模型前才加入 <code>group_reference</code>。</p>
+<p>检索群原文有范围限制。关键词查询最多扫描近 90 天内最新的 5,000 条未删除消息，最多返回 5 条证据。已有消息 ID 时可以按 ID 定位，项目还有一个专门的测试，把目标消息放在 5,001 条新消息之前，验证精确引用仍能找到原文。因此，关键词没命中，只能说明在本次可检索的范围内没有找到。</p>
+<p>把资料加入请求的这一步在 <code>pi-execution.ts</code> 的 <code>context</code> 钩子里完成。下面是简化的调用顺序。</p>
+<pre><code class="typescript">harness.on(&quot;context&quot;, async (&#123; messages &#125;) =&gt; &#123;
+  const withGroup = groupContext
+    ? await groupContext.context(messages, budget)
+    : messages
+
+  const current = applicationFAQ
+    ? await applicationFAQ(withGroup, budget)
+    : withGroup
+
+  await contextRecovery.check(current)
+  return &#123; messages: current &#125;
+&#125;)
+</code></pre>
+<p>两个模块都在最后一条用户消息之前插入参考块，保留后面已有的工具调用和结果。返回的新数组只供当前模型请求使用。</p>
+<p><img src="/images/context-request.svg" alt="模型请求中的消息顺序，群参考和应用 FAQ 临时插入在当前用户消息之前"></p>
+<p>这种做法有两个直接好处。连续查询五页工作项，不需要把同一份群画像往历史里追加五次。下一次请求如果读不到群资料，系统也可以明确标记不可用，避免继续把上一次注入的原文当作新证据。网关仍会保留知识快照和读取记录，助手写进正式回答的内容也可能留在会话里。</p>
+<h3 id="群资料和-FAQ-共享剩余空间"><a href="#群资料和-FAQ-共享剩余空间" class="headerlink" title="群资料和 FAQ 共享剩余空间"></a>群资料和 FAQ 共享剩余空间</h3><p>群资料每次请求前重新读取。应用 FAQ 在符合条件的执行里按当前问题加载一次，后续请求复用这次取到的候选，再按当时的剩余空间取舍。它们都标记为仅供参考，不能把历史消息里的“发个通知”变成本轮的发送授权。</p>
+<p>项目为群参考块设置了约 2,000 Token 的上限。应用 FAQ 最多取 3 条，合计约 1,000 Token。群资料先加入，FAQ 用剩下的空间。假设算完已有消息、系统指令、工具和输出预留之后还剩 2,400 Token，群资料用了 1,800，FAQ 就只剩 600。连第一条完整 FAQ 都放不下时，这次请求就不带它。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="四、给每次请求计算-Token-预算"><a href="#四、给每次请求计算-Token-预算" class="headerlink" title="四、给每次请求计算 Token 预算"></a>四、给每次请求计算 Token 预算</h2><p>我以前估算上下文大小，最容易漏掉两笔开销。一笔是模型还没调用过的工具。只要这次请求带上了工具名称、说明和参数 Schema，它们就已经占用了输入空间。另一笔是还没生成的回答，发送请求前也得给它留位置。</p>
+<h3 id="先算输入，再预留输出"><a href="#先算输入，再预留输出" class="headerlink" title="先算输入，再预留输出"></a>先算输入，再预留输出</h3><p><code>context-budget.ts</code> 里的 <code>calculateContextBudget</code> 把预算拆成几项。下面把各项的 Token 估算过程省略，只保留计算关系。</p>
+<pre><code class="typescript">type Budget = &#123;
+  history: number
+  system: number
+  tools: number
+  pending: number
+  outputReserve: number
+  window: number
+  softLimit: number
+&#125;
+
+function measure(b: Budget) &#123;
+  const input = b.history + b.system + b.tools + b.pending
+  const total = input + b.outputReserve
+  return &#123;
+    input,
+    total,
+    remaining: b.window - total,
+    fits: total &lt;= b.window,
+    aboveSoftLimit: b.softLimit &gt; 0 &amp;&amp; input &gt; b.softLimit
+  &#125;
+&#125;
+</code></pre>
+<p>在任务刚开始时，<code>history</code> 是已提交的历史，<code>pending</code> 是准备发送的文本和图片。执行过程中，当前请求、工具结果和临时资料已经出现在组装好的消息数组里，这时直接对这组消息计数，避免把当前问题再加一次。</p>
+<p>举个方便心算的例子。窗口为 100,000 Token，预留 10,000 给输出，输入软阈值设为 48,000。系统提示词和工具定义共 8,000，历史消息 32,000，当前输入和参考资料 5,000。第一轮输入合计 45,000，加上输出预留，一共占 55,000。</p>
+<p>随后工具带回 8,000 Token 的新内容。输入涨到 53,000，连同预留也只有 63,000，离窗口上限还很远。此时已经超过输入软阈值，满足其他条件时，运行时就会尝试压缩，减少后续每次调用要反复处理的内容。</p>
+<h3 id="性能、容量和服务端拒绝"><a href="#性能、容量和服务端拒绝" class="headerlink" title="性能、容量和服务端拒绝"></a>性能、容量和服务端拒绝</h3><p>项目把压缩原因分为三类。它们分别对应三个不同的判断。</p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>performance</code></td>
+<td>输入超过已启用的软阈值，且具备可压缩内容和相应预算</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>容量不足，或执行中含输出预留的总量超过当前容量警戒线</td>
+</tr>
+<tr>
+<td><code>provider_overflow</code></td>
+<td>本地估算通过，模型服务仍明确返回上下文过长</td>
+</tr>
+</tbody></table>
+<p>新任务开始前，服务先判断输入是否超过软阈值、总预算是否能放进窗口，以及有没有可压缩的历史。执行过程中，每次准备再请求模型时还会检查容量，初始警戒线是窗口的 90%。压缩后会根据实际保留的内容调整，避免只多一小段工具结果就重复做摘要。</p>
+<p>我把 Token 数固定下来，单独跑了一遍项目里执行中检查的判断逻辑。下面每行都是一次独立检查，假设已经有正常的模型回复。后两行关闭软阈值，单独观察容量判断。</p>
+<table>
+<thead>
+<tr>
+<th align="right">输入</th>
+<th align="right">加上输出预留</th>
+<th align="right">软阈值</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">48,000</td>
+<td align="right">58,000</td>
+<td align="right">48,000</td>
+<td>继续</td>
+</tr>
+<tr>
+<td align="right">48,001</td>
+<td align="right">58,001</td>
+<td align="right">48,000</td>
+<td>性能压缩</td>
+</tr>
+<tr>
+<td align="right">80,000</td>
+<td align="right">90,000</td>
+<td align="right">关闭</td>
+<td>继续</td>
+</tr>
+<tr>
+<td align="right">80,001</td>
+<td align="right">90,001</td>
+<td align="right">关闭</td>
+<td>容量压缩</td>
+</tr>
+</tbody></table>
+<p>这组数值是演示用的。当前项目配置里，输入软阈值默认是 393,216 Token，设为 0 可以关闭这项性能优化。最大输出默认 16,384 Token，窗口大小取配置覆盖值或所选模型的窗口。关闭软阈值后，容量检查仍然有效。</p>
+<h3 id="避免把系统提示词和工具算两遍"><a href="#避免把系统提示词和工具算两遍" class="headerlink" title="避免把系统提示词和工具算两遍"></a>避免把系统提示词和工具算两遍</h3><p>模型服务返回的用量统计已经包含本次请求里的系统提示词和工具定义。如果把这个数字当成纯历史长度，再把系统和工具加一遍，Agent 就会过早开始压缩。</p>
+<p>项目在同一次执行中有可用的真实用量时，会先扣除已经包含的固定部分，再分项计算。换了一次执行，模型、工具和系统提示词都可能变化，入口会重新估算。刚压缩完时也一样，保留下来的旧回复可能还带着压缩前的用量。需要等压缩后有新的成功模型调用，才有合适的统计值来校准。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="五、把大段工具结果留在窗口外"><a href="#五、把大段工具结果留在窗口外" class="headerlink" title="五、把大段工具结果留在窗口外"></a>五、把大段工具结果留在窗口外</h2><p>回到“列一下还没关的阻塞项”。项目接口可能一次返回几百个工作项，每个工作项下面还有描述、评论和自定义字段。最后回答只需要编号、标题、负责人和阻塞原因。要是先把所有原文塞给模型，再花一次模型调用压缩，很多内容从一开始就没必要进入对话。</p>
+<p><code>1token-claw</code> 对托管 CLI 和 MCP 的大结果做了单独处理。批量查询可以显式指定 <code>output: &quot;file&quot;</code>。普通自动模式会把所有文本块的 UTF-8 字节数相加，超过 32 KiB 就尝试保存为文件。</p>
+<p>我用中文和 ASCII 字符构造了三份返回值，直接调用 <code>fileBackedManagedToolResult</code>，用内存里的保存回调观察它选择的路径。</p>
+<table>
+<thead>
+<tr>
+<th align="right">文本大小</th>
+<th>自动模式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">32,767 字节</td>
+<td>原文直接返回</td>
+</tr>
+<tr>
+<td align="right">32,768 字节</td>
+<td>原文直接返回</td>
+</tr>
+<tr>
+<td align="right">32,769 字节</td>
+<td>调用保存回调</td>
+</tr>
+</tbody></table>
+<p>这里的单位是<strong>字节</strong>。中文字符数、UTF-8 字节数、模型 Token 数是三种不同的计量方式。</p>
+<p>保存成功后，模型收到的是文件位置、执行状态和能从回执中提取出的分页信息。比如查询返回两条记录，并且还有下一页，状态部分可以是这样。</p>
+<pre><code class="json">&#123;
+  &quot;exit_code&quot;: 0,
+  &quot;is_error&quot;: false,
+  &quot;source_truncated&quot;: false,
+  &quot;has_more&quot;: true,
+  &quot;returned_records&quot;: 2
+&#125;
+</code></pre>
+<p>普通沙箱执行可以在文件里筛选、去重和统计，再把必要片段送回上下文。宿主程序仍可以读取原始回执做证据核验。只读自动回答没有通用 Shell 时，则可以用 <code>read_tool_output</code> 按字节分段读取本轮保存的结果。</p>
+<h3 id="两个同名的-has-more"><a href="#两个同名的-has-more" class="headerlink" title="两个同名的 has_more"></a>两个同名的 has_more</h3><p>这里藏着一个很容易写错的循环。读完一份回执文件时，<code>read_tool_output</code> 可能返回 <code>has_more: false</code>。打开文件里的业务响应，又看到 <code>has_more: true</code>。两个值可以同时成立。</p>
+<ul>
+<li>外层的 <code>false</code> 表示这一份本地文件已经读到末尾。</li>
+<li>内层的 <code>true</code> 表示项目接口仍有下一页工作项，要用业务游标继续查。</li>
+</ul>
+<p>如果这时停止，模型手里的两条数据可能完全正确，但它还没有资格说“只有两个阻塞项”。同样，保存文件成功也无法补回上游已经截断的内容。项目单独保留 <code>source_truncated</code>，就是为了让这个缺口继续可见。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="六、在工具调用之间压缩和恢复"><a href="#六、在工具调用之间压缩和恢复" class="headerlink" title="六、在工具调用之间压缩和恢复"></a>六、在工具调用之间压缩和恢复</h2><p>控制单次工具结果的大小以后，长任务仍然可能超出窗口。一次查五页，每页只保留一点，几十次调用下来也会积累不少历史。</p>
+<p>压缩最容易出问题的地方，是模型刚刚调用过工具，程序还没来得及把结果交回去。假设模型发起了两个查询，一个查项目状态，另一个查负责人。如果留下了工具调用却截掉其中一个结果，继续执行时就很难区分“没查过”“还没返回”和“查过但没找到”。</p>
+<h3 id="先明确暂停的位置"><a href="#先明确暂停的位置" class="headerlink" title="先明确暂停的位置"></a>先明确暂停的位置</h3><p><code>ExecutionContextRecovery</code> 在一批工具结果已经保存、准备再次请求模型时记录会话位置。发现需要压缩，就在这里暂停。运行时回到刚才的位置，去掉这次暂停或错误产生的额外记录，保留此前完成的工具调用和结果。</p>
+<p>恢复的核心流程可以简化成这样。</p>
+<pre><code class="text">用户要求核对发布日和全部阻塞项
+  → 模型请求检索群证据
+  → 模型读取有效原文，发起工作项查询
+  → 第一页结果已保存，记录当前会话位置
+  → 下一次模型请求前发现上下文过长
+  → 压缩较早的记录，重新计算预算
+  → 从已有回执取出游标，继续查询第二页
+</code></pre>
+<h3 id="摘要本身也有输入上限"><a href="#摘要本身也有输入上限" class="headerlink" title="摘要本身也有输入上限"></a>摘要本身也有输入上限</h3><p>历史比较短、待压缩部分不含工具证据时，项目可以走 SDK 的常规摘要流程。遇到很长的工具结果、需要保留调用编号，或者常规摘要本身就被服务端拒绝时，<code>compactBoundedContext</code> 会使用分块处理。</p>
+<p>分块路径会把工具名、调用 ID、错误状态和结果文本一起序列化，再按 UTF-8 字节边界切开，避免切断一个中文字符。前一块产出的摘要作为后一块的输入。第三块遇到可重试的临时错误时，从已经得到的摘要继续处理第三块，不需要让前两块全部重来。</p>
+<p>项目还会尽量保留最近一段完整消息。当性能压缩需要缩小保留范围时，会优先保护本轮原始请求和最近一批完整的工具交互。如果连这部分都超出了实际容量，就可能需要进一步摘要，不能承诺任何情况下都能保留全文。</p>
+<p>对开头那个任务，一份有用的摘要大致应该保留这些信息。以下编号和结果是演示数据。</p>
+<pre><code class="text">核对统一账户发布时间，列出全部未关闭阻塞项。
+用户明确要求只查不发。
+先前核对的群消息 m_42 写明周六发布，回答前检查它是否仍然有效。
+已查第一批工作项，回执 ev_01 中有两项候选。
+回执显示还有下一页，沿用原查询口径继续读取并去重。
+</code></pre>
+<p>只写“讨论过上线和阻塞项”虽然更短，却丢掉了用户的限制、证据出处和下一步操作。恢复后最危险的错误，往往就发生在这几项上。</p>
+<h3 id="给重复压缩设置退出条件"><a href="#给重复压缩设置退出条件" class="headerlink" title="给重复压缩设置退出条件"></a>给重复压缩设置退出条件</h3><p>服务端实际接受的窗口可能比本地估算的小。项目会识别 <code>context_length_exceeded</code> 等错误，压缩后用一条继续执行的指令恢复任务。两个成功模型轮次之间，如果已经压缩了一次，请求却再次溢出，运行时就结束这次尝试，报告 <code>context_too_large</code>。</p>
+<p>还有一种更简单的情况。新会话没有历史，单是用户刚传来的文档加必需输入就已经装不下。这时压缩历史无济于事。项目在发送前就能拒绝这次超预算请求，需要改成分段处理文档或缩小输入范围。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="七、用提交位置隔离失败轮次"><a href="#七、用提交位置隔离失败轮次" class="headerlink" title="七、用提交位置隔离失败轮次"></a>七、用提交位置隔离失败轮次</h2><p>开始写 Agent 时，一个很自然的实现是下轮对话直接读取数据库里最近的几十条记录。用户点了停止，这个做法就会出问题。模型已经流出半句话，工具也返回了部分结果，数据库里确实有这些记录，但这一轮没有正常结束。</p>
+<p>Pi Agent 把会话保存在 SQLite 中。可以把它理解成一棵消息树，<code>leafId</code> 指向当前分支的末尾。项目额外保存一个<strong>已提交的位置</strong>，标记下一次任务可以从哪里继续。</p>
+<p>打开会话时，<code>pi-session.ts</code> 的 <code>openCommitted</code> 会对比这两个位置。下面省略了存储初始化和异常清理。</p>
+<pre><code class="typescript">const committed = await state.getCommittedPiSessionState(piSessionId)
+const currentLeaf = await session.getLeafId()
+
+if (currentLeaf !== committed.leafId) &#123;
+  await session.moveTo(committed.leafId)
+&#125;
+</code></pre>
+<p>普通任务成功时，项目在同一个数据库事务里把执行标成完成，保存最终回答，更新已提交的会话位置。任务失败、停止或超时时，运行时把会话恢复到之前记录的位置。下次重新打开时还会再核对一次。</p>
+<p><img src="/images/context-checkpoint.svg" alt="A 轮成功，B 轮调用工具后停止，C 轮从 A 的已提交节点继续，停止 B 不撤销外部操作"></p>
+<p>假设 A 轮确认要查统一账户。B 轮查了第一页，用户随后点了停止。C 轮沿用 A 的历史，B 的半截回答不会作为成功的对话内容自动带进来。运维排查时仍能从执行记录看见 B 发生了什么。项目写入助手消息时还会筛选内容，保留文本和工具调用，去掉内部思考块。</p>
+<p>这里的恢复只改变模型接下来会沿着哪条分支读历史。假设 B 在停止之前已经向外部系统提交过操作，数据库里移动一次 <code>leafId</code>，外部系统不会跟着撤销。遇到结果不确定的写入，恢复时应该先查目标的真实状态。</p>
+<h3 id="压缩发生在任务开始前和执行中，提交时机不同"><a href="#压缩发生在任务开始前和执行中，提交时机不同" class="headerlink" title="压缩发生在任务开始前和执行中，提交时机不同"></a>压缩发生在任务开始前和执行中，提交时机不同</h3><p>这两种情况在阅读源码时很容易混在一起。</p>
+<ul>
+<li><strong>开始前压缩。</strong> 压缩的是已经成功提交的旧历史。压缩成功后，可以把这个位置作为新的起点。即使随后处理新消息失败，刚才整理好的旧历史仍可复用。</li>
+<li><strong>执行中压缩。</strong> 摘要可能已经包含本轮任务的临时结果。它要和这一轮一起决定是否提交。任务失败时不能把这份中途摘要当成下一轮的既成事实。</li>
+</ul>
+<p>这也解释了为什么要同时保存执行状态和会话位置。只存最后一段摘要，下一轮很难判断里面的“查到了两项”，究竟来自完成的查询，还是上次被停止的第一页。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="八、分清跨轮保留的文件和证据"><a href="#八、分清跨轮保留的文件和证据" class="headerlink" title="八、分清跨轮保留的文件和证据"></a>八、分清跨轮保留的文件和证据</h2><p>同一话题里，用户接着说“把刚才查到的结果导出一下”。模型也许还记得上一轮列出的两个标题，但要导出全量明细，程序得找到可验证的数据来源。这里有几种看起来都像“记忆”的东西，生命周期并不一样。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>使用范围和保留方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pi 会话</td>
+<td>已提交的对话可以跨轮使用。会话默认按最后活动时间保留 30 天，清理时避开活跃任务</td>
+</tr>
+<tr>
+<td>本轮证据编号</td>
+<td>压缩后可用 <code>list_task_evidence</code> 找回本次执行里的回执编号，下一轮不能把旧编号当作新证据</td>
+</tr>
+<tr>
+<td>普通沙箱的工具回执文件</td>
+<td>脱敏后的原始结果单独保存，按请求者、Pi 会话和会话键隔离，随会话清理</td>
+</tr>
+<tr>
+<td>只读自动回答的工具输出</td>
+<td>默认由当前执行在内存中管理，不能假定下次还能用原路径读取</td>
+</tr>
+<tr>
+<td>工作区快照</td>
+<td>成功保存后通常保留 12 小时。工作区过期与回执过期各自处理</td>
+</tr>
+<tr>
+<td>用户上传和交付的附件</td>
+<td>本轮输入目录只挂载当前附件。已交付文件通过产物记录查找、恢复或重新发送</td>
+</tr>
+</tbody></table>
+<p>普通沙箱的回执文件在这里很有用。下一轮满足恢复条件时，运行时会在准备沙箱后重建回执目录，校验文件大小和内容摘要。即使没有保留完整工作区，符合条件的回执仍有机会找回来。</p>
+<h3 id="超时收尾后的只读续办"><a href="#超时收尾后的只读续办" class="headerlink" title="超时收尾后的只读续办"></a>超时收尾后的只读续办</h3><p>项目还专门处理了一类较窄的场景。普通长任务接近截止时间，系统已经收尾，并保留了经过核验的只读回执。原发起人可以在同一群、同一会话按要求发起续办。服务检查原执行状态和发起人，重新核对授权，再通过只读工具提供历史回执。</p>
+<p>续办拿到的是旧请求的片段和可读的回执引用。它可以据此补查剩余分页，不能把旧请求当成一次新的发送或提交授权。这个流程也有意保持原会话的提交位置，即使只读续办成功，也不会把这次续办的临时上下文推进主会话。</p>
+<p>所以“继续上次任务”有好几种含义。一次执行内部压缩后继续、下一条正常消息接着聊、长任务收尾后的显式续办，分别依赖模型请求前的恢复点、会话的已提交位置和重新授权的历史回执。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="九、沿着一次追问排查上下文问题"><a href="#九、沿着一次追问排查上下文问题" class="headerlink" title="九、沿着一次追问排查上下文问题"></a>九、沿着一次追问排查上下文问题</h2><p>再回到那句“上次定的是哪天”。假设 Agent 查到了周三的确认消息，只读完了项目列表第一页，后续分页又暂时失败。基于这些证据，一份合适的回答可以写成这样。</p>
+<blockquote>
+<p>统一账户已改到周六上线，依据是周三群里的改期确认。当前已查到两个未关闭的阻塞项，后续页面还没取到，暂时无法确认总数。没有发送通知。</p>
+</blockquote>
+<p>这几句话依赖不同来源。统一账户来自同一话题的前文，周六来自仍可访问的原始确认，两个候选来自项目回执，范围限制来自下一页的读取状态。用户的“先别发”则应该从任务开始一直保留到结束。</p>
+<h3 id="从错误表现定位到具体模块"><a href="#从错误表现定位到具体模块" class="headerlink" title="从错误表现定位到具体模块"></a>从错误表现定位到具体模块</h3><table>
+<thead>
+<tr>
+<th>表现</th>
+<th>优先检查的地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换人追问就接不上前文</td>
+<td>话题根消息与原生话题 ID 是否归到同一会话，检查 <code>topic_identity.go</code></td>
+</tr>
+<tr>
+<td>总是引用撤回前的旧时间</td>
+<td>区分历史回答和当前有效证据，检查 <code>grouphistory/context.go</code> 与 <code>group-context.ts</code></td>
+</tr>
+<tr>
+<td>还没到窗口上限就频繁压缩</td>
+<td>看触发原因、固定输入是否重复计算，检查 <code>context-budget.ts</code> 和 <code>context-compaction.ts</code></td>
+</tr>
+<tr>
+<td>只查第一页就报告总数</td>
+<td>分开检查文件分段、业务游标和源结果截断，查看 <code>managed-tool-output.ts</code></td>
+</tr>
+<tr>
+<td>停止后仍把半截结果当成结论</td>
+<td>核对 <code>pi-session.ts</code> 的已提交位置，以及 <code>pi-execution.ts</code> 中失败后的恢复路径</td>
+</tr>
+</tbody></table>
+<h3 id="可以复现的验证"><a href="#可以复现的验证" class="headerlink" title="可以复现的验证"></a>可以复现的验证</h3><p>在这个项目里，我会保留同一条追问，分别改变话题 ID、群知识版本、证据可见性和工具返回大小，观察下一次请求到底带上了什么。验证时用模拟消息和回执就能覆盖不少边界，不需要把真实群聊正文写进日志。</p>
+<p>这次我在本地运行了 8 个与话题归并和群知识读取有关的 Go 测试，全部通过。最值得先看的两个用例，可以在项目根目录单独运行。</p>
+<pre><code class="bash">go test -count=1 ./internal/platform/feishu \
+  -run &#39;^TestTopicRootAndReplyKeepTheSameConversation$&#39;
+
+go test -count=1 ./internal/grouphistory \
+  -run &#39;^TestTaskContextPinsVersionAndRevalidatesEvidence$&#39;
+</code></pre>
+<p>Pi Agent 侧可以接着读 <code>test/context.test.ts</code> 和 <code>test/context-compaction.test.ts</code>。前者用模拟模型检查失败轮次能否进入下一轮输入，后者覆盖工具调用后发生溢出、摘要重试和连续溢出的退出条件。测试里有个很实用的断言，恢复后模型拿到了上次搜索的结果，而同一次搜索的工具记录仍然只有一份。</p>
+<p>我现在看 Agent 的上下文管理，最关心的是<strong>下一次模型请求里，还能不能找到用户的原始目标、当前有效的证据，以及已经做完和仍未做完的事</strong>。历史再长，也不能让一条撤回的旧消息比今天的确认更可信。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="title desc">
+  <title id="title">Pi Session 的会话分支与已提交节点</title>
+  <desc id="desc">假设没有预先压缩历史。A 轮成功后提交节点 A。B 轮从 A 出发，调用工具后被停止，执行记录可用于诊断，但不会进入下一轮的会话历史。C 轮从已提交的节点 A 继续，成功后提交节点 C。停止 B 轮不会撤销已经发生的外部操作。</desc>
+  <defs>
+    <marker id="success" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M0 0L18 9 0 18 4 9Z" fill="#007b68"/>
+    </marker>
+    <marker id="stopped" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M0 0L18 9 0 18 4 9Z" fill="#91602e"/>
+    </marker>
+  </defs>
+  <rect width="880" height="500" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d">
+    <text x="34" y="49" font-size="27" font-weight="600">Pi Session 的会话分支</text>
+    <text x="846" y="48" text-anchor="end" font-size="22" fill="#425a72">本例未预先压缩历史</text>
+    <g text-anchor="middle">
+      <rect x="32" y="82" width="240" height="128" rx="14" fill="#17324d"/>
+      <text x="152" y="136" font-size="30" font-weight="600" fill="#fff">A 轮成功</text>
+      <text x="152" y="178" font-size="25" fill="#e3eff8">提交节点 A</text>
+
+      <path d="M272 146H603" stroke="#007b68" stroke-width="5" marker-end="url(#success)"/>
+      <text x="440" y="125" font-size="26" font-weight="600" fill="#006652">从 A 继续</text>
+      <text x="440" y="184" font-size="24" fill="#006652">主路径 A → C</text>
+
+      <rect x="608" y="82" width="240" height="128" rx="14" fill="#dcf1ed" stroke="#79b8ad" stroke-width="2"/>
+      <text x="728" y="136" font-size="30" font-weight="600" fill="#006652">C 轮成功</text>
+      <text x="728" y="178" font-size="25" fill="#21584f">提交节点 C</text>
+
+      <path d="M152 210V306Q152 320 166 320H310" fill="none" stroke="#91602e" stroke-dasharray="10 8" stroke-width="4" marker-end="url(#stopped)"/>
+      <text x="230" y="298" font-size="24" fill="#805123">调用工具</text>
+
+      <rect x="315" y="247" width="533" height="146" rx="14" fill="#fff6e8" stroke="#d8b280" stroke-width="2"/>
+      <text x="581.5" y="292" font-size="29" font-weight="600" fill="#805123">B 轮停止，未提交</text>
+      <text x="581.5" y="334" font-size="24" fill="#694928">保留执行记录用于诊断</text>
+      <text x="581.5" y="369" font-size="24" fill="#694928">本轮内容不进入 C 轮的会话历史</text>
+
+      <path d="M32 425H848" fill="none" stroke="#c4d3df" stroke-width="2"/>
+      <text x="440" y="471" font-size="25" font-weight="600">停止 B 轮不会撤销已经发生的外部操作。</text>
+    </g>
+  </g>
+</svg>

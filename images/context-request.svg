@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="690" viewBox="0 0 880 690" role="img" aria-labelledby="title desc">
+  <title id="title">一次模型请求中的消息顺序</title>
+  <desc id="desc">从上往下依次是已提交的会话历史、群参考、应用 FAQ、当前用户消息、本轮已有的工具调用和结果。绿色的群参考和应用 FAQ 按需临时插入，参考块仅用于本次模型请求，不自动追加到会话。</desc>
+  <defs>
+    <marker id="down" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="16" refX="14" refY="8" orient="auto">
+      <path d="M0 0L15 8 0 16 3 8Z" fill="#627e97"/>
+    </marker>
+  </defs>
+  <rect width="880" height="690" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d">
+    <text x="34" y="49" font-size="29" font-weight="600">一次模型请求中的消息顺序</text>
+    <text x="846" y="48" text-anchor="end" font-size="24" fill="#425a72">messages</text>
+
+    <g fill="none" stroke="#627e97" stroke-width="3.5" marker-end="url(#down)">
+      <path d="M60 154V198"/>
+      <path d="M60 264V308"/>
+      <path d="M60 374V418"/>
+      <path d="M60 484V528"/>
+    </g>
+    <g fill="#17324d">
+      <circle cx="60" cy="122" r="27"/>
+      <circle cx="60" cy="452" r="27"/>
+      <circle cx="60" cy="562" r="27"/>
+    </g>
+    <g fill="#007b68">
+      <circle cx="60" cy="232" r="27"/>
+      <circle cx="60" cy="342" r="27"/>
+    </g>
+    <g text-anchor="middle" fill="#fff" font-size="27" font-weight="600">
+      <text x="60" y="131">1</text>
+      <text x="60" y="241">2</text>
+      <text x="60" y="351">3</text>
+      <text x="60" y="461">4</text>
+      <text x="60" y="571">5</text>
+    </g>
+
+    <rect x="112" y="80" width="736" height="84" rx="14" fill="#17324d"/>
+    <text x="146" y="133" font-size="30" font-weight="600" fill="#fff">已提交的会话历史</text>
+
+    <rect x="112" y="190" width="736" height="194" rx="14" fill="#dcf1ed" stroke="#79b8ad" stroke-width="2"/>
+    <path d="M146 287H628M660 213V361" stroke="#79b8ad" stroke-width="2"/>
+    <g fill="#006652" font-size="30" font-weight="600">
+      <text x="146" y="245">群参考</text>
+      <text x="146" y="344">应用 FAQ</text>
+    </g>
+    <g fill="#21584f" font-size="26">
+      <text x="342" y="244">group_reference</text>
+      <text x="342" y="343">application_faq</text>
+    </g>
+    <g text-anchor="middle" fill="#006652" font-size="28" font-weight="600">
+      <text x="754" y="275">按需</text>
+      <text x="754" y="315">临时插入</text>
+    </g>
+
+    <g fill="#fff" stroke="#c4d3df" stroke-width="2">
+      <rect x="112" y="410" width="736" height="84" rx="14"/>
+      <rect x="112" y="520" width="736" height="84" rx="14"/>
+    </g>
+    <g font-size="30" font-weight="600">
+      <text x="146" y="463">当前用户消息</text>
+      <text x="146" y="573">本轮已有的工具调用和结果</text>
+    </g>
+    <path d="M32 629H848" fill="none" stroke="#c4d3df" stroke-width="2"/>
+    <text x="440" y="670" text-anchor="middle" font-size="26" font-weight="600">参考块仅用于本次模型请求，不自动追加到会话。</text>
+  </g>
+</svg>
