@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AI Agent 的 RAG 召回实践 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>AI Agent 的 RAG 召回实践</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/27
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00bcd4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>我在本地给 <code>1token-claw</code> 准备了 20 条能命中“统一账户结算”的群消息。第一次检索返回了 5 条原文。我没改问题，没动 TopK，只把每条知识的正文从 40 个字符加长到 280 个字符。再查一次，原文一条都没了。</p>
+<p>这时模型还没开始回答。原文在 Gateway 准备返回结果时就已经被裁掉了。</p>
+<p><a href="/2026/12/27/AI-Agent-Memory-Engineering/">上一篇记忆工程</a>写了群里的讨论怎样变成一条有来源的长期记忆。这次接着看它从知识库到模型输入的这段路。项目里常见的 <strong>20、5、3</strong> 分别限制群知识、消息原文和应用 FAQ。理解这几个数字的作用，要看每一步拿到了什么，又舍弃了什么。</p>
+<span id="more"></span>
+
+<style>
+.article h1, .article .content h2, .article .content h3 { word-break: normal; scroll-margin-top: 68px; }
+.article .content > h2 { margin-top: 1.6em; }
+.article .content > p > img { max-width: 100%; height: auto; }
+.article .content > table { display: block; overflow-x: auto; line-height: 1.7; }
+.article .content > table td:first-child { white-space: nowrap; }
+.article .content :is(p, li, td) code { overflow-wrap: anywhere; }
+.article .content pre > code { display: block; overflow: auto; white-space: pre; line-height: 1.7; padding: 1em; }
+@media (max-width: 650px) {
+  .article h1 { font-size: clamp(20px, 6.5vw, 30px); text-wrap: balance; }
+  .article .content > table tr :is(td, th) { padding: 8px 10px; }
+  .article .content > table td:first-child { white-space: normal; }
+  .article .content > table td { min-width: 6.5em; }
+  .article .content > table:has(th:nth-child(4)) { display: table; width: 100%; font-size: 14px; table-layout: auto; }
+  .article .content > table:has(th:nth-child(4)) tr :is(th, td) { min-width: 0; padding: 7px 3px; white-space: nowrap; text-align: center; }
+}
+</style>
+
+<h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><ul>
+<li><a href="#%E4%B8%80%E3%80%81%E4%BB%8E%E4%B8%80%E6%AC%A1%E7%BE%A4%E8%81%8A%E8%BF%BD%E9%97%AE%E7%9C%8B-RAG">一、从一次群聊追问看 RAG</a></li>
+<li><a href="#%E4%BA%8C%E3%80%81%E6%8A%8A%E9%97%AE%E9%A2%98%E6%8B%86%E6%88%90%E5%8F%AF%E5%8C%B9%E9%85%8D%E7%9A%84%E5%85%B3%E9%94%AE%E8%AF%8D">二、把问题拆成可匹配的关键词</a></li>
+<li><a href="#%E4%B8%89%E3%80%81%E7%BE%A4%E7%94%BB%E5%83%8F%E5%92%8C%E4%B8%BB%E9%A2%98%E8%AE%B0%E5%BF%86%E6%80%8E%E6%A0%B7%E5%88%86%E9%85%8D-20-%E4%B8%AA%E4%BD%8D%E7%BD%AE">三、群画像和主题记忆怎样分配 20 个位置</a></li>
+<li><a href="#%E5%9B%9B%E3%80%81%E4%BB%8E%E7%9F%A5%E8%AF%86%E6%9D%A1%E7%9B%AE%E8%BF%BD%E5%88%B0-5-%E6%9D%A1%E5%8E%9F%E6%96%87">四、从知识条目追到 5 条原文</a></li>
+<li><a href="#%E4%BA%94%E3%80%81%E5%BA%94%E7%94%A8-FAQ-%E5%8D%95%E7%8B%AC%E5%8F%96%E5%89%8D-3-%E6%9D%A1">五、应用 FAQ 单独取前 3 条</a></li>
+<li><a href="#%E5%85%AD%E3%80%81%E5%AD%97%E8%8A%82%E4%B8%8A%E9%99%90%E5%92%8C-Token-%E9%A2%84%E7%AE%97%E7%9A%84%E4%B8%A4%E6%AC%A1%E8%A3%81%E5%89%AA">六、字节上限和 Token 预算的两次裁剪</a></li>
+<li><a href="#%E4%B8%83%E3%80%81%E5%A4%8D%E7%8E%B0%E5%8E%9F%E6%96%87%E4%BB%8E-5-%E6%9D%A1%E9%99%8D%E5%88%B0-0-%E6%9D%A1">七、复现原文从 5 条降到 0 条</a></li>
+<li><a href="#%E5%85%AB%E3%80%81%E8%AF%BB%E6%87%82%E4%B8%80%E7%BB%84-15-%E9%A2%98%E7%9A%84%E7%A6%BB%E7%BA%BF%E8%AF%84%E6%B5%8B">八、读懂一组 15 题的离线评测</a></li>
+<li><a href="#%E4%B9%9D%E3%80%81%E5%AE%9A%E4%BD%8D%E6%BC%8F%E5%8F%AC%E5%9B%9E%EF%BC%8C%E5%86%8D%E5%86%B3%E5%AE%9A%E6%80%8E%E6%A0%B7%E8%B0%83-TopK">九、定位漏召回，再决定怎样调 TopK</a></li>
+</ul>
+<h2 id="一、从一次群聊追问看-RAG"><a href="#一、从一次群聊追问看-RAG" class="headerlink" title="一、从一次群聊追问看 RAG"></a>一、从一次群聊追问看 RAG</h2><p>沿用上一篇虚构的结算规则。群里先确认过每天 UTC 00:00 结算，后来又有一条明确的更正消息，把时间调整到 UTC 02:00。新同事在另一个话题里 @ 机器人。</p>
+<blockquote>
+<p>统一账户每天几点结算？把改时间的那条原话也贴一下。</p>
+</blockquote>
+<p>如果 Agent 只回答“UTC 02:00”，时间答对了，任务只完成了一半。想把原话贴出来，它需要找到那条更正消息，还得确认消息仍然可读。</p>
+<p><strong>RAG（Retrieval-Augmented Generation，检索增强生成）</strong> 的做法是先从外部资料中取出与问题有关的内容，再把这些内容交给模型生成回答。检索时，系统先找出可能有用的候选，这一步叫召回。候选经过排序和筛选后，通常只取靠前的 K 条，习惯上称为 TopK。</p>
+<p>在 <code>1token-claw</code> 里，同一个问题可以经过好几次检索。第一次模型调用前，系统用当前问题匹配群知识。在适用的交互任务中，还会查已发布的应用 FAQ。模型读完发现缺少原话，可以再调用工具检索本群证据，下一次模型请求才能看到查到的内容。</p>
+<p><img src="/images/rag-retrieval.svg" alt="第一次模型请求使用自动召回的群知识和可用 FAQ，需要核实原话时再检索本群消息，结果进入下一次模型请求"></p>
+<p>先把各处的上限放在一起。下文主要讨论普通群聊任务，代码片段省略了存储、错误处理和部分校验，只保留与检索有关的判断。</p>
+<table>
+<thead>
+<tr>
+<th>取回的内容</th>
+<th>条数上限</th>
+<th>什么时候取</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>群画像和主题记忆</td>
+<td>合计 20 条</td>
+<td>默认按任务问题选择，主动检索时按新查询重新选择</td>
+</tr>
+<tr>
+<td>群消息原文</td>
+<td>关键词最多 5 条</td>
+<td>模型主动请求检索时</td>
+</tr>
+<tr>
+<td>指定消息 ID 的原文</td>
+<td>精确命中 1 条</td>
+<td>已知来源 ID，需要核对原话时</td>
+</tr>
+<tr>
+<td>应用 FAQ</td>
+<td>最多 3 条</td>
+<td>符合条件的请求，按原始问题查已发布内容</td>
+</tr>
+</tbody></table>
+<p>表里两种查原文的方式是同一次检索的两条分支。按 ID 命中了，就直接使用那条消息。群知识和消息原文最后共用同一份空间。把表里的数字加起来，算不出模型到底会看到几条。</p>
+<h3 id="先确定能查哪个群"><a href="#先确定能查哪个群" class="headerlink" title="先确定能查哪个群"></a>先确定能查哪个群</h3><p>Gateway 在任务开始时用 <code>PinTask</code> 将执行 ID 绑定到应用、租户、群、原始问题和知识快照。即便同事在提问里写了另一个群的名字，检索工具能传给服务的也只有查询词。查哪个群由宿主根据执行身份确定。</p>
+<p>读取快照时还会复核来源。已经失效或被替代的条目会被过滤，已知撤回、修改、话题不可见等情况也会影响可用证据。先把检索范围限定好，相关性分数才有意义。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="二、把问题拆成可匹配的关键词"><a href="#二、把问题拆成可匹配的关键词" class="headerlink" title="二、把问题拆成可匹配的关键词"></a>二、把问题拆成可匹配的关键词</h2><p>项目目前用的是关键词检索。群消息正文加密保存，查原文时在允许的范围内读取并匹配。群记忆这条路径没有调用 Embedding 模型，也没有单独的向量索引或模型重排服务。</p>
+<p>当初的设计考虑是先用文本匹配解决常见的业务查询，保留按消息 ID 追溯来源的能力。如果中文检索效果不够，再评估向量检索。这个选择对“统一账户”“结算时间”一类在群里反复出现的业务用语很实用。先看一次匹配过程。</p>
+<h3 id="中文按相邻两个字切分"><a href="#中文按相邻两个字切分" class="headerlink" title="中文按相邻两个字切分"></a>中文按相邻两个字切分</h3><p><code>internal/grouphistory/context.go</code> 里的 <code>searchTerms</code> 先转小写，再按非字母、非数字的字符切分。连续中文按相邻两个字取片段，也就是 Bigram。纯英文或数字片段作为一个词保留。中英文连写的片段里只要含有汉字，当前代码也会对整段按相邻字符切分。</p>
+<pre><code class="text">统一账户结算     →  统一  一账  账户  户结  结算
+统一账户 结算    →  统一  一账  账户  结算
+UTC 结算        →  utc  结算
+</code></pre>
+<p>只加一个空格，“户结”这个跨词片段就消失了。查询词怎么写，已经在影响排序。</p>
+<h3 id="相关性分数从哪里来"><a href="#相关性分数从哪里来" class="headerlink" title="相关性分数从哪里来"></a>相关性分数从哪里来</h3><p>将 <code>relevance</code> 简化后，核心就是逐个检查子串。</p>
+<pre><code class="go">func score(text string, terms []string) int &#123;
+    text = strings.ToLower(text)
+    hits := 0
+    for _, term := range terms &#123;
+        if strings.Contains(text, term) &#123;
+            hits++
+        &#125;
+    &#125;
+    return hits
+&#125;
+</code></pre>
+<p>拿“统一账户结算”切出来的五个片段，只对下面几段正文打分。</p>
+<table>
+<thead>
+<tr>
+<th>候选正文</th>
+<th>得分</th>
+<th>命中情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统一账户结算改为 UTC 02:00</td>
+<td>5</td>
+<td>五个片段全部命中</td>
+</tr>
+<tr>
+<td>统一账户每天在 UTC 02:00 结算</td>
+<td>4</td>
+<td>缺了“户结”</td>
+</tr>
+<tr>
+<td>统一账户支持多种币种</td>
+<td>3</td>
+<td>命中“统一”“一账”“账户”</td>
+</tr>
+<tr>
+<td>今天的结算任务已完成</td>
+<td>1</td>
+<td>只命中“结算”</td>
+</tr>
+<tr>
+<td>测试环境正在升级</td>
+<td>0</td>
+<td>没有命中</td>
+</tr>
+</tbody></table>
+<p>同一个查询片段在正文里出现十次，这一项仍然只加一分。反过来，查询中重复的片段会被逐个计分。这里没有根据词的稀有程度加权，“统一账户”碰巧能贡献三分，而决定用户意图的“结算”只占一分。</p>
+<p>这会带来一个实际问题。某条消息只说了“统一账户支持多种币种”，在这个例子中，它的正文分数就高过了包含“结算”的另一条消息。只看匹配分数，无法确定一段话能否回答问题。</p>
+<h3 id="候选筛选与排序用到的字段略有不同"><a href="#候选筛选与排序用到的字段略有不同" class="headerlink" title="候选筛选与排序用到的字段略有不同"></a>候选筛选与排序用到的字段略有不同</h3><p>对于主题记忆，Gateway 先用 <code>Topic + Key + Text</code> 判断是否至少命中一个片段。群画像可以直接进入候选。随后在同类条目中，<strong>排序时使用的是主题和正文</strong>，再依次比较有效状态和证据来源时间。</p>
+<pre><code class="go">func ahead(a, b Item, terms []string) bool &#123;
+    x := score(a.Topic+&quot; &quot;+a.Text, terms)
+    y := score(b.Topic+&quot; &quot;+b.Text, terms)
+    if x != y &#123;
+        return x &gt; y
+    &#125;
+    if (a.Status == &quot;valid&quot;) != (b.Status == &quot;valid&quot;) &#123;
+        return a.Status == &quot;valid&quot;
+    &#125;
+    return a.SourceMS &gt; b.SourceMS
+&#125;
+</code></pre>
+<p>因此，一条只靠内部键 <code>account.settlement_time</code> 匹配到 <code>settlement</code> 的中文记忆可以入选，排序时却可能只有零分。同样，正文得 4 分的那条规则，如果主题正好叫“统一账户结算”，排序时就能拿到 5 分。</p>
+<p>状态也有讲究。相关性 5 分的冲突条目可能排在 4 分的有效条目前面。系统允许模型看到不同说法，再要求它明确说明冲突并核实。最后用来打破平局的时间是证据来源时间。今天重写了一次上月的摘要，并不会让上月的决定变成今天的新消息。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="三、群画像和主题记忆怎样分配-20-个位置"><a href="#三、群画像和主题记忆怎样分配-20-个位置" class="headerlink" title="三、群画像和主题记忆怎样分配 20 个位置"></a>三、群画像和主题记忆怎样分配 20 个位置</h2><p>如果直接把群画像排在最前面再截取 20 条，会出现一个很尴尬的结果。群介绍写得越详细，模型反而越难看到用户问的那条结算规则。</p>
+<p>项目在 <code>internal/grouphistory/documents.go</code> 里专门写了 <code>balancePortrait</code>。我把它和后面的截断合在一起，用一段 Go 代码说明。</p>
+<pre><code class="go">func pickKnowledge(profiles, memories []Item) []Item &#123;
+    profiles = roundRobinBySection(profiles)
+    head := min(4, len(profiles))
+
+    ordered := append([]Item&#123;&#125;, profiles[:head]...)
+    ordered = append(ordered, memories...)
+    ordered = append(ordered, profiles[head:]...)
+
+    return ordered[:min(20, len(ordered))]
+&#125;
+</code></pre>
+<p>画像会按业务背景、产品与领域知识、对象与关联、角色与协作四个章节轮流取。每轮从有内容的章节里各取一条，直到取完。然后把排在前面的最多 4 条画像放在开头，接上已经排序的相关主题记忆，有剩余空间再补其他画像。</p>
+<p>这里有两个容易看错的数字。某个章节没有内容时，其他章节可以补上，前 4 条里可能有两条来自同一章节。如果没有可用画像，主题记忆也可以拿满 20 个位置。</p>
+<h3 id="用三组数据跑一次实际选择逻辑"><a href="#用三组数据跑一次实际选择逻辑" class="headerlink" title="用三组数据跑一次实际选择逻辑"></a>用三组数据跑一次实际选择逻辑</h3><p>我在本地构造了三组不同数量的候选，让它们经过项目实际的 <code>PublishKnowledge</code>、<code>PinTask</code> 和 <code>TaskContext</code>。这里把正文写得很短，确保能先看清条数限制的作用。三个测试都使用相同的查询“统一账户结算”。</p>
+<table>
+<thead>
+<tr>
+<th>可用画像</th>
+<th>相关记忆</th>
+<th>返回画像</th>
+<th>返回记忆</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td>24</td>
+<td>4</td>
+<td>16</td>
+</tr>
+<tr>
+<td>0</td>
+<td>22</td>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr>
+<td>21</td>
+<td>2</td>
+<td>18</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><img src="/images/rag-allocation.svg" alt="群知识的 20 个位置。第一组为 4 条画像和 16 条记忆，第二组全是记忆，第三组先放 4 条画像和 2 条记忆，再补 14 条画像"></p>
+<p>第三组最能说明问题。虽然有 21 条画像，用户问到的两条主题记忆都进来了。剩下的位置还可以放 14 条额外画像。这里的 4 代表优先安排的数量，最终返回的画像完全可以超过 4 条。</p>
+<p>条目数量相同也不意味着模型读到的信息量相同。第七节会在保持候选条数不变的情况下，单独改变每条知识的长度。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="四、从知识条目追到-5-条原文"><a href="#四、从知识条目追到-5-条原文" class="headerlink" title="四、从知识条目追到 5 条原文"></a>四、从知识条目追到 5 条原文</h2><p>第一次读取群知识时，<code>TaskContext</code> 会用任务保存的问题匹配记忆。新版知识条目可以带有来源消息 ID，原文引用和内部校验信息会被省去。模型知道“UTC 02:00”这个结论，却还没有拿到能直接引用的那句话。</p>
+<p>假设知识条目给出的消息 ID 是 <code>m2</code>。模型可以通过 <code>search_group_evidence</code> 发起查询。</p>
+<pre><code class="json">&#123;
+  &quot;name&quot;: &quot;search_group_evidence&quot;,
+  &quot;arguments&quot;: &#123;
+    &quot;query&quot;: &quot;m2&quot;
+  &#125;
+&#125;
+</code></pre>
+<p>工具的返回值先告诉模型“已经登记了检索请求”。等下一次构建模型输入，<code>services/pi-agent/src/group-context.ts</code> 才会从 Gateway 读取通过复核的资料，放进 <code>group_reference</code>。一次只能登记一个待处理的查询，读过结果后可以再换关键词。</p>
+<h3 id="先尝试准确定位消息"><a href="#先尝试准确定位消息" class="headerlink" title="先尝试准确定位消息"></a>先尝试准确定位消息</h3><p>Gateway 收到非空查询后，会尝试把它当成消息 ID。在当前任务绑定的群里找到可用消息，原文部分就只取这一条。完整正文已经到期时，还有机会取回当前快照的有效长期知识保留的引用片段。片段会带上标记，回答时要说明自己只能核对到节选。</p>
+<p>有个很实用的回归测试叫 <code>TestTaskContextExactCitationBypassesKeywordScanLimit</code>。它在一条较早的决定后面加入了 5,001 条新消息，然后按旧消息的 ID 查询。旧消息仍能找到。对长期知识来说，如果已经有来源 ID，就可以少走一次大范围的关键词搜索。</p>
+<h3 id="找不到指定消息时，用关键词扫描"><a href="#找不到指定消息时，用关键词扫描" class="headerlink" title="找不到指定消息时，用关键词扫描"></a>找不到指定消息时，用关键词扫描</h3><p>如果缺少可用的来源 ID，可以直接传“统一账户 结算 更正”这样的关键词。精确查找没有命中时，代码就会走这条路径。</p>
+<ol>
+<li>在当前群的 90 天原文保留范围内，按时间从新到旧取最多 5,001 个未删除的消息 ID。</li>
+<li>多取的那一个用来判断是否有截断，实际最多检查前 5,000 条。不可读的话题、不可用的来源以及不符合条件的消息会被跳过。</li>
+<li>使用前面的关键词命中分数比较正文，跳过零分项。每次加入一个匹配项就稳定排序，只留下分数最高的 5 条。分数相同时，先扫描到的较新消息排在前面。</li>
+<li>对入选的原文再截取片段。超过 1,000 个字符时，尽量围绕命中的词保留一段，避免只返回开头的寒暄。</li>
+</ol>
+<p>这里有两个分别影响结果的限制。<strong>5,000 决定有多少条消息能参加比较，5 决定比较以后能留下多少条。</strong> 如果证据在这个扫描范围之外，把返回数量从 5 改到 10，也找不回那条消息。</p>
+<p>原文长度还会影响后面的预算。假设每条证据占 500 个 Token，取 5 条就已经需要 2,500 个 Token，连群画像和主题记忆都还没算进去。实际长度随正文和模型而变，但这个算例已经能说明，返回更多原文会和其他内容争用空间。</p>
+<h3 id="主动检索还会改变这轮的知识匹配"><a href="#主动检索还会改变这轮的知识匹配" class="headerlink" title="主动检索还会改变这轮的知识匹配"></a>主动检索还会改变这轮的知识匹配</h3><p>我第一次读这段代码时，以为主动查询会保留第一次选出的全部知识，再往后追加几条新消息。实际逻辑有一个很小的分支。</p>
+<pre><code class="go">func selectQuery(original, requested string) (string, bool) &#123;
+    if strings.TrimSpace(requested) == &quot;&quot; &#123;
+        return original, false
+    &#125;
+    return requested, true
+&#125;
+</code></pre>
+<p>第一个返回值决定这一轮用什么词匹配主题记忆，第二个返回值决定要不要额外查原文。显式传入 <code>m2</code> 后，原来的“统一账户结算”就不再是这次筛选知识的查询词了。</p>
+<p>在前面第一组模拟数据里，默认读取返回了 4 条画像、16 条记忆，没有原文。显式传入同样的业务关键词后，结果多了 5 条原文。接着传入模拟消息 ID <code>m0</code>，没有主题条目匹配这个 ID，返回结果变成 <strong>8 条画像、0 条主题记忆和 1 条原文</strong>。知识版本始终没变。</p>
+<p>如果模型上一轮读到过结论，这一轮却只拿到了原话，先看看这轮的实际查询词。把两次响应当作列表拼接来理解，很容易误判数据丢失。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="五、应用-FAQ-单独取前-3-条"><a href="#五、应用-FAQ-单独取前-3-条" class="headerlink" title="五、应用 FAQ 单独取前 3 条"></a>五、应用 FAQ 单独取前 3 条</h2><p>群里的结算规定和应用的通用配置说明，有时会出现在同一个问题里。</p>
+<blockquote>
+<p>统一账户现在几点结算？我在哪个页面能看到结算时区？</p>
+</blockquote>
+<p>前半句需要核对本群约定。后半句如果有管理员发布的使用说明，就可以从应用 FAQ 里拿到参考。即使通用说明里有一个默认时间，也不能拿它覆盖群里的明确更正。</p>
+<p>普通交互任务满足接入条件时，Pi 取出当前用户问题查询 FAQ。定时任务、仅回答模式等会跳过这一步。同一次执行中会复用第一次 FAQ 查询的结果，后面调用群证据工具传入的 <code>m2</code> 不会变成 FAQ 的检索词。</p>
+<h3 id="相似问法与技术名词"><a href="#相似问法与技术名词" class="headerlink" title="相似问法与技术名词"></a>相似问法与技术名词</h3><p><code>internal/applicationfaq/reference.go</code> 会在已发布的条目中匹配问题。先做大小写、全角字符和部分标点的归一化，再按照以下顺序选择。</p>
+<ol>
+<li>优先取问题本身或已记录的问法变体精确匹配的条目。</li>
+<li>其余候选按命中的查询词数量排序。</li>
+<li>仍然相同时，优先使用历史提问频次较高的条目。</li>
+<li>最多取前 3 条，只返回问题和答案。</li>
+</ol>
+<p>项目里的 <code>TestTechnicalFAQsKeepDistinctReferences</code> 用了一个很好的例子。“怎样安装Ｃ＋＋？”和“如何安装 C#？”都出现了“安装”，但加号和井号决定了用户到底要装什么。FAQ 在归一化时会保留这些有区分度的符号，匹配时还会检查带符号的技术名词。这个用例里，每个问题都只命中了自己对应的答案。</p>
+<h3 id="三条结果也要看剩余空间"><a href="#三条结果也要看剩余空间" class="headerlink" title="三条结果也要看剩余空间"></a>三条结果也要看剩余空间</h3><p><code>pi-execution.ts</code> 在组装模型输入时先处理群参考，再处理 FAQ。后者拿到的是已经包含群参考的消息列表，因此要重新计算剩余空间。FAQ 最多使用约 1,000 个 Token，先试着放下前三条，放不下就试前两条，再试第一条。</p>
+<p>假如只剩 600 个 Token，第一条完整问答就需要 700 个 Token，那么即使第二条只需要 100 个 Token，这段逻辑也会省略整个 FAQ。原因是它只逐步缩短排好序的列表，始终保留从第一条开始的连续部分。排查时要看最高排名答案的长度。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="六、字节上限和-Token-预算的两次裁剪"><a href="#六、字节上限和-Token-预算的两次裁剪" class="headerlink" title="六、字节上限和 Token 预算的两次裁剪"></a>六、字节上限和 Token 预算的两次裁剪</h2><p>即使知识和原文已经分别排进前 20 和前 5，距离模型真正读到它们还有两次检查。</p>
+<h3 id="第一次裁剪发生在-Gateway"><a href="#第一次裁剪发生在-Gateway" class="headerlink" title="第一次裁剪发生在 Gateway"></a>第一次裁剪发生在 Gateway</h3><p><code>internal/grouphistory/context.go</code> 将群参考序列化成 JSON。整份响应超过 24,000 字节，就先删掉排在末尾的一条原文，再重新计算长度。如果原文已经删光，响应依然过大，就从知识列表尾部开始删。发生截断时会把 <code>truncated</code> 设为真。</p>
+<pre><code class="go">func fitResponse(v View) View &#123;
+    for encodedBytes(v) &gt; 24000 &#123;
+        v.Truncated = true
+        switch &#123;
+        case len(v.Evidence) &gt; 0:
+            v.Evidence = v.Evidence[:len(v.Evidence)-1]
+        case len(v.Items) &gt; 0:
+            v.Items = v.Items[:len(v.Items)-1]
+        default:
+            return v
+        &#125;
+    &#125;
+    return v
+&#125;
+</code></pre>
+<p>进行这一步时，模型的上下文窗口有多大还没有参与计算。标题、引用 ID、版本和状态等元数据也都占用字节。单条原文最多 1,000 个字符，同样的字符数，编码后的字节数仍然可能相差很大。</p>
+<h3 id="第二次裁剪发生在-Pi"><a href="#第二次裁剪发生在-Pi" class="headerlink" title="第二次裁剪发生在 Pi"></a>第二次裁剪发生在 Pi</h3><p>Pi 收到这份响应后，先估算已有消息、系统提示词、工具定义和输出预留占用了多少空间，再决定还有多少能分给群参考。可以把群参考和 FAQ 两步的预算计算抽象成同一个函数。</p>
+<pre><code class="typescript">function allowance(window: number, used: number, cap: number) &#123;
+  return Math.min(cap, Math.max(0, window - used))
+&#125;
+
+const groupLimit = allowance(windowSize, usedBeforeGroup, 2000)
+const faqLimit = allowance(windowSize, usedAfterGroup, 1000)
+</code></pre>
+<p><code>usedAfterGroup</code> 要根据真正放进去的消息重新计算。例如组装之前剩余 2,400 个 Token，放入群参考实际用了 1,700 个 Token，FAQ 就只剩 700 个 Token 可用。群参考没有用满的空间还能留给后续内容。</p>
+<p>当整段 <code>group_reference</code> 超过预算时，Pi 先删原文，再尽量移除前 4 条以外的画像细节，接着从剩余知识末尾裁剪。连基础元数据都放不下时，直接省略这份参考。最终留下的内容会临时插入当前问题之前，详细的消息顺序见<a href="/2026/12/26/AI-Agent-Context-Management/#%E4%B8%89%E3%80%81%E5%9C%A8%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%89%8D%E8%A1%A5%E5%85%85%E7%BE%A4%E7%9F%A5%E8%AF%86%E5%92%8C-FAQ">上下文管理实践</a>。</p>
+<p>这套顺序保留了基本群背景，也有一个很具体的代价。用户点名要原话时，即使模型按准确的消息 ID 找到了原文，仍有可能在任一阶段被裁掉。模型只能引用真正进入本轮输入的片段。遇到这种情况，我宁可让它说“目前能查到规则摘要，还没核对到原话”。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="七、复现原文从-5-条降到-0-条"><a href="#七、复现原文从-5-条降到-0-条" class="headerlink" title="七、复现原文从 5 条降到 0 条"></a>七、复现原文从 5 条降到 0 条</h2><p>回到开头那个现象。为了单独观察 Gateway 的字节限制，我暂时把模型调用拿掉，直接在项目的 Go 测试环境中读取群参考响应。</p>
+<p>这个实验只测容量。准备 20 条模拟群消息，每条 450 个字符，都包含“统一账户结算”。每条消息对应一个独立键的主题条目，均为有效长期事实，保留相同长度的原文引用。群画像为空。固定主动查询词“统一账户结算”，每组只改变主题条目的正文长度，用重复字符补齐。</p>
+<p>每轮都调用实际的群历史存储、候选发布、快照绑定和检索代码。下面是简化的实验过程，模拟数据构造和错误处理省略了。</p>
+<pre><code class="go">for _, width := range []int&#123;40, 160, 200, 240, 280, 300, 400&#125; &#123;
+    store := prepareGroup(20, 450)
+    publishMemories(store, width)
+
+    view := queryGroup(store, &quot;统一账户结算&quot;)
+    fmt.Println(width, len(view.Items),
+        len(view.Evidence), encodedBytes(view))
+&#125;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>正文字符数</th>
+<th>知识条数</th>
+<th>原文条数</th>
+<th>响应字节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40</td>
+<td>20</td>
+<td>5</td>
+<td>15,812</td>
+</tr>
+<tr>
+<td>160</td>
+<td>20</td>
+<td>5</td>
+<td>23,012</td>
+</tr>
+<tr>
+<td>200</td>
+<td>20</td>
+<td>4</td>
+<td>23,912</td>
+</tr>
+<tr>
+<td>240</td>
+<td>20</td>
+<td>2</td>
+<td>23,312</td>
+</tr>
+<tr>
+<td>280</td>
+<td>20</td>
+<td>0</td>
+<td>22,699</td>
+</tr>
+<tr>
+<td>300</td>
+<td>20</td>
+<td>0</td>
+<td>23,899</td>
+</tr>
+<tr>
+<td>400</td>
+<td>16</td>
+<td>0</td>
+<td>23,979</td>
+</tr>
+</tbody></table>
+<p>看 160 到 200 这两行。每条知识多了 40 个中文填充字符，20 条一共多了 <code>40 × 20 × 3 = 2,400</code> 字节。上一行的 23,012 加上 2,400 就是 25,412，超过了 24,000 字节。Gateway 移除一条带元数据的原文，响应缩回到 23,912 字节。</p>
+<p>再看 240 到 280 这两行。知识正文更长了，响应总长度反而从 23,312 降到 22,699。中间发生的变化是最后两条原文也被移除了。直到每条 400 个字符时，连 20 条知识本身都放不下，最后只剩 16 条。</p>
+<p><strong>在这个实验里，有 5 条原文通过了关键词筛选和排名，交给 Pi 的响应却可以没有任何原文。</strong> 增大原文 TopK 无法消除这个字节限制。更值得试的改动是缩短知识正文，或者在用户明确要求引用时，先为指定来源保留一小段可核对的原文。</p>
+<p>这组字符数是本次模拟输入的观测值。换一批中英文比例、字段长度或引用数量不同的内容，发生裁剪的位置就会变。这里也还没有经过 Pi 的 Token 预算检查，不能据此推算线上每次模型请求的条数。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="八、读懂一组-15-题的离线评测"><a href="#八、读懂一组-15-题的离线评测" class="headerlink" title="八、读懂一组 15 题的离线评测"></a>八、读懂一组 15 题的离线评测</h2><p>弄清楚怎样选择 20 条知识以后，还有一个更重要的问题。给模型补上群知识，最终回答有多大变化？</p>
+<p>项目早期做过一次单群离线对照。我翻了当时的实验记录，选题时先根据可用的历史证据确定了 15 个问题、预期答案和来源，再用同一个模型在两种条件下交替回答相同的问题。两边都从新话题开始，不携带近期会话，也不调用工具。区别在于其中一组按当时默认的首轮逻辑加载群背景，参考预算为估算的 2,000 个 Token。</p>
+<table>
+<thead>
+<tr>
+<th>观测项</th>
+<th>无群背景</th>
+<th>带群背景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完整符合预期</td>
+<td>5 &#x2F; 15</td>
+<td>14 &#x2F; 15</td>
+</tr>
+<tr>
+<td>平均可用性评分，满分 2</td>
+<td>0.80</td>
+<td>1.93</td>
+</tr>
+<tr>
+<td>单次模型调用耗时中位数</td>
+<td>6.998 秒</td>
+<td>6.659 秒</td>
+</tr>
+<tr>
+<td>平均总 Token，含缓存读取</td>
+<td>4,467.4</td>
+<td>7,491.1</td>
+</tr>
+</tbody></table>
+<p>这 15 道题里，多了 9 道回答完整符合预期。每题平均总用量也增加了约 3,024 个 Token。这里“总用量”和“群参考上限”的口径不同。前者来自整次模型调用，包含缓存读取等用量，后者只针对本地估算的群参考块。用两组总用量相减，不能反推出模型收到的参考正文长度。</p>
+<p>我会给这份结果加上三个限定。</p>
+<ul>
+<li>题目来自一个群，由代理根据历史证据选取，再由独立代理评分。样本量和选题方式都会影响结果，仍缺少更广泛的业务验证。</li>
+<li>当时没有让模型主动搜索证据，所以这份结果评价的是默认背景对首轮回答的帮助。原文查 3 条还是 5 条更好，需要另外设计实验。</li>
+<li>实验没有对比不同的 K 值，也没有逐题统计标准证据的命中情况。14 &#x2F; 15 描述最终回答，无法从中得到 Recall@20，更无法证明 20 是最优值。缓存和模型响应波动也让这点耗时差不足以支持线上提速的结论。</li>
+</ul>
+<h3 id="20、5、3-各自承担的取舍"><a href="#20、5、3-各自承担的取舍" class="headerlink" title="20、5、3 各自承担的取舍"></a>20、5、3 各自承担的取舍</h3><p>从代码和测试能确定的是，群知识需要兼顾背景覆盖和具体问题，画像要给相关事实腾出位置。原文主要用来核对依据，单条可能很长，返回数量和扫描范围都需要约束。应用 FAQ 只在适用时补充少量通用答案，使用本轮仍然可用的空间。</p>
+<p>这些目标解释了为什么要分开设置上限。至于上限精确取 20、5、3，我会把它们视为当前实现的工程参数。要解释为什么 20 比 15 更合适，得拿着同一批问题、同一份知识快照去比较。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="九、定位漏召回，再决定怎样调-TopK"><a href="#九、定位漏召回，再决定怎样调-TopK" class="headerlink" title="九、定位漏召回，再决定怎样调 TopK"></a>九、定位漏召回，再决定怎样调 TopK</h2><p>现在回到同事的要求。他想知道结算时间，还要当时的更正原话。如果回答里只有“UTC 02:00”，我会先用已知消息 ID <code>m2</code> 做一次追踪。</p>
+<table>
+<thead>
+<tr>
+<th>观察到的现象</th>
+<th>优先检查什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按 ID 能找到，关键词没命中</td>
+<td>证据是否落在最近 5,000 条之外，查询词是否和原话有交集</td>
+</tr>
+<tr>
+<td>匹配到了，排在原文第 6 位</td>
+<td>同分消息的先后顺序、关键词的区分度、原文 TopK</td>
+</tr>
+<tr>
+<td>排进了前 5，Gateway 响应里没有</td>
+<td>序列化后的字节数，原文是否在第一次裁剪中移除</td>
+</tr>
+<tr>
+<td>Gateway 返回了，模型输入里没有</td>
+<td>群参考的 Token 预算、历史消息占用和输出预留</td>
+</tr>
+<tr>
+<td>模型看到了正确原文，仍然回答旧时间</td>
+<td>旧会话里的回答、冲突标记，以及<a href="/2026/12/26/AI-Agent-Prompt-Engineering/#%E4%B8%89%E3%80%81%E7%94%A8%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99%E5%92%8C%E7%A4%BA%E4%BE%8B%E9%80%89%E6%8B%A9%E8%AF%81%E6%8D%AE">提示词里的证据使用规则</a></td>
+</tr>
+</tbody></table>
+<p>这些现象对应的改动完全不同。排第 6 位的消息值得试一下更大的 K。原文已经进了模型请求却被误读，继续多塞几条相似消息，未必能解决问题。调试时可以只记录模拟证据 ID、排名、各阶段数量和裁剪原因，复现问题不需要在日志里复制真实群聊正文。</p>
+<h3 id="给同一道题算两次召回率"><a href="#给同一道题算两次召回率" class="headerlink" title="给同一道题算两次召回率"></a>给同一道题算两次召回率</h3><p>假设一道离线题要求同时引用原决定和更正消息，标准证据集合是 <code>&#123;m1, m2&#125;</code>。两条消息在测试时都可读。前五条结果里命中了 <code>m1</code> 和 <code>m2</code>，但裁剪后只剩 <code>m1</code> 进入模型输入。</p>
+<pre><code class="text">标准证据        &#123;m1, m2&#125;
+检索前五条      &#123;m1, m3, m4, m2, m5&#125;
+裁剪后原文      &#123;m1, m3&#125;
+
+Recall@5       2 / 2 = 100%
+Precision@5    2 / 5 = 40%
+进入模型输入的标准证据占比    1 / 2 = 50%
+</code></pre>
+<p>最后一行是我建议额外统计的指标。它能把“检索时就没找到”和“找到了但中途删掉了”区分开。再结合 MRR 看第一条相关结果排得多靠前，用 NDCG@K 观察更关键的证据有没有排在前面。对于规则更正这类问题，还要单独检查最新有效的决定是否真正进入了模型输入。</p>
+<h3 id="下一轮实验怎么做"><a href="#下一轮实验怎么做" class="headerlink" title="下一轮实验怎么做"></a>下一轮实验怎么做</h3><p>我会先固定知识快照、权限范围、模型、提示词和预算，把题目分成几类。精确业务名、同义改写、需要引用原话、存在旧结论和新更正、资料不足需要保留判断，都要覆盖。每道题提前标明可用的知识 ID、消息 ID 和预期结论。</p>
+<p>第一轮只改变一个上限。例如固定原文和 FAQ 的设置，分别测群知识 K 为 3、5、10、20、30 时的结果。选定一组后再改变原文数量。每次都记录裁剪前后的证据命中、最终回答的正确性、Token 用量和端到端 P95 延迟。这样才看得出多取十条知识，是否把用户最需要的那句原话挤掉了。</p>
+<p>如果发现“日终结算”能搜到，“几点轧账”却经常搜不到，再试混合检索。下面是一组供对照的起始参数，属于后续实验设想，当前项目尚未接入这条向量检索和重排流程。</p>
+<pre><code class="text">关键词检索取前 20 条      向量检索取前 20 条
+          ↘                 ↙
+       按 ID 去重，用 RRF 合并两路排名
+                 ↓
+           保留最多 30 条
+                 ↓
+       用重排模型选出 5 到 8 条
+                 ↓
+       复核来源，再按本轮预算裁剪
+</code></pre>
+<p>RRF（Reciprocal Rank Fusion）依据候选在各路结果中的名次合并排名，可以避免直接把关键词命中数和向量相似度相加。两路都要从当前任务有权访问的资料里检索，最终使用前仍要检查撤回和变更。想比较检索算法本身，就让两组使用同样的输出条数和预算，再单独调整重排数量或群参考预算。</p>
+<p>如果只带走一个排查习惯，我会选这个。<strong>沿着同一个证据 ID，追到它最后一次出现的位置。</strong> 一条明确的更正消息可能没进扫描范围，可能排在第六，也可能排进了前五，却在模型调用前被裁掉。知道它在哪里消失，才知道该改查询词、调 TopK，还是把空间留给原话。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

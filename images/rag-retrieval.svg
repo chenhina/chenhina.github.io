@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="906" viewBox="0 0 880 906" role="img" aria-labelledby="title desc">
+  <title id="title">核对一条更正消息时的两次模型请求</title>
+  <desc id="desc">第一次用用户问题匹配群知识，并在适用时加入已发布的 FAQ。模型找到规则，要求回查原话。第二次按新查询重新选择群知识并附上可用证据，受响应字节和上下文预算限制，只有实际看到原文时才能引用。</desc>
+  <defs>
+    <marker id="down" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="17" refY="9" orient="auto"><path d="M0 0L18 9 0 18 4 9Z" fill="#55758b"/></marker>
+  </defs>
+  <rect width="880" height="906" rx="19" fill="#f4f7fa"/>
+  <g fill="#17324d" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="54" font-size="32" font-weight="600">从找到规则到核对原话</text>
+    <g text-anchor="middle">
+      <rect x="32" y="86" width="816" height="76" rx="13" fill="#17324d"/>
+      <text x="440" y="134" font-size="29" fill="white" font-weight="600">统一账户几点结算？也请贴出更正原话。</text>
+      <g fill="none" stroke="#55758b" stroke-width="4" marker-end="url(#down)">
+        <path d="M440 164V208"/>
+        <path d="M440 402V447"/>
+        <path d="M440 548V592"/>
+        <path d="M440 785V824"/>
+      </g>
+      <rect x="32" y="215" width="816" height="186" rx="14" fill="white" stroke="#b9cfdd" stroke-width="2"/>
+      <text x="440" y="262" font-size="30" font-weight="600">第一次请求 · 按用户问题自动召回</text>
+      <path d="M56 286H824M440 304V380" fill="none" stroke="#bdd1de" stroke-width="2"/>
+      <g font-size="28">
+        <text x="235" y="330" font-weight="600">群知识最多 20 条</text>
+        <text x="235" y="372" fill="#405c72">画像和相关主题记忆</text>
+        <text x="645" y="330" font-weight="600">应用 FAQ 最多 3 条</text>
+        <text x="645" y="372" fill="#405c72">按剩余预算补充</text>
+      </g>
+      <rect x="94" y="454" width="692" height="93" rx="13" fill="#fff5e7" stroke="#d8b280" stroke-width="2"/>
+      <text x="440" y="493" font-size="28" font-weight="600" fill="#814612">有结论，缺原话。模型请求查证据。</text>
+      <text x="440" y="529" font-size="26" fill="#70411c" font-family="Menlo, monospace">search_group_evidence</text>
+      <rect x="32" y="599" width="816" height="184" rx="14" fill="#dcf1ed" stroke="#79b8ad" stroke-width="2"/>
+      <text x="440" y="645" font-size="30" fill="#006652" font-weight="600">第二次请求 · 按新查询重选群知识并查原文</text>
+      <path d="M56 669H824M440 687V758" fill="none" stroke="#83baaf" stroke-width="2"/>
+      <g fill="#21584f" font-size="28">
+        <text x="235" y="711" font-weight="600">精确命中消息 ID</text>
+        <text x="235" y="753">直接取 1 条</text>
+        <text x="645" y="711" font-weight="600">按关键词搜索</text>
+        <text x="645" y="753">最多取 5 条</text>
+      </g>
+      <rect x="32" y="830" width="816" height="58" rx="12" fill="#006a5a"/>
+      <text x="440" y="868" fill="white" font-size="28" font-weight="600">经过字节和 Token 裁剪，按实际可见的内容回答</text>
+    </g>
+  </g>
+</svg>

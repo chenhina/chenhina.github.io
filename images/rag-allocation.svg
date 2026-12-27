@@ -1,0 +1,130 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="880" height="732" viewBox="0 0 880 732" role="img" aria-labelledby="title desc">
+  <title id="title">群画像与主题记忆怎样分配 20 个候选位置</title>
+  <desc id="desc">每格代表一条群知识。先选最多四条画像，接着选相关记忆，最后用剩余画像补位。第一组从八条画像和二十四条记忆中选出四条画像和十六条记忆。第二组没有画像，二十二条记忆中选出二十条。第三组有二十一条画像和两条记忆，依次选出四条画像、两条记忆，再补入十四条画像。实际交给模型的内容还要按字节和 Token 预算裁剪。</desc>
+  <defs>
+    <pattern id="stripe" patternUnits="userSpaceOnUse" width="14" height="14">
+      <rect width="14" height="14" fill="#d9e8f3"/>
+      <path d="M-2 2L2-2M-2 16L16-2M12 16L16 12" stroke="#7296b0" stroke-width="3"/>
+    </pattern>
+    <path id="arrow" d="M-26 0H26M13-12L26 0 13 12" fill="none" stroke="#55758b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="880" height="732" fill="#f4f7fa" rx="20"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d">
+    <text x="34" y="55" font-size="33" font-weight="600">群知识的 20 个候选位置</text>
+    <text x="846" y="53" font-size="27" fill="#425a72" text-anchor="end">每格 1 条</text>
+    <g font-size="28" font-weight="600">
+      <rect x="44" y="90" width="30" height="30" rx="5" fill="#17324d"/>
+      <text x="88" y="115">优先画像（最多 4 条）</text>
+      <rect x="404" y="90" width="30" height="30" rx="5" fill="#007c69"/>
+      <text x="448" y="115" fill="#006652">主题记忆</text>
+      <rect x="660" y="90" width="30" height="30" rx="5" fill="url(#stripe)" stroke="#55758b" stroke-width="2"/>
+      <text x="704" y="115">画像补位</text>
+    </g>
+    <rect x="24" y="152" width="832" height="480" rx="16" fill="#fff" stroke="#c5d5e1" stroke-width="2"/>
+    <path d="M44 290H836M44 428H836" stroke="#d5e1e8" stroke-width="2"/>
+    <g transform="translate(0 152)">
+      <text x="44" y="51" font-size="29" fill="#425a72">可选　画像 8 · 记忆 24</text>
+      <use xlink:href="#arrow" x="440" y="41"/>
+      <text x="836" y="51" text-anchor="end" font-size="30" font-weight="600">选出　画像 4 · 记忆 16</text>
+      <g transform="translate(43 75)">
+        <g fill="#17324d">
+          <rect x="0" width="34" height="37" rx="5"/>
+          <rect x="40" width="34" height="37" rx="5"/>
+          <rect x="80" width="34" height="37" rx="5"/>
+          <rect x="120" width="34" height="37" rx="5"/>
+        </g>
+        <g fill="#007c69">
+          <rect x="160" width="34" height="37" rx="5"/>
+          <rect x="200" width="34" height="37" rx="5"/>
+          <rect x="240" width="34" height="37" rx="5"/>
+          <rect x="280" width="34" height="37" rx="5"/>
+          <rect x="320" width="34" height="37" rx="5"/>
+          <rect x="360" width="34" height="37" rx="5"/>
+          <rect x="400" width="34" height="37" rx="5"/>
+          <rect x="440" width="34" height="37" rx="5"/>
+          <rect x="480" width="34" height="37" rx="5"/>
+          <rect x="520" width="34" height="37" rx="5"/>
+          <rect x="560" width="34" height="37" rx="5"/>
+          <rect x="600" width="34" height="37" rx="5"/>
+          <rect x="640" width="34" height="37" rx="5"/>
+          <rect x="680" width="34" height="37" rx="5"/>
+          <rect x="720" width="34" height="37" rx="5"/>
+          <rect x="760" width="34" height="37" rx="5"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 290)">
+      <text x="44" y="51" font-size="29" fill="#425a72">可选　画像 0 · 记忆 22</text>
+      <use xlink:href="#arrow" x="440" y="41"/>
+      <text x="836" y="51" text-anchor="end" font-size="30" font-weight="600">选出　画像 0 · 记忆 20</text>
+      <g transform="translate(43 75)">
+        <g fill="#007c69">
+          <rect x="0" width="34" height="37" rx="5"/>
+          <rect x="40" width="34" height="37" rx="5"/>
+          <rect x="80" width="34" height="37" rx="5"/>
+          <rect x="120" width="34" height="37" rx="5"/>
+          <rect x="160" width="34" height="37" rx="5"/>
+          <rect x="200" width="34" height="37" rx="5"/>
+          <rect x="240" width="34" height="37" rx="5"/>
+          <rect x="280" width="34" height="37" rx="5"/>
+          <rect x="320" width="34" height="37" rx="5"/>
+          <rect x="360" width="34" height="37" rx="5"/>
+          <rect x="400" width="34" height="37" rx="5"/>
+          <rect x="440" width="34" height="37" rx="5"/>
+          <rect x="480" width="34" height="37" rx="5"/>
+          <rect x="520" width="34" height="37" rx="5"/>
+          <rect x="560" width="34" height="37" rx="5"/>
+          <rect x="600" width="34" height="37" rx="5"/>
+          <rect x="640" width="34" height="37" rx="5"/>
+          <rect x="680" width="34" height="37" rx="5"/>
+          <rect x="720" width="34" height="37" rx="5"/>
+          <rect x="760" width="34" height="37" rx="5"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 428)">
+      <text x="44" y="51" font-size="29" fill="#425a72">可选　画像 21 · 记忆 2</text>
+      <use xlink:href="#arrow" x="440" y="41"/>
+      <text x="836" y="51" text-anchor="end" font-size="30" font-weight="600">选出　画像 18 · 记忆 2</text>
+      <g transform="translate(43 75)">
+        <g fill="#17324d">
+          <rect x="0" width="34" height="37" rx="5"/>
+          <rect x="40" width="34" height="37" rx="5"/>
+          <rect x="80" width="34" height="37" rx="5"/>
+          <rect x="120" width="34" height="37" rx="5"/>
+        </g>
+        <g fill="#007c69">
+          <rect x="160" width="34" height="37" rx="5"/>
+          <rect x="200" width="34" height="37" rx="5"/>
+        </g>
+        <g fill="url(#stripe)" stroke="#55758b" stroke-width="2">
+          <rect x="240" width="34" height="37" rx="5"/>
+          <rect x="280" width="34" height="37" rx="5"/>
+          <rect x="320" width="34" height="37" rx="5"/>
+          <rect x="360" width="34" height="37" rx="5"/>
+          <rect x="400" width="34" height="37" rx="5"/>
+          <rect x="440" width="34" height="37" rx="5"/>
+          <rect x="480" width="34" height="37" rx="5"/>
+          <rect x="520" width="34" height="37" rx="5"/>
+          <rect x="560" width="34" height="37" rx="5"/>
+          <rect x="600" width="34" height="37" rx="5"/>
+          <rect x="640" width="34" height="37" rx="5"/>
+          <rect x="680" width="34" height="37" rx="5"/>
+          <rect x="720" width="34" height="37" rx="5"/>
+          <rect x="760" width="34" height="37" rx="5"/>
+        </g>
+      </g>
+    </g>
+    <g fill="none" stroke-width="3" stroke-linejoin="round">
+      <path d="M44 551V561H196V551" stroke="#17324d"/>
+      <path d="M204 551V561H276V551" stroke="#007c69"/>
+      <path d="M284 551V561H836V551" stroke="#7296b0"/>
+    </g>
+    <g font-size="28" font-weight="600" text-anchor="middle">
+      <text x="120" y="604">4 条画像</text>
+      <text x="240" y="604" fill="#006652">2 条</text>
+      <text x="560" y="604">再补入 14 条画像</text>
+    </g>
+    <text x="440" y="690" text-anchor="middle" font-size="28" font-weight="600">按条数选出候选后，还要按字节和 Token 预算裁剪。</text>
+  </g>
+</svg>
