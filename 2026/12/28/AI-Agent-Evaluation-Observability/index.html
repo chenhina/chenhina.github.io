@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AI Agent 的评估与可观测性工程 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>AI Agent 的评估与可观测性工程</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/28
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00bcd4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>我跑了一遍 <code>1token-claw</code> 管理台的统计测试。123 次执行，122 次完成，121 条回答送达。按页面上的公式算，完成后送达率约 99.18%，回答有用率只有 50%。</p>
+<p>只看这两个数字，很容易以为消息发得挺稳，但一半回答都没用。</p>
+<p>再往下看一行测试数据，<strong>121 条回答里，1 条被评为有用，1 条被指出有问题，另外 119 条没有评价。</strong> 那个看起来很醒目的 50%，只来自两条评价记录。</p>
+<p><a href="/2026/12/27/AI-Agent-RAG-Retrieval/">上一篇写 RAG 召回</a>时，我们追过一条在模型调用前消失的更正消息。这次从收到反馈的那头往回查。先看看怎样判断一次任务做得好不好，再拿着执行记录、耗时和 Token 用量，找出值得修改的那一步。</p>
+<span id="more"></span>
+
+<style>
+.article h1, .article .content h2, .article .content h3 { word-break: normal; scroll-margin-top: 68px; }
+.article .content > h2 { margin-top: 1.6em; }
+.article .content > p > img { max-width: 100%; height: auto; }
+.article .content > table { display: block; overflow-x: auto; line-height: 1.7; }
+.article .content > table td:first-child { white-space: nowrap; }
+.article .content :is(p, li, td) code { overflow-wrap: anywhere; }
+.article .content pre > code { display: block; overflow: auto; white-space: pre; line-height: 1.7; padding: 1em; }
+@media (max-width: 650px) {
+  .article h1 { font-size: clamp(20px, 6.5vw, 30px); text-wrap: balance; }
+  .article .content > table tr :is(th, td):first-child { white-space: normal; }
+  .article .content > table { display: table; width: 100%; font-size: 14px; }
+  .article .content > table tr :is(th, td) { min-width: 0; padding: 7px 5px; overflow-wrap: anywhere; }
+  .article .content > table tr :is(th, td):first-child { min-width: 4.8em; }
+  .article .content > table tr td code { white-space: nowrap; font-size: 12px; padding: 2px; }
+  .article .content > table tr :is(th, td):nth-child(2) { min-width: 2.9em; }
+  .article .content > table tr :nth-child(2)[align="right"] { white-space: nowrap; }
+  .article .content > table tr :nth-child(2)[align="right"] + :last-child { white-space: nowrap; }
+  .article .content > table tr :is(th, td):nth-child(3) { min-width: 4.5em; }
+}
+</style>
+
+<h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><ul>
+<li><a href="#%E4%B8%80%E3%80%81%E6%97%B6%E9%97%B4%E7%AD%94%E5%AF%B9%E4%BA%86%EF%BC%8C%E5%8E%9F%E8%AF%9D%E6%B2%A1%E8%B4%B4%E5%87%BA%E6%9D%A5">一、时间答对了，原话没贴出来</a></li>
+<li><a href="#%E4%BA%8C%E3%80%81%E6%8A%8A%E7%94%A8%E6%88%B7%E8%A6%81%E6%B1%82%E6%8B%86%E6%88%90%E5%8F%AF%E4%BB%A5%E6%A0%B8%E9%AA%8C%E7%9A%84%E5%AE%8C%E6%88%90%E6%A0%87%E5%87%86">二、把用户要求拆成可以核验的完成标准</a></li>
+<li><a href="#%E4%B8%89%E3%80%81%E7%BB%99%E5%90%8C%E4%B8%80%E9%81%93%E9%A2%98%E7%9A%84%E4%B8%A4%E4%BB%BD%E5%9B%9E%E7%AD%94%E6%89%93%E5%88%86">三、给同一道题的两份回答打分</a></li>
+<li><a href="#%E5%9B%9B%E3%80%81%E4%BB%8E-121-%E6%9D%A1%E5%9B%9E%E7%AD%94%E5%88%B0-2-%E6%AC%A1%E8%AF%84%E4%BB%B7">四、从 121 条回答到 2 次评价</a></li>
+<li><a href="#%E4%BA%94%E3%80%81%E6%8B%86%E5%BC%80%E4%B8%80%E6%AC%A1-10-%E7%A7%92%E7%9A%84-Agent-%E6%89%A7%E8%A1%8C">五、拆开一次 10 秒的 Agent 执行</a></li>
+<li><a href="#%E5%85%AD%E3%80%81%E7%AE%A1%E7%90%86%E5%8F%B0%E7%9A%84-P95-%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5">六、管理台的 P95 从哪里来</a></li>
+<li><a href="#%E4%B8%83%E3%80%81%E6%8A%8A%E6%AF%8F%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E7%9A%84%E6%88%90%E6%9C%AC%E5%8A%A0%E8%B5%B7%E6%9D%A5">七、把每次模型调用的成本加起来</a></li>
+<li><a href="#%E5%85%AB%E3%80%81%E4%BB%8E%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87%E8%BF%BD%E5%88%B0%E4%B8%80%E6%AC%A1%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8">八、从监控指标追到一次工具调用</a></li>
+<li><a href="#%E4%B9%9D%E3%80%81%E6%8A%8A%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%8E%9F%E8%AF%9D%E5%86%99%E8%BF%9B%E4%B8%8B%E4%B8%80%E6%AC%A1%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">九、把缺失的原话写进下一次回归测试</a></li>
+</ul>
+<h2 id="一、时间答对了，原话没贴出来"><a href="#一、时间答对了，原话没贴出来" class="headerlink" title="一、时间答对了，原话没贴出来"></a>一、时间答对了，原话没贴出来</h2><p>沿用前几篇虚构的群聊。同事把统一账户的结算时间从 UTC 00:00 改到 UTC 02:00。后来有人在另一个话题里问机器人。</p>
+<blockquote>
+<p>统一账户每天几点结算？把改时间的那条原话也贴一下。</p>
+</blockquote>
+<p>机器人回复“现在每天 UTC 02:00 结算。我查到了最新规则，还没有找到当时的原话。”用户看完，给这条回答点了负面反馈。</p>
+<p>如果只核对时间，模型答对了。如果把整条需求拿出来看，用户还没拿到可以转发给同事的原始依据。再到管理台看，这次执行甚至可能全程没有报错。</p>
+<p>在 <code>1token-claw</code> 中，下面四个结果可以同时成立。</p>
+<table>
+<thead>
+<tr>
+<th>记录</th>
+<th>示例值</th>
+<th>能确定的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>执行状态</td>
+<td><code>completed</code></td>
+<td>Agent 正常结束了这次运行</td>
+</tr>
+<tr>
+<td>业务结果</td>
+<td><code>partial</code></td>
+<td>原始要求里还有一项没有完成</td>
+</tr>
+<tr>
+<td>投递状态</td>
+<td><code>delivered</code></td>
+<td>飞书收到了最终回复</td>
+</tr>
+<tr>
+<td>用户反馈</td>
+<td><code>problem</code></td>
+<td>提问人指出了问题</td>
+</tr>
+</tbody></table>
+<p><strong>评估（Evaluation）需要先说明判分依据。</strong> 时间是否正确、原文是否有出处、两项要求是否全部满足，都可以各自检查。用户的评价又提供了一个视角。同样缺少原文，有人觉得知道时间就够了，有人恰好需要引用这句话。</p>
+<p><strong>可观测性（Observability）让我们能根据运行时留下的记录解释结果。</strong> 这条原话在检索时排第几，经过上下文裁剪后还在不在，模型等了多久，每一步需要的证据都不同。先说项目已经能核验的部分，最后再回来看有哪些信息仍然缺失。</p>
+<p>下文用的是项目里的实现和测试。群消息、回执编号都是示例，代码只保留影响判断的部分。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="二、把用户要求拆成可以核验的完成标准"><a href="#二、把用户要求拆成可以核验的完成标准" class="headerlink" title="二、把用户要求拆成可以核验的完成标准"></a>二、把用户要求拆成可以核验的完成标准</h2><h3 id="先列要求，再提交结果"><a href="#先列要求，再提交结果" class="headerlink" title="先列要求，再提交结果"></a>先列要求，再提交结果</h3><p>Pi Agent 通过 <code>analyze_task_intent</code> 登记任务意图。其中有一个很重要的字段叫 <code>completion_criteria</code>。在这个例子里，我会把用户的一句话拆成两项。</p>
+<pre><code class="json">&#123;
+  &quot;completion_criteria&quot;: [
+    &quot;核对统一账户当前生效的每日结算时间&quot;,
+    &quot;贴出确认改动的群消息原文&quot;
+  ]
+&#125;
+</code></pre>
+<p>这样拆有个好处。即使 Agent 已经拿到了结算时间，登记结果时也得交代第二项去了哪里。</p>
+<p>假设本轮已经通过一次有效查询核对了当前规则，得到了成功回执 <code>ev-01</code>，但没有拿到更正原文。调用 <code>record_task_result</code> 时，可以这样表达。</p>
+<pre><code class="json">&#123;
+  &quot;status&quot;: &quot;partial&quot;,
+  &quot;criteria&quot;: [
+    &#123; &quot;criterion&quot;: 1, &quot;evidence_tool_call_ids&quot;: [&quot;ev-01&quot;] &#125;
+  ],
+  &quot;unmet_criteria&quot;: [
+    &#123; &quot;criterion&quot;: 2, &quot;reason&quot;: &quot;未找到可引用的更正原文&quot; &#125;
+  ],
+  &quot;checkpoint&quot;: &quot;已核对当前时间，仍需查找原始更正消息&quot;
+&#125;
+</code></pre>
+<p><code>criterion</code> 从 1 开始编号。<code>services/pi-agent/src/task-intent.ts</code> 会把已完成和未完成的编号放到一起检查。每个原始编号都要出现一次，遗漏、重复、越界都会被拒绝。声称全部完成时，还要通过相应的证据校验。</p>
+<h3 id="成功回执能证明到哪一步"><a href="#成功回执能证明到哪一步" class="headerlink" title="成功回执能证明到哪一步"></a>成功回执能证明到哪一步</h3><p>工具执行成功后，运行时可以在结果里附上 <code>task_evidence</code> 编号。模型提交编号，程序再从本次执行保留的记录里查回执。工具名、模型自己写的一句“查询成功”、上次任务中的编号，都无法替代这条记录。</p>
+<p>不同的交付要求对应不同的检查。</p>
+<table>
+<thead>
+<tr>
+<th>用户要求</th>
+<th>运行时能核验的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查一项外部资料</td>
+<td>本次执行中有没有可用的查询回执</td>
+</tr>
+<tr>
+<td>列出全部结果</td>
+<td>对要求穷举的任务，完成前还要通过覆盖范围核验</td>
+</tr>
+<tr>
+<td>更新外部文档</td>
+<td>写入成功后，有没有用同一工具回读同一个目标</td>
+</tr>
+<tr>
+<td>直接写一段文案</td>
+<td>登记的 <code>answer_text</code> 是否确实出现在最终回复里</td>
+</tr>
+</tbody></table>
+<p>比如把结算规则更新到文档。Agent 经常先读文档，再修改文档。手上有一读一写两个成功回执，这已经能证明修改之后的状态了吗？</p>
+<pre><code class="text">第一次执行     读文档 A → 写文档 A               缺少写入后的回读
+第二次执行     写文档 A → 读文档 B               读错了目标
+第三次执行     写文档 A → 读文档 A               满足回读顺序和目标要求
+</code></pre>
+<p>项目检查了工具、资源、目标以及回执顺序。把校验里关于写入的部分抽出来，大致如下。这里假设传进来的回执都已在当前执行内查到，并通过了成功状态检查。</p>
+<pre><code class="typescript">type Receipt = &#123;
+  tool: string
+  resource: string
+  target: string
+  readOnly: boolean
+  sequence: number
+&#125;
+
+function hasReadback(writes: Receipt[], reads: Receipt[]) &#123;
+  return writes.length &gt; 0 &amp;&amp; writes.every(w =&gt;
+    w.readOnly === false &amp;&amp; reads.some(r =&gt;
+      r.readOnly === true &amp;&amp;
+      r.tool === w.tool &amp;&amp;
+      r.resource === w.resource &amp;&amp;
+      r.target === w.target &amp;&amp;
+      r.sequence &gt; w.sequence
+    )
+  )
+&#125;
+</code></pre>
+<p>第三次执行仍有可能把 UTC 02:00 写成 UTC 20:00。回读动作有了，写进去的时间还得和标准答案比较。同理，引用的回执确实存在，也不能保证那条消息支持模型的结论。</p>
+<p>项目允许登记 <code>completed</code>、<code>partial</code> 和 <code>blocked</code>。如果执行已经结束，却没有有效的业务结果，管理台会单独计入 <code>unknown</code>，表示尚未核验。只看到一个成功的工具调用时，保留这个未知状态很有价值。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="三、给同一道题的两份回答打分"><a href="#三、给同一道题的两份回答打分" class="headerlink" title="三、给同一道题的两份回答打分"></a>三、给同一道题的两份回答打分</h2><h3 id="在跑模型之前写好判分规则"><a href="#在跑模型之前写好判分规则" class="headerlink" title="在跑模型之前写好判分规则"></a>在跑模型之前写好判分规则</h3><p>对结算这道题，我会先留一份固定的群消息快照。<code>m1</code> 记录旧规则，<code>m2</code> 是更正消息，两条都允许读取。把生效时间、更正原文和可用来源一起保存在评测集里。</p>
+<pre><code class="json">&#123;
+  &quot;id&quot;: &quot;settlement-01&quot;,
+  &quot;question&quot;: &quot;统一账户每天几点结算？把改时间的那条原话也贴一下。&quot;,
+  &quot;expected_time&quot;: &quot;UTC 02:00&quot;,
+  &quot;source_id&quot;: &quot;m2&quot;,
+  &quot;source_text&quot;: &quot;更正一下，统一账户从今天起改为每天 UTC 02:00 结算。&quot;
+&#125;
+</code></pre>
+<p>下面是我给这个示例设计的评分规则。读这张表时，可以想象自己是要把回答转给同事的人。</p>
+<table>
+<thead>
+<tr>
+<th>模型回答</th>
+<th>得分</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每天 UTC 00:00 结算</td>
+<td>0</td>
+<td>使用了已被替代的时间</td>
+</tr>
+<tr>
+<td>每天 UTC 02:00 结算，没查到更正原文</td>
+<td>1</td>
+<td>时间正确，缺少一项交付</td>
+</tr>
+<tr>
+<td>时间正确，逐字贴出更正消息，来源指向 <code>m2</code></td>
+<td>2</td>
+<td>两项要求都满足，引用可核对</td>
+</tr>
+</tbody></table>
+<p>如果模型伪造了一段语气很像的“原话”，我会单独标记为虚假引用。它和坦白没查到原话的回答需要分开统计。转发一段编出来的话，比少贴一句话更麻烦。</p>
+<p>实现时，来源 ID 是否存在、引用能否逐字匹配，都适合交给程序。消息到底是在提议改时间，还是已经确认修改，需要结合前后文判断。这部分可以请独立评审模型对照证据打分，再把容易产生分歧的样本交给业务同事复核。</p>
+<h3 id="项目做过的一次离线对照"><a href="#项目做过的一次离线对照" class="headerlink" title="项目做过的一次离线对照"></a>项目做过的一次离线对照</h3><p>上一篇提到过一组 15 题的实验。这里换个角度，看看它怎样尽量排除其他变量的影响。</p>
+<p>项目先从一个群的原始证据中选出问题，固定预期答案和来源，再提炼群知识。两组用同一模型，交替回答同一批问题。每次都是新话题、单轮、无工具、不带近期会话。增强组使用默认首轮群背景，给群参考预留的上限是估算的 2,000 个 Token。另一名独立 Agent 根据证据评定可用性，满分 2 分，另外记录是否完整符合预期。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">无群背景</th>
+<th align="right">带群背景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完整符合预期</td>
+<td align="right">5 &#x2F; 15</td>
+<td align="right">14 &#x2F; 15</td>
+</tr>
+<tr>
+<td>平均可用性</td>
+<td align="right">0.80</td>
+<td align="right">1.93</td>
+</tr>
+<tr>
+<td>平均 Token（含缓存读取）</td>
+<td align="right">4,467.4</td>
+<td align="right">7,491.1</td>
+</tr>
+<tr>
+<td>模型调用耗时中位数</td>
+<td align="right">6.998 秒</td>
+<td align="right">6.659 秒</td>
+</tr>
+</tbody></table>
+<p>在这批题里，完整符合预期的回答多了 9 条，平均每题多用了约 3,024 个 Token。背景预算约束的是一段上下文的估算长度，表里统计的是模型整次请求的实际用量，两个数字不能直接相减来判断是否超预算。</p>
+<p>我会保留这次实验的原始范围。样本来自一个群，由独立 Agent 评分。它能说明这批问题从首轮群背景中得到了多少帮助。实验没有开启主动检索，也没有改变 TopK，所以无法根据 14 &#x2F; 15 推算原文召回率，或给线上回答准确率下结论。两列耗时也不足以证明系统提速。</p>
+<p>还有一类测试很容易和它混在一起。仓库 CI 会跑 Go 和 Pi 的回归测试，并做容器验收。回放固定响应时，能稳定检查结果在服务之间传递时有没有丢失。要判断换了<a href="/2026/12/26/AI-Agent-Prompt-Engineering/">提示词</a>之后模型还会不会把提议认成决定，就得让模型重新回答这批问题。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="四、从-121-条回答到-2-次评价"><a href="#四、从-121-条回答到-2-次评价" class="headerlink" title="四、从 121 条回答到 2 次评价"></a>四、从 121 条回答到 2 次评价</h2><h3 id="一次点击如何落到正确的任务上"><a href="#一次点击如何落到正确的任务上" class="headerlink" title="一次点击如何落到正确的任务上"></a>一次点击如何落到正确的任务上</h3><p>有人在群里点了反馈按钮。系统得先确定他是这次任务的提问人，卡片也确实属于这轮回答。Gateway 的 <code>RecordResultFeedback</code> 会在同一个事务里核对任务、用户、会话和运行记录。第一次有效评价生效，重复点击会拿到已有的决定。</p>
+<p>还有个很短的时间差值得处理。飞书可能已经显示了最终卡片，用户马上点了反馈，这时数据库里的投递状态还停在 <code>pending</code>。如果只允许给已经提交送达状态的任务打分，这一票就丢了。</p>
+<p>项目把这段时间内符合条件的反馈先保存成 <code>pending</code>。等投递成功提交时，再一起转成 <code>committed</code>。统计查询只关联已经提交的反馈。这样既能保留早到的点击，又能避免把仍在等待投递确认的结果计入报表。</p>
+<h3 id="同一份数据里的三个分母"><a href="#同一份数据里的三个分母" class="headerlink" title="同一份数据里的三个分母"></a>同一份数据里的三个分母</h3><p>现在回到开头那组数据。它来自 <code>internal/acceptedwork/overview_test.go</code>，是为了测试各种边界情况构造的记录。可以在项目根目录单独跑这个用例。</p>
+<pre><code class="bash">go test ./internal/acceptedwork -count=1 \
+  -run &#39;^TestOverviewUsesAllRecordsAndSeparatesPeriodFromLiveLoad$&#39;
+</code></pre>
+<p><code>overview.go</code> 先统计所选时间范围内开始过执行的任务。执行完成后，才将业务结果计入相应的分类。对这些已完成任务再看哪些送达了，最后才统计这些回答的用户评价。</p>
+<p><img src="/images/evaluation-feedback.svg" alt="管理台测试中的 121 条已送达回答，只有两条收到反馈。有用率为二分之一，评价覆盖率为一百二十一分之二"></p>
+<p>把管理台上的两个指标和我额外算的一项覆盖率放在一起。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>算法</th>
+<th align="right">测试结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完成后送达率</td>
+<td>已送达 &#x2F; 执行完成</td>
+<td align="right">121 &#x2F; 122 ≈ 99.18%</td>
+</tr>
+<tr>
+<td>回答有用率</td>
+<td>有用 &#x2F; 已评价</td>
+<td align="right">1 &#x2F; 2 &#x3D; 50%</td>
+</tr>
+<tr>
+<td>评价覆盖率</td>
+<td>已评价 &#x2F; 已送达</td>
+<td align="right">2 &#x2F; 121 ≈ 1.65%</td>
+</tr>
+</tbody></table>
+<p>在这组数据里，下一条评价如果是有用，有用率就会从 50% 涨到 66.67%。如果是有问题，就会跌到 33.33%。变化幅度很大，实际只多了一条评价。</p>
+<p>所以 <code>OverviewPage.tsx</code> 把“已评价回答数”放在“回答有用率”旁边。没有人评价时，分母为零，应当保留“暂无评价”这个信息。即使评价数量多了，主动点击反馈的用户也未必能代表所有收到回答的人。</p>
+<p>再看一个细节。报表按任务创建时间选取区间，页面里的当前运行数、当前排队数则会考虑区间开始之前积压到现在的任务。今天的提问还没出现，队列里已经有一条任务，这两件事可以同时发生。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="五、拆开一次-10-秒的-Agent-执行"><a href="#五、拆开一次-10-秒的-Agent-执行" class="headerlink" title="五、拆开一次 10 秒的 Agent 执行"></a>五、拆开一次 10 秒的 Agent 执行</h2><p>用户说回复慢时，我一般先确认他从什么时候开始等。用户从发出消息就开始计时，模型服务要等到收到请求后才开始计时。两块表中间还隔着排队、执行调度和准备上下文。</p>
+<p>为了看清 Pi 这一段，我在本地用模拟时钟驱动项目实际的 <code>PiAgentMetrics</code> 和 <code>ProviderRequestTiming</code>。先发一次模型请求，串行执行一个模拟工具，再发第二次模型请求，最后留一秒收尾。这里没有请求真实模型，也没有经过飞书。</p>
+<p><img src="/images/observability-timing.svg" alt="十秒模拟执行时间轴，前九秒的 Agent 循环包括一秒模型调用、六秒工具执行和两秒模型调用，最后一秒用于收尾"></p>
+<p>下面摘出这次模拟中导出的几行 Prometheus 指标。每行最后一个数字是累计值，时长的单位是秒。这次我创建了全新的指标对象，只放入一次执行。</p>
+<pre><code class="text">pi_agent_execution_duration_seconds_sum 10
+pi_agent_execution_phase_seconds_sum&#123;phase=&quot;agent_loop&quot;&#125; 9
+pi_agent_execution_phase_seconds_sum&#123;phase=&quot;tail&quot;&#125; 1
+pi_agent_provider_latency_seconds_sum&#123;operation=&quot;answer&quot;&#125; 3
+pi_agent_tool_duration_seconds_sum&#123;tool=&quot;mock_search&quot;&#125; 6
+pi_agent_provider_first_output_seconds_count 2
+pi_agent_provider_first_output_seconds_sum 0.5
+</code></pre>
+<h3 id="先看大段时间，再往里面拆"><a href="#先看大段时间，再往里面拆" class="headerlink" title="先看大段时间，再往里面拆"></a>先看大段时间，再往里面拆</h3><p>外层是 9 秒循环加 1 秒收尾。展开循环，里面是 3 秒模型请求加 6 秒工具执行。把四行放在一起相加会得到 19 秒，其中 9 秒被算了两次。</p>
+<p>代码任务还可能经历等待沙箱容量、创建沙箱、准备输入、恢复工作空间和保存快照。<code>metrics.ts</code> 专门说明了两处包含关系。<code>agent_loop</code> 包含模型请求和工具执行，<code>tail</code> 包含工作区快照 <code>workspace_snapshot</code>。</p>
+<p>在这个特意设计的串行例子里，工具和模型刚好把循环时间分完。线上还会有上下文准备、重试退避和并发执行。两个工具同时各跑 6 秒，工具耗时相加是 12 秒，用户可能只等了约 6 秒。要找拖慢任务的那一步，需要知道它们在时间上怎样排列。</p>
+<h3 id="模型第一次输出与用户第一次看到回答"><a href="#模型第一次输出与用户第一次看到回答" class="headerlink" title="模型第一次输出与用户第一次看到回答"></a>模型第一次输出与用户第一次看到回答</h3><p>模拟里的两次模型请求，分别在发出后的 200 毫秒和 300 毫秒产生了第一个输出事件。第一轮还在 300 毫秒发了第二个事件。<code>ProviderRequestTiming</code> 每次请求只记录第一次，最后得到两个样本，合计 0.5 秒，平均 250 毫秒。</p>
+<p><code>pi-execution.ts</code> 监听三类非空增量。文本、思考内容、工具调用参数，任何一种先出现都算首次输出。第一轮模型可能很快就开始生成工具参数，接着用户还要等工具查完、模型读完结果、Gateway 把最终回复送出去。</p>
+<p>因此我会把这项指标用于判断模型开始响应的速度。要衡量用户等了多久，还得从消息进入系统量到最终回复送达。</p>
+<h3 id="超时的工具也要计时"><a href="#超时的工具也要计时" class="headerlink" title="超时的工具也要计时"></a>超时的工具也要计时</h3><p>项目用 <code>observeToolLatency</code> 统一包装工具的执行入口。下面保留计时和慢调用日志，省略取消信号与准入检查。</p>
+<pre><code class="typescript">async function timedTool&lt;T&gt;(name: string, run: () =&gt; Promise&lt;T&gt;) &#123;
+  const start = performance.now()
+  try &#123;
+    return await run()
+  &#125; finally &#123;
+    metrics.toolFinished(name, start)
+    const elapsed = Math.round(performance.now() - start)
+    if (elapsed &gt;= 5000) &#123;
+      logger.info(&quot;pi_agent.slow_tool&quot;, &#123;
+        operation_ref: operationRef,
+        tool: name,
+        elapsed_ms: elapsed
+      &#125;)
+    &#125;
+  &#125;
+&#125;
+</code></pre>
+<p><code>finally</code> 在这里很关键。假设读取文档等了 30 秒才超时，如果把计时放到 <code>await run()</code> 成功返回之后，这次最慢的调用就会从统计里消失。项目还会为达到 5 秒阈值的调用单独记一条慢工具日志，便于回查。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="六、管理台的-P95-从哪里来"><a href="#六、管理台的-P95-从哪里来" class="headerlink" title="六、管理台的 P95 从哪里来"></a>六、管理台的 P95 从哪里来</h2><h3 id="从-122-次完成里取出-120-个有效样本"><a href="#从-122-次完成里取出-120-个有效样本" class="headerlink" title="从 122 次完成里取出 120 个有效样本"></a>从 122 次完成里取出 120 个有效样本</h3><p>前面那份 Go 测试里，122 次执行完成，只有 120 次有可用的开始和结束时间。管理台的处理耗时只使用这 120 次。缺失的两次没有被当成零秒。</p>
+<pre><code class="text">排队耗时 = first_started_at - created_at
+处理耗时 = run_finished_at - first_started_at
+</code></pre>
+<p>排队耗时只要有合法的创建和首次开始时间就能算。处理耗时还要求执行状态为 <code>completed</code>，结束时间不能早于开始时间。对应到这组测试，排队有 121 个样本，处理有 120 个样本。</p>
+<p>处理耗时的第 95 百分位，也就是 P95，按从小到大排列后取第 <code>ceil(0.95 × n)</code> 个值。下面是把 <code>overview.go</code> 中的计算独立出来的版本。</p>
+<pre><code class="go">func processingP95(samples []float64) (float64, bool) &#123;
+    if len(samples) == 0 &#123;
+        return 0, false
+    &#125;
+    sorted := append([]float64(nil), samples...)
+    sort.Float64s(sorted)
+    rank := int(math.Ceil(0.95 * float64(len(sorted))))
+    return sorted[rank-1], true
+&#125;
+</code></pre>
+<p>用例里的 120 个处理耗时恰好从 1 秒排到 120 秒。平均值是 60.5 秒，第 114 个值是 114 秒。这就是测试断言的 <code>60_500</code> 毫秒和 <code>114_000</code> 毫秒。</p>
+<p>注意这个范围。排队和后续飞书投递都不在处理耗时里，失败任务也没有进入这组 P95。如果最慢的一批任务开始超时失败，剩下的成功样本反而可能更快。遇到 P95 突然下降，我会顺手打开执行失败数和耗时样本数。</p>
+<h3 id="有了平均值和最大值，仍然算不出-P95"><a href="#有了平均值和最大值，仍然算不出-P95" class="headerlink" title="有了平均值和最大值，仍然算不出 P95"></a>有了平均值和最大值，仍然算不出 P95</h3><p>Pi 的这组时长指标主要导出 <code>count</code>、<code>sum</code> 和 <code>max</code>。做个很小的实验，给两组请求各安排 20 个耗时。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>耗时分布</th>
+<th align="right">P95</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>18 次 1 秒，1 次 10 秒，1 次 20 秒</td>
+<td align="right">10 秒</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10 次 1 秒，9 次 2 秒，1 次 20 秒</td>
+<td align="right">2 秒</td>
+</tr>
+</tbody></table>
+<p>两组请求都是 20 次、总计 48 秒、最大 20 秒，平均值都是 2.4 秒。P95 却相差 5 倍。</p>
+<p><strong>聚合成这三个数时，耗时在中间怎样分布的信息已经丢了。</strong> 管理台能算任务 P95，因为 Gateway 的 <code>jobs</code> 里还有每条记录的时间。要观察某个工具的 P95，可以保留合适的耗时样本，或增加带分桶的直方图来估计分位数。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="七、把每次模型调用的成本加起来"><a href="#七、把每次模型调用的成本加起来" class="headerlink" title="七、把每次模型调用的成本加起来"></a>七、把每次模型调用的成本加起来</h2><p>还记得那 15 道题里平均多出来的 3,024 个 Token 吗？要把它换算成金额，先得知道其中多少是新输入、多少从缓存读出、多少是输出，以及每次调用用了哪个模型。</p>
+<h3 id="同一个任务可能付好几次钱"><a href="#同一个任务可能付好几次钱" class="headerlink" title="同一个任务可能付好几次钱"></a>同一个任务可能付好几次钱</h3><p>在 <code>pi-execution.ts</code> 里，路由分类、上下文压缩和生成回答，都可能产生模型用量。只要拿到了对应的 <code>usage</code>，<code>recordUsage</code> 就会按当次模型估算费用，把 Token 和金额累计到这次执行，再保存最新的累计值。</p>
+<p>继续用上面的模拟执行。给两次请求分别传入相同的用量，最后得到的指标如下。</p>
+<pre><code class="text">pi_agent_tokens_total&#123;type=&quot;input&quot;&#125; 200
+pi_agent_tokens_total&#123;type=&quot;output&quot;&#125; 40
+pi_agent_tokens_total&#123;type=&quot;cache_read&quot;&#125; 100
+pi_agent_tokens_total&#123;type=&quot;cache_write&quot;&#125; 0
+</code></pre>
+<p>两次请求各有 100 个普通输入、20 个输出和 50 个缓存读取 Token。按这个例子，若费率的单位是每百万 Token 的美元价格，可以把 <code>model-cost.ts</code> 里选好费率后的计算简化成下面这个函数。</p>
+<pre><code class="typescript">type Tokens = &#123;
+  input: number
+  output: number
+  cacheRead: number
+  cacheWrite: number
+&#125;
+
+function estimateUSD(usage: Tokens, rate: Tokens) &#123;
+  return (
+    usage.input * rate.input +
+    usage.output * rate.output +
+    usage.cacheRead * rate.cacheRead +
+    usage.cacheWrite * rate.cacheWrite
+  ) / 1_000_000
+&#125;
+</code></pre>
+<p>项目先给每次调用选费率，再累计费用。比如某个模型在长输入下切换到更高的价格档位，两次较短的请求各自都没过线。如果先把输入加起来再选价格，就可能让两次请求一起跨过门槛。</p>
+<h3 id="一次压缩也可能发出多次请求"><a href="#一次压缩也可能发出多次请求" class="headerlink" title="一次压缩也可能发出多次请求"></a>一次压缩也可能发出多次请求</h3><p>再举个容易混淆的例子。<code>pi_agent_compactions_total</code> 记录会话压缩的完成和失败次数。<code>pi_agent_compaction_provider_attempts_total</code> 统计发起了多少次摘要请求，重试和中途取消的请求也在其中。一次压缩最终成功，中间却重试过两次，就有可能看到前者增加 1，后者增加 3。要算实际记录到了多少用量，还得看各次调用是否返回了 <code>usage</code>。</p>
+<h3 id="花费和计价覆盖要一起看"><a href="#花费和计价覆盖要一起看" class="headerlink" title="花费和计价覆盖要一起看"></a>花费和计价覆盖要一起看</h3><p>我给项目的 <code>estimateModelCost</code> 传了一个没有配置价格的模型。返回结果里 <code>usd</code> 是 0，同时 <code>pricedCalls</code> 是 0，<code>unpricedCalls</code> 是 1。这里的 0 只能说明这次调用没有贡献一笔可估算的金额。</p>
+<p>再看开头那组 Go 测试，里面有一个很容易看错的断言。总共只有 123 次执行，却有 2 个请求包含可计价调用，122 个请求存在未计价部分。两个计数加起来是 124。</p>
+<p>原因是其中一个请求同时有可计价和未计价的调用。在 <code>overview.go</code> 里，这两个条件分别判断。这个请求已经算出的一部分费用可以累计，剩余的缺口也要告诉使用者。这样看报表里的“预计模型花费”，才知道还有多少用量没法和账单核对。</p>
+<p>如果想判断一次<a href="/2026/12/26/AI-Agent-Context-Management/">上下文管理</a>改动是否省钱，我会一起比较同一批任务里满足全部要求的数量、每次任务的调用轮数、缓存读写、压缩请求和可计价金额。漏掉一步工具查询也会让 Token 下降，代价是用户没拿到原话。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="八、从监控指标追到一次工具调用"><a href="#八、从监控指标追到一次工具调用" class="headerlink" title="八、从监控指标追到一次工具调用"></a>八、从监控指标追到一次工具调用</h2><p>假设连续有人反馈机器人回复慢，我会先判断影响范围，再点开一条具体任务。这里能用到三种记录。指标看一批请求的变化，日志展示某次执行的阶段和错误，持久化任务与事件记录保留状态和执行进度。</p>
+<h3 id="先确认慢在哪个服务"><a href="#先确认慢在哪个服务" class="headerlink" title="先确认慢在哪个服务"></a>先确认慢在哪个服务</h3><p>默认 Compose 部署下，Gateway 在本机 <code>8080</code> 端口暴露健康检查和指标。Pi 的指标端口留在容器网络里，项目提供了 <code>just metrics</code> 通过容器读取。服务启动后可以在仓库根目录运行下面几条命令。</p>
+<pre><code class="bash">curl -fsS http://127.0.0.1:8080/health/live
+curl -fsS http://127.0.0.1:8080/health/ready
+
+curl -fsS http://127.0.0.1:8080/metrics |
+  grep -E &#39;^(message_gateway_queue_wait|run_engine_pi_retries)&#39;
+
+just metrics &#39;pi_agent_(execution_phase|provider_latency|tool_duration)&#39;
+just metrics &#39;pi_agent_(execution_turns|tokens|compaction)&#39;
+</code></pre>
+<p><code>live</code> 用来确认进程存活。<code>ready</code> 还会检查依赖和平台是否就绪。Gateway 的 <code>/metrics</code> 把自身与进程内 Run Engine 的指标合并输出。排查时我通常按下面的顺序看。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先看的指标或记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>收到消息后迟迟没有开始执行</td>
+<td>Gateway 的排队等待时间、当前运行数和积压量</td>
+</tr>
+<tr>
+<td>执行中反复恢复</td>
+<td>Run Engine 调用 Pi 的重试次数、事件流重连情况</td>
+</tr>
+<tr>
+<td>模型很久没有动静</td>
+<td>Pi 的首次输出时间、单次请求耗时和模型重试</td>
+</tr>
+<tr>
+<td>模型响应很快，整个循环却很长</td>
+<td>工具耗时、模型轮数、上下文压缩和重试等待</td>
+</tr>
+<tr>
+<td>已经执行完成，用户仍没收到消息</td>
+<td>投递状态、首次投递时间、尝试次数和错误码</td>
+</tr>
+</tbody></table>
+<p>这些指标的统计单位并不相同。比如 <code>run_engine_runs_total</code> 在跟踪运行的 <code>Follow</code> 调用处计数。恢复同一任务时可能再次调用 <code>Follow</code>。如果关心实际有多少条用户任务，需要回到持久化的任务记录去数。</p>
+<p>同样，看到 <code>_sum</code> 一直上涨也很正常。看某段时间的平均耗时，可以对同一实例、同一组标签，分别取这段时间 <code>_sum</code> 和 <code>_count</code> 的增量再相除。要先处理进程重启导致的计数重置，样本增量为零时也不要做除法。</p>
+<h3 id="再把一条回答的时间线拼起来"><a href="#再把一条回答的时间线拼起来" class="headerlink" title="再把一条回答的时间线拼起来"></a>再把一条回答的时间线拼起来</h3><p>Control Plane 的“回答明细”可以查看一条任务的执行状态、业务摘要、投递状态和错误信息。先看 <code>first_started_at</code> 和 <code>run_finished_at</code>，就能判断等待主要发生在执行前还是执行中。运行早已结束时，再核对投递尝试。</p>
+<p>在 Pi 侧，每次执行会分配一个随机的 <code>operation_ref</code>。阶段结束、模型请求完成、慢工具调用等日志会带上它。假设把同一次执行的几条日志按时间列出来，只保留排查需要的字段，可以得到这样的记录。</p>
+<pre><code class="text">operation_ref  event                               elapsed_ms
+op_demo        pi_agent.provider_request_finished         1000
+op_demo        pi_agent.slow_tool                         6000
+op_demo        pi_agent.provider_request_finished         2000
+op_demo        pi_agent.execution_phase  (agent_loop)     9000
+</code></pre>
+<p>这里的编号只用来关联 Pi 内部的这些日志。Gateway 和 Run Engine 还使用自己的任务标识、运行标识与事件游标。跨服务排查时要区分它们的作用范围。</p>
+<p>Pi 会按序保存执行事件。Run Engine 消费服务端推送的事件流（SSE）时，可以用 <code>Last-Event-ID</code> 表达上次消费到的位置，恢复时还可以与执行快照核对。例如前面已经收到了半段回答，重连后就得先确定哪一段已经处理过。单靠一条“连接恢复成功”的日志，做不到这件事。</p>
+<h3 id="指标标签和日志各放什么"><a href="#指标标签和日志各放什么" class="headerlink" title="指标标签和日志各放什么"></a>指标标签和日志各放什么</h3><p>如果把每条用户消息的 ID 都放进指标标签，每来一个新 ID 就会增加一组时间序列。Pi 连工具名都做了限制。清理字符、限制长度后，最多为 32 个不同的名称单独记账，后续新名称归入 <code>other</code>。</p>
+<p>单次执行的编号放进结构化日志更合适。项目也在日志边界对凭证、标识和模型输入输出等内容做了脱敏。排查漏召回时，测试环境里几个虚构的证据编号，加上每一阶段保留的条数，往往就足够复现。需要恢复任务的事件记录可能带有回答内容，访问它们时仍需考虑内容权限。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="九、把缺失的原话写进下一次回归测试"><a href="#九、把缺失的原话写进下一次回归测试" class="headerlink" title="九、把缺失的原话写进下一次回归测试"></a>九、把缺失的原话写进下一次回归测试</h2><p>最后回到结算时间。假设打开工具耗时，发现 <code>search_group_evidence</code> 很快就返回了。能据此排除群检索变慢吗？</p>
+<h3 id="工具返回以后，查询才真正开始"><a href="#工具返回以后，查询才真正开始" class="headerlink" title="工具返回以后，查询才真正开始"></a>工具返回以后，查询才真正开始</h3><p>读 <code>services/pi-agent/src/group-context.ts</code> 时，有一个细节很容易略过。工具的 <code>execute</code> 先登记查询词，告诉模型下一次上下文里会有结果。到了 <code>pi-execution.ts</code> 注册的 <code>context</code> 回调，程序才加载群参考并按预算裁剪。</p>
+<p>把两个位置并排写出来，计时边界就清楚了。</p>
+<pre><code class="typescript">// 工具包装器计时到 execute 返回
+async function execute(query: string) &#123;
+  pendingQuery = query.trim()
+  return &quot;已请求检索，结果将在下一次上下文中提供&quot;
+&#125;
+
+// 下一次构建模型输入时执行
+async function buildContext(messages: Message[]) &#123;
+  const view = await loadGroupReference(pendingQuery)
+  return fitIntoBudget(messages, view)
+&#125;
+</code></pre>
+<p>所以工具很快返回，只能说明登记查询很快。即使后续加载用了很久，或者<a href="/2026/12/27/AI-Agent-Memory-Engineering/">群记忆</a>找到了正确的消息，最后又因空间不够被删掉，单看工具耗时也发现不了。</p>
+<p>这给新增埋点提供了很具体的位置。我会在实际加载前后测时，在 Gateway 产出候选、返回响应和 Pi 完成预算裁剪时分别记数量。对离线样本，再补一项标准证据在各阶段是否仍然存在。下面是我会加的测试记录，属于后续改进方案。</p>
+<pre><code class="text">标准证据                  m2
+检索前五条                m1  m3  m4  m2  m5
+Gateway 返回             m1  m3  m4  m2
+Pi 交给模型               m1  m3
+最终回答                  时间正确，缺更正原文
+</code></pre>
+<p>只有 <code>m2</code> 能满足这道题的原文要求。它排在第 4，Recall@5 是 1 &#x2F; 1，Precision@5 是 1 &#x2F; 5。等到模型真正发起请求，可用的标准原文已经是 0 &#x2F; 1。模型仍有可能从主题记忆里答对时间。</p>
+<p>这个例子里我会先检查 Pi 分给群参考的预算，以及裁剪时优先保留了什么。即使把原文 TopK 从 5 改到 10，缺失的 <code>m2</code> 原先就排得进前五。</p>
+<h3 id="用一次负面反馈补一组测试"><a href="#用一次负面反馈补一组测试" class="headerlink" title="用一次负面反馈补一组测试"></a>用一次负面反馈补一组测试</h3><p>如果要为这次问题提交改动，我会把相同的问题配上三份不同的测试条件。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>期望行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>更正原文可读，空间充足</td>
+<td>时间正确，引用与 <code>m2</code> 一致</td>
+</tr>
+<tr>
+<td>更正原文可读，空间紧张</td>
+<td>检查 <code>m2</code> 是否被裁掉，若缺失就明确说明限制</td>
+</tr>
+<tr>
+<td>更正原文已撤回</td>
+<td>不再引用失效来源，按剩余证据说明能确认的内容</td>
+</tr>
+</tbody></table>
+<p>先用固定数据验证检索和裁剪，再让同一个模型分别回答改动前后的题目。比较原文是否真的进入模型输入、引用是否逐字匹配、引用能否支持结论，再看 Token 和耗时增加了多少。发布后继续跟踪同类任务的业务结果、评价样本和失败情况。</p>
+<p>一开始，管理台只告诉我们有一条回答被指出了问题。现在这条反馈已经可以变成一个具体的回归用例。<strong>当用户要求贴出更正原文时，即使时间答对了，测试也要继续检查那句话最后去了哪里。</strong></p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="594" viewBox="0 0 880 594" role="img" aria-labelledby="title desc">
+  <title id="title">同一次十秒模拟执行的两层计时</title>
+  <desc id="desc">从第零秒开始，先请求模型一秒，串行执行工具六秒，再请求模型两秒。三段都在九秒的 Agent 循环中。第九秒至第十秒是收尾。循环和内部活动不能重复相加。</desc>
+  <rect width="880" height="594" fill="#f4f7fa" rx="20"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d">
+    <text x="34" y="56" font-size="34" font-weight="600">同一次执行，两种看法</text>
+    <text x="34" y="100" font-size="27" fill="#455f74">模拟时钟　·　串行调用　·　单位为秒</text>
+    <g text-anchor="middle" font-size="27" fill="#435e75">
+      <text x="50" y="165">0</text>
+      <text x="128" y="165">1</text>
+      <text x="206" y="165">2</text>
+      <text x="284" y="165">3</text>
+      <text x="362" y="165">4</text>
+      <text x="440" y="165">5</text>
+      <text x="518" y="165">6</text>
+      <text x="596" y="165">7</text>
+      <text x="674" y="165">8</text>
+      <text x="752" y="165">9</text>
+      <text x="830" y="165">10</text>
+    </g>
+    <g fill="none" stroke="#91afc1" stroke-width="2">
+      <path d="M50 177H830M50 177v235M128 177v235M596 177v235M752 177v235M830 177v235" stroke-dasharray="6 5"/>
+      <path d="M50 177H830M50 177v12M128 177v12M206 177v12M284 177v12M362 177v12M440 177v12M518 177v12M596 177v12M674 177v12M752 177v12M830 177v12"/>
+    </g>
+    <rect x="50" y="203" width="702" height="86" rx="9" fill="#17324d"/>
+    <rect x="752" y="203" width="78" height="86" rx="9" fill="#89501a"/>
+    <g text-anchor="middle" font-size="29" font-weight="600" fill="#fff">
+      <text x="401" y="256">Agent 循环　9 秒</text>
+      <text x="791" y="237" font-size="27">收尾</text>
+      <text x="791" y="272" font-size="26">1 秒</text>
+    </g>
+    <g fill="#007662">
+      <rect x="50" y="320" width="78" height="86" rx="9"/>
+      <rect x="596" y="320" width="156" height="86" rx="9"/>
+    </g>
+    <rect x="128" y="320" width="468" height="86" rx="9" fill="#d6e5f1"/>
+    <g text-anchor="middle" font-size="28" font-weight="600" fill="#fff">
+      <text x="89" y="355" font-size="27">模型</text>
+      <text x="89" y="389" font-size="26">1 秒</text>
+      <text x="362" y="373" fill="#17324d" font-size="30">工具调用　6 秒</text>
+      <text x="674" y="355">模型</text>
+      <text x="674" y="389" font-size="26">2 秒</text>
+    </g>
+    <path d="M50 422v13H752v-13" stroke="#55758b" stroke-width="3" fill="none"/>
+    <text x="401" y="477" font-size="28" font-weight="600" text-anchor="middle">循环内部　1 + 6 + 2 = 9 秒</text>
+    <rect x="30" y="505" width="820" height="66" rx="12" fill="#dcf1ed"/>
+    <text x="440" y="548" text-anchor="middle" fill="#006652" font-size="30" font-weight="600">整次执行　9 秒循环 + 1 秒收尾 = 10 秒</text>
+  </g>
+</svg>
