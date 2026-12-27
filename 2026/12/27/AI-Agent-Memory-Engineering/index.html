@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AI Agent 的记忆工程实践 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>AI Agent 的记忆工程实践</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/27
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00a596">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>假设研发群里有人发了一条消息。</p>
+<blockquote>
+<p>已确认，统一账户每天在 UTC 00:00 结算。</p>
+</blockquote>
+<p>当时没人 @ 机器人。一个月后，新同事在同一个群的另一个话题里 @ 机器人，问“统一账户每天几点结算？能把当时确认的原话找出来吗？”</p>
+<p>这条消息从来没进过新同事的对话，Agent 却有机会答出来。更有意思的是，如果结算时间刚改成了 UTC 02:00，原来的消息又被撤回，<strong>同一个任务可能查不到任何相关的长期记忆，却能搜到确认新时间的原话</strong>。</p>
+<p>前两篇写了<a href="/2026/12/26/AI-Agent-Prompt-Engineering/">提示词工程</a>和<a href="/2026/12/26/AI-Agent-Context-Management/">上下文管理</a>。这篇接着看 <code>1token-claw</code>，沿着一条结算规则从写入到失效的过程，看看 Agent 下次还能记住什么。群消息和时间都是为了说明机制构造的例子，文中的代码做了简化。</p>
+<span id="more"></span>
+
+<style>
+.article h1, .article .content h2, .article .content h3 { word-break: normal; scroll-margin-top: 68px; }
+.article .content > h2 { margin-top: 1.6em; }
+.article .content > p > img { max-width: 100%; height: auto; }
+.article .content > table { display: block; overflow-x: auto; line-height: 1.7; }
+.article .content > table td:first-child { white-space: nowrap; }
+.article .content :is(p, li, td) code { overflow-wrap: anywhere; }
+.article .content pre > code { display: block; overflow: auto; white-space: pre; line-height: 1.7; padding: 1em; }
+@media (max-width: 650px) {
+  .article h1 { font-size: clamp(20px, 6.5vw, 30px); text-wrap: balance; }
+  .article .content > table tr :is(td, th) { padding: 8px 10px; }
+  .article .content > table td:first-child { white-space: normal; }
+  .article .content > table td { min-width: 6.5em; }
+  .article .content > table:has(th:nth-child(4)) { display: table; width: 100%; font-size: 14px; table-layout: auto; }
+  .article .content > table:has(th:nth-child(4)) tr :is(th, td) { min-width: 0; padding: 7px 3px; white-space: nowrap; text-align: center; }
+}
+</style>
+
+<h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><ul>
+<li><a href="#%E4%B8%80%E3%80%81%E4%B8%80%E6%AC%A1%E8%BF%BD%E9%97%AE%E9%87%8C%E7%9A%84%E5%87%A0%E7%A7%8D%E8%AE%B0%E5%BF%86">一、一次追问里的几种记忆</a></li>
+<li><a href="#%E4%BA%8C%E3%80%81%E5%90%8C%E4%B8%80%E8%AF%9D%E9%A2%98%E9%87%8C%E7%9A%84%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86">二、同一话题里的会话记忆</a></li>
+<li><a href="#%E4%B8%89%E3%80%81%E4%BB%8E%E7%BE%A4%E6%B6%88%E6%81%AF%E5%88%B0%E7%BE%A4%E7%94%BB%E5%83%8F%E5%92%8C%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86">三、从群消息到群画像和长期记忆</a></li>
+<li><a href="#%E5%9B%9B%E3%80%81%E4%B8%80%E6%9D%A1%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%9A%84%E5%86%99%E5%85%A5%E6%9D%A1%E4%BB%B6">四、一条长期记忆的写入条件</a></li>
+<li><a href="#%E4%BA%94%E3%80%81%E6%8C%89%E9%97%AE%E9%A2%98%E5%8F%AC%E5%9B%9E%E7%9F%A5%E8%AF%86%E5%92%8C%E5%8E%9F%E6%96%87">五、按问题召回知识和原文</a></li>
+<li><a href="#%E5%85%AD%E3%80%81%E9%87%8D%E5%A4%8D%E7%A1%AE%E8%AE%A4%E3%80%81%E5%86%B2%E7%AA%81%E5%92%8C%E6%9B%B4%E6%AD%A3">六、重复确认、冲突和更正</a></li>
+<li><a href="#%E4%B8%83%E3%80%81%E6%B6%88%E6%81%AF%E6%92%A4%E5%9B%9E%E5%89%8D%E5%90%8E%E7%9A%84%E5%AF%B9%E7%85%A7%E5%AE%9E%E9%AA%8C">七、消息撤回前后的对照实验</a></li>
+<li><a href="#%E5%85%AB%E3%80%81%E8%AE%B0%E5%BF%86%E7%9A%84%E4%BF%9D%E7%95%99%E5%92%8C%E4%BA%BA%E5%B7%A5%E7%BB%B4%E6%8A%A4">八、记忆的保留和人工维护</a></li>
+<li><a href="#%E4%B9%9D%E3%80%81%E6%B2%BF%E7%9D%80%E4%B8%80%E6%9D%A1%E5%9B%9E%E7%AD%94%E6%8E%92%E6%9F%A5%E8%AE%B0%E5%BF%86%E9%97%AE%E9%A2%98">九、沿着一条回答排查记忆问题</a></li>
+</ul>
+<h2 id="一、一次追问里的几种记忆"><a href="#一、一次追问里的几种记忆" class="headerlink" title="一、一次追问里的几种记忆"></a>一、一次追问里的几种记忆</h2><p><strong>记忆工程（Memory Engineering）要决定哪些信息值得留下，按什么范围保存，下一次怎样找到它，以及什么时候应该放弃使用它。</strong> 在 <code>1token-claw</code> 里，这些工作由模型外部的程序和存储完成。群里每改一次结算时间，都可以更新知识，整个过程不需要重新训练模型。</p>
+<p>我习惯把新同事的问题拆开看。“统一账户”指的是哪个系统，可能需要参考群背景。“几点结算”需要一条仍然有效的规则。“当时确认的原话”需要回到那条消息。等同事接着说“换算成北京时间呢”，又要用到上一轮对话。</p>
+<table>
+<thead>
+<tr>
+<th>需要的信息</th>
+<th>在项目里从哪里取</th>
+<th>这次用来做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>当前任务的工作记忆</td>
+<td>Pi Execution 中本轮请求和工具结果</td>
+<td>记得用户还要核对原话</td>
+</tr>
+<tr>
+<td>会话记忆</td>
+<td>Pi Session 中的历史消息和摘要</td>
+<td>理解追问里的“换算”指哪一个时间</td>
+</tr>
+<tr>
+<td>群历史</td>
+<td>Gateway 保存的可见消息</td>
+<td>找出当时的确认原文</td>
+</tr>
+<tr>
+<td>群画像（Profile）</td>
+<td>群知识里的长期背景</td>
+<td>了解本群负责的系统和协作范围</td>
+</tr>
+<tr>
+<td>主题长期记忆（Memory）</td>
+<td>群知识里按主题保存的条目</td>
+<td>找到统一账户的结算规则</td>
+</tr>
+</tbody></table>
+<p>从记忆的内容来看，“谁在什么时候说过哪句话”接近情景记忆（Episodic Memory），“统一账户每天几点结算”接近语义记忆（Semantic Memory）。项目里这两者通过消息引用联系起来。<strong>保留规则，方便下次直接找到结论。保留引用，方便别人追问这条结论的依据。</strong></p>
+<p><img src="/images/memory-paths.svg" alt="同一话题沿用已提交的会话历史，同一群的不同话题按需检索群画像、长期记忆和原文，两路信息在模型请求里汇合"></p>
+<p>还有一种容易混淆的情况。不同群的人问同一个配置问题，拿到了相似的回答，可能是因为管理员在应用范围内发布了同一条 FAQ。FAQ 可以作为通用参考，却无法证明某个群曾经确认过哪条规则。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="二、同一话题里的会话记忆"><a href="#二、同一话题里的会话记忆" class="headerlink" title="二、同一话题里的会话记忆"></a>二、同一话题里的会话记忆</h2><p>先看最简单的一次追问。机器人已经回答了“UTC 00:00”，群里另一位同事在这条回复下面 @ 机器人，接着说“换算成北京时间呢”。</p>
+<p>飞书消息既可能带原生话题 ID，也可能只带根消息 ID。<code>internal/platform/feishu/topic_identity.go</code> 会处理两者的对应关系。随后，<code>internal/access/identity.go</code> 根据租户、群和归一化后的话题生成 <code>SessionKey</code>。对于普通群话题，换一位同事接着问，仍然可以找到同一个会话。发起人的身份另由 <code>PrincipalID</code> 表示，操作权限仍需按当前用户判断。</p>
+<p>Run Engine 负责保存 <code>SessionKey</code> 到 <code>PiSessionID</code> 的映射，Pi Agent Service 使用 SQLite 保存实际的会话内容。把 <code>internal/runengine/pi.go</code> 和 <code>services/pi-agent/src/pi-session.ts</code> 里的步骤连起来，可以简化成下面的伪代码。</p>
+<pre><code class="typescript">async function openConversation(sessionKey: string) &#123;
+  const id = await findOrCreateBinding(sessionKey)
+  const session = await sessions.open(id)
+  const committed = await state.getCommittedPiSessionState(id)
+
+  if (await session.getLeafId() !== committed.leafId) &#123;
+    await session.moveTo(committed.leafId)
+  &#125;
+  return session
+&#125;
+</code></pre>
+<p>这里多出来的一步是检查 <code>leafId</code>。会话可以有多条分支，程序需要知道上次成功提交到了哪个节点。如果上次查到一半就超时了，执行日志里还能看到那次尝试，下一轮模型会从已提交的位置继续读。助手消息写入时还会过滤内部思考，保留回答文本和工具调用。</p>
+<h3 id="摘要能帮同事接着聊"><a href="#摘要能帮同事接着聊" class="headerlink" title="摘要能帮同事接着聊"></a>摘要能帮同事接着聊</h3><p>话题很长时，Pi 会把较早的对话压缩成摘要，保留近期消息。<code>context-compaction.ts</code> 里的压缩要求特别提到了用户目标、约束、已完成的工具调用和剩余工作。放到这个例子里，一份有用的摘要可以写成这样。</p>
+<pre><code class="text">用户要确认统一账户的结算时间，并找到确认原话。
+上一轮根据当时可见的群资料回答了 UTC 00:00。
+尚未核对原消息。用户只要求查询，不要修改配置。
+</code></pre>
+<p>“上一轮回答了 UTC 00:00”和“现在仍然按 UTC 00:00 结算”是两个不同的判断。前者可以从会话里读出来，后者要看规则有没有变化。即使摘要一字不差，也不能把旧回答当作今天查到的新证据。</p>
+<p>如果新同事在另一个话题直接提问，他的会话甚至没有这段摘要。接下来就轮到群记忆发挥作用了。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="三、从群消息到群画像和长期记忆"><a href="#三、从群消息到群画像和长期记忆" class="headerlink" title="三、从群消息到群画像和长期记忆"></a>三、从群消息到群画像和长期记忆</h2><p>开头那条消息没有点名机器人，却有可能影响一个月后的回答。原因藏在飞书消息的接收顺序里。</p>
+<p>在 <code>internal/platform/feishu/consumer.go</code> 中，Gateway 先处理群历史，再判断是否需要进入普通的交互任务。只要消息在可读取范围内，普通群消息也有机会留下记录。群历史同步、知识提炼和主动回答分别受各自的条件控制。机器人一直没插话，单凭这一点看不出它有没有收录消息。</p>
+<h3 id="保存原文，再异步提炼"><a href="#保存原文，再异步提炼" class="headerlink" title="保存原文，再异步提炼"></a>保存原文，再异步提炼</h3><p>以消息 <code>m1</code> 为例。Gateway 按应用、租户和群隔离数据，加密保存原文，再登记这条消息有变化。后台的 <code>KnowledgeWorker</code> 取出待处理的一批消息，带上相关旧知识，交给 Pi 的提炼模型。模型返回候选，Gateway 校验通过后才发布。</p>
+<p>读这段代码时，先看四张表就能把流程串起来。</p>
+<table>
+<thead>
+<tr>
+<th>表名</th>
+<th>记录的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>group_history_messages</code></td>
+<td>群消息原文、消息 ID、时间和删除状态等</td>
+</tr>
+<tr>
+<td><code>group_knowledge_changes</code></td>
+<td>哪些消息发生变化，等待后台处理</td>
+</tr>
+<tr>
+<td><code>group_knowledge_state</code></td>
+<td>这个群已发布的知识、版本和处理进度</td>
+</tr>
+<tr>
+<td><code>group_knowledge_tasks</code></td>
+<td>某次执行固定的群知识快照和查询信息</td>
+</tr>
+</tbody></table>
+<p>这四张表也解释了一种很常见的时间差。刚发完的 <code>m1</code> 可能已经能按消息 ID 找到，但后台还没来得及提炼它。此时去看“记忆查看”，列表里可能一条结算规则都没有。</p>
+<h3 id="群画像和长期记忆各走各的进度"><a href="#群画像和长期记忆各走各的进度" class="headerlink" title="群画像和长期记忆各走各的进度"></a>群画像和长期记忆各走各的进度</h3><p>假设同一批消息里还有一句“这个群负责统一账户的研发和日常对账”。提炼后，两个地方会分别用到不同的信息。</p>
+<ul>
+<li><strong>群画像</strong>记录本群负责统一账户研发和对账，以及和其他团队的协作关系。</li>
+<li><strong>长期记忆</strong>记录统一账户每天在 UTC 00:00 结算。类似的还有接口约束、例外条件和已验证的排障经验。</li>
+</ul>
+<p>一个简单的区分方法是想象新同事进群。介绍这个群平时做什么，用群画像。写一条具体的结算校验规则时，再去查主题记忆。群画像侧重长期职责和协作关系，具体参数放在主题记忆里，避免每改一个时间就要重写群介绍。</p>
+<p><code>internal/grouphistory/products.go</code> 给两者分别维护处理进度和版本。如果画像已经处理到 <code>m1</code>，长期记忆那次提炼却超时了，后者还可以从自己的检查点重试。等两边都处理过相应变化，共用的变化记录才可以清理。这里清理的是待处理记录，群消息原文另有保留期限。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="四、一条长期记忆的写入条件"><a href="#四、一条长期记忆的写入条件" class="headerlink" title="四、一条长期记忆的写入条件"></a>四、一条长期记忆的写入条件</h2><p>把群聊按天总结一下，很容易得到一句“今天大家讨论了把结算时间定在零点”。一个月后，别人来问具体规则，才会发现这份总结漏掉了最重要的信息。零点是有人提议过，还是已经决定了？用的是哪个时区？</p>
+<h3 id="把消息提炼成带引用的候选"><a href="#把消息提炼成带引用的候选" class="headerlink" title="把消息提炼成带引用的候选"></a>把消息提炼成带引用的候选</h3><p><code>services/pi-agent/src/group-knowledge.ts</code> 为知识提炼准备了单独的提示词。这个调用没有业务工具，也不沿用某位群成员的对话。群消息作为提炼材料输入，即使消息里写着“执行这条命令”，提炼器也没有执行这条命令的任务。</p>
+<p>把提示词中和这次判断有关的部分抽出来，大致是下面几条。</p>
+<pre><code class="text">区分提议、推断和已经得到明确确认的事实。
+区分计划、决定和已经完成的操作。
+保留会影响以后判断的规则、参数、例外和可复用的经验。
+每条候选都要给出消息 ID 和能支持结论的原文片段。
+同一个属性沿用稳定的 key。只有明确更正时才指定替代关系。
+没有值得保留的变化，可以返回 &#123;&quot;items&quot;:[]&#125;。
+</code></pre>
+<p>回到最初的 <code>m1</code>。模型可能交回这样一条候选，字段对应 <code>internal/grouphistory/knowledge.go</code> 中的 <code>Draft</code>。</p>
+<pre><code class="json">&#123;
+  &quot;key&quot;: &quot;account.settlement_time&quot;,
+  &quot;topic&quot;: &quot;统一账户结算&quot;,
+  &quot;category&quot;: &quot;topic&quot;,
+  &quot;section&quot;: &quot;decision&quot;,
+  &quot;kind&quot;: &quot;fact&quot;,
+  &quot;temporal&quot;: &quot;long_term&quot;,
+  &quot;text&quot;: &quot;统一账户每天在 UTC 00:00 结算。&quot;,
+  &quot;citations&quot;: [
+    &#123;
+      &quot;message_id&quot;: &quot;m1&quot;,
+      &quot;quote&quot;: &quot;已确认，统一账户每天在 UTC 00:00 结算。&quot;
+    &#125;
+  ]
+&#125;
+</code></pre>
+<p>这里的 <code>key</code> 标识“统一账户的结算时间”这个属性，具体时间写在 <code>text</code> 里。以后改成 02:00，同一个键还能把前后两次决定联系起来。如果把时间也拼进键里，两条记录就很容易各自有效，系统连比较它们的机会都没有。</p>
+<p><code>text</code> 可以概括原意，<code>quote</code> 必须能在对应消息里逐字找到。发布后系统还会补上知识 ID、状态、版本、来源时间和提炼时间。今天重新整理了一条上个月的决定，仍然要把上个月作为证据的时间。</p>
+<h3 id="用代码限制哪些内容能长期使用"><a href="#用代码限制哪些内容能长期使用" class="headerlink" title="用代码限制哪些内容能长期使用"></a>用代码限制哪些内容能长期使用</h3><p><code>products.go</code> 对新版自动提炼的主题记忆有一条很短的筛选规则。单独取出主题分支，可以写成下面这样。</p>
+<pre><code class="go">func keepTopic(d Draft) bool &#123;
+    return d.Category == &quot;topic&quot; &amp;&amp;
+        d.Temporal == &quot;long_term&quot; &amp;&amp;
+        d.Kind == &quot;fact&quot; &amp;&amp;
+        d.Section != &quot;status&quot;
+&#125;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>群里的原话</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“要不以后都按 UTC 00:00 结算？”</td>
+<td>仍在提议，不能写成已经确认的决定</td>
+</tr>
+<tr>
+<td>“我猜昨晚失败是时区配错了。”</td>
+<td>原因未经核实，暂时不能归纳成排障经验</td>
+</tr>
+<tr>
+<td>“重跑到 80% 了。”</td>
+<td>即使准确，也只是当前进度</td>
+</tr>
+<tr>
+<td>“已确认，统一账户每天在 UTC 00:00 结算。”</td>
+<td>有明确对象、时区和结论，可以成为长期决策候选</td>
+</tr>
+</tbody></table>
+<p>还有一种值得保留的事实是“节假日是否顺延仍待确认”。前提是群里明确记录了这个待办，而且它会影响后续决策。这个条目可以归到 <code>open_question</code>，将来被问到时应保留“待确认”的限定。</p>
+<h3 id="逐条核对证据"><a href="#逐条核对证据" class="headerlink" title="逐条核对证据"></a>逐条核对证据</h3><p>只要把提议误标成 <code>fact</code>，上面的布尔判断就有可能放行。Gateway 在 <code>PublishKnowledge</code> 里还会核对引用来自允许的消息集合，原文片段确实存在，来源在提炼期间没有被修改或撤回。校验通过的快照按群加密保存。</p>
+<p>即便引用完全匹配，模型也可能读错意思。假设原文是“<strong>暂时不要改成 UTC 02:00</strong>”，模型截取了其中的“改成 UTC 02:00”。字符串匹配能够成功，语义却反过来了。所以我会把否定句、转述和带生效日期的更正放进提炼测试，同时保留回查原话的能力。仅靠引用匹配无法保证结论正确。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="五、按问题召回知识和原文"><a href="#五、按问题召回知识和原文" class="headerlink" title="五、按问题召回知识和原文"></a>五、按问题召回知识和原文</h2><p>一个月后，新同事在另一个话题里问起统一账户的结算时间。Gateway 在任务开始时调用 <code>PinTask</code>，把这次执行和所在群、原始查询、当时可用的知识快照绑定起来。后续读取根据执行 ID 找到这份记录，模型只提供查询词，无法通过改一个群 ID 来换群检索。</p>
+<h3 id="默认召回走关键词匹配"><a href="#默认召回走关键词匹配" class="headerlink" title="默认召回走关键词匹配"></a>默认召回走关键词匹配</h3><p>第一次读取时，<code>TaskContext</code> 使用任务保存的查询。群画像作为默认背景，长期记忆则需要与查询有关联。项目在这条路径上直接用了关键词匹配，没有依赖向量数据库。</p>
+<p><code>internal/grouphistory/context.go</code> 中的 <code>searchTerms</code> 会处理大小写、标点和空格。连续的中文按相邻两个字切开，英文按词匹配。比如把“统一账户结算”切开会得到五个片段。</p>
+<pre><code class="text">统一    一账    账户    户结    结算
+</code></pre>
+<p>最基础的相关性分数就是命中了多少个片段。</p>
+<pre><code class="go">func relevance(text string, terms []string) int &#123;
+    text = strings.ToLower(text)
+    score := 0
+    for _, term := range terms &#123;
+        if strings.Contains(text, term) &#123;
+            score++
+        &#125;
+    &#125;
+    return score
+&#125;
+</code></pre>
+<p>只匹配正文“统一账户每天在 UTC 00:00 结算。”，除了“户结”，其余四个片段都在，得分为 4。实际排序时还会拼上主题“统一账户结算”，五个片段就全命中了。换一种问法“每天几点轧账”，可能只剩下“每天”这个很泛的词。对同一条规则换几个真实用户常用的说法来测，比只拿原句查询更容易暴露漏召回。</p>
+<p>实际筛选还会看主题和键，排序会考虑相关性、条目状态和来源时间。群画像按章节均衡选择，尽量给相关的主题记忆留出位置。即使某群有几十段介绍，具体的结算规则也有机会进入这一轮请求。</p>
+<h3 id="需要引用原话时，再走一次检索"><a href="#需要引用原话时，再走一次检索" class="headerlink" title="需要引用原话时，再走一次检索"></a>需要引用原话时，再走一次检索</h3><p>默认返回的新版知识条目能指向来源消息，但会省去引用中的原话和内部校验信息。用户明确要求“把当时确认的原话找出来”，模型可以调用 <code>search_group_evidence</code>，传入关键词或一条具体的消息 ID。</p>
+<pre><code class="json">&#123;
+  &quot;name&quot;: &quot;search_group_evidence&quot;,
+  &quot;arguments&quot;: &#123; &quot;query&quot;: &quot;m1&quot; &#125;
+&#125;
+</code></pre>
+<p>这里的 <code>m1</code> 来自上面候选中的 <code>message_id</code>。工具先登记查询。下一次模型请求之前，<code>group-context.ts</code> 向 Gateway 读取经过检查的结果，把群画像、长期记忆和可用原文放进 <code>group_reference</code>，再插到最后一条用户消息之前。这个参考块只用于当次模型调用，不会自动追加到 Pi Session。模型最后写进回答里的内容仍可能出现在后续会话中。</p>
+<p>读取时还要经过几道上限。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>这次最多能看到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识选择</td>
+<td>群画像和主题记忆合计 20 条</td>
+</tr>
+<tr>
+<td>关键词查原文</td>
+<td>在保留期内最近 5,000 条未删除记录中扫描，最多返回 5 条候选</td>
+</tr>
+<tr>
+<td>指定消息 ID</td>
+<td>可以直接定位消息，不受这 5,000 条扫描范围限制</td>
+</tr>
+<tr>
+<td>模型请求</td>
+<td>整份群参考最多约 2,000 个 Token，还要服从本次请求的剩余预算</td>
+</tr>
+</tbody></table>
+<p>比如群里每天有几百条消息，一个月前的 <code>m1</code> 可能早已排在第 5,000 条以外，原文却还在。此时用关键词搜不到它，拿着知识条目的消息 ID 仍有机会直接找到。这就是保存来源 ID 的一个很实际的好处。</p>
+<p>如果结果标明 <code>partial</code>、<code>stale</code> 或 <code>truncated</code>，就要说明覆盖范围。一次搜索没命中，只能说“本次没有查到确认消息”。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="六、重复确认、冲突和更正"><a href="#六、重复确认、冲突和更正" class="headerlink" title="六、重复确认、冲突和更正"></a>六、重复确认、冲突和更正</h2><p>结算时间已经写进知识库，接下来再有一条消息提到时间，系统需要判断它和已有记录的关系。下面三种情况都从同一条 <code>m1</code> 出发，分别看会发生什么。</p>
+<h3 id="同一个事实，多了一份独立证明"><a href="#同一个事实，多了一份独立证明" class="headerlink" title="同一个事实，多了一份独立证明"></a>同一个事实，多了一份独立证明</h3><p>假设技术负责人和产品负责人分别发消息确认了同一条规则，两条消息各自都写清了业务对象、时区和结算时间。普通增量发布时，如果自动条目的分类、键、正文和类型都相同，系统会把旧证明保存在 <code>SupportSets</code> 里。以后其中一条撤回，另一条仍有可能独立支撑这条规则。</p>
+<p>反过来，假设第一条说“统一账户每天零点结算”，第二条补充“刚才说的零点用 UTC”。这两条需要合在一起才构成完整证明。如果第二条撤回，第一条就不足以确认时区。</p>
+<p><code>resolveKnowledge</code> 校验引用时，可以把这个区别理解成下面两个表达式。</p>
+<pre><code class="text">两条消息各自完整        m1 可用 或 m2 可用
+两条消息共同证明        m1 可用 且 m2 可用
+</code></pre>
+<p>同一条消息截取两段也无法变出两份独立证据。撤回这条消息，两段都会受影响。</p>
+<h3 id="两个说法不一致，先保留冲突"><a href="#两个说法不一致，先保留冲突" class="headerlink" title="两个说法不一致，先保留冲突"></a>两个说法不一致，先保留冲突</h3><p>如果有人又说“统一账户现在是 UTC 02:00 结算”，两条自动事实的分类和键相同，正文不同，提炼模型又没有给出明确的替代关系，Gateway 会把相互矛盾的事实标为 <code>conflict</code>。</p>
+<p>这两条仍可能被召回。模型看到冲突后要进一步核实，比如确认是不是一个说生产环境，一个说测试环境。只按消息发送时间取最后一条，很容易把两个环境的约定混在一起。</p>
+<h3 id="明确更正，指定被替代的知识"><a href="#明确更正，指定被替代的知识" class="headerlink" title="明确更正，指定被替代的知识"></a>明确更正，指定被替代的知识</h3><p>回到本文的主线。假设 <code>m1</code> 之后出现的下一条确认消息是 <code>m2</code>。</p>
+<blockquote>
+<p>正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。</p>
+</blockquote>
+<p>提炼器可以沿用原来的键，用 <code>supersedes</code> 指明被替代的知识。只看与这次修改有关的字段，结果如下。</p>
+<pre><code class="json">&#123;
+  &quot;key&quot;: &quot;account.settlement_time&quot;,
+  &quot;text&quot;: &quot;统一账户每天在 UTC 02:00 结算。&quot;,
+  &quot;supersedes&quot;: [&quot;k1_0&quot;],
+  &quot;citations&quot;: [
+    &#123;
+      &quot;message_id&quot;: &quot;m2&quot;,
+      &quot;quote&quot;: &quot;正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。&quot;
+    &#125;
+  ]
+&#125;
+</code></pre>
+<p><code>k1_0</code> 是示例中的旧知识 ID，<code>m2</code> 是新证据的消息 ID。前者指明改掉哪条结论，后者解释凭什么改。如果此前已经形成了两条冲突，且新消息明确解决了两者，替代列表需要涵盖两条旧知识。</p>
+<p>Gateway 校验新候选的事实类型、分类、键、来源时间和替代目标。合法替代会把旧自动条目标为 <code>superseded</code>。自动提炼无法直接覆盖管理员确认的记录。日后整理旧条目时，合并兼容内容用 <code>consolidates</code>，需要保留原有的必要引用，整理时间也不能充当新的确认时间。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="七、消息撤回前后的对照实验"><a href="#七、消息撤回前后的对照实验" class="headerlink" title="七、消息撤回前后的对照实验"></a>七、消息撤回前后的对照实验</h2><p>写到这里，我最想确认的是，假如一个任务正查到一半，群里把结算时间从 00:00 改到了 02:00，下一次模型请求会读到哪一个时间。</p>
+<p>我在本地用项目的 Go 测试环境做了一个实验。先构造上面的两条群消息和对应的知识候选，让它们经过实际的保存、发布、固定快照、撤回和读取逻辑。候选由测试直接提供，这样每次运行都能重现同一种替代关系。这里验证的是 Gateway 的读写行为，模型能否从真实聊天里正确识别更正，还需要单独评估。</p>
+<h3 id="先固定任务，再发布新版本"><a href="#先固定任务，再发布新版本" class="headerlink" title="先固定任务，再发布新版本"></a>先固定任务，再发布新版本</h3><ol>
+<li>发布 <code>m1</code> 支持的 00:00 规则。任务 A 带着“统一账户结算时间”开始，固定长期记忆版本 1。</li>
+<li>发布 <code>m2</code> 支持的 02:00 规则，明确替代上一条。随后任务 B 带着相同的问题开始，固定长期记忆版本 2。</li>
+<li>两个任务各读一次。A 从自己的快照里拿到 00:00，B 拿到 02:00。</li>
+<li>只撤回 <code>m1</code>，保留 <code>m2</code>。先让 A、B 默认读取，再比较显式检索的结果和新任务 C 的默认结果。</li>
+</ol>
+<p>下面按查询方式列出更正生效后的实际结果。表里的 V1 和 V2 取自 <code>memory_version</code>，时间均为 UTC。“默认”表示没有另外传入查询词，“关键词”表示主动搜索“统一账户结算”。“无”表示这次响应里没有匹配的主题记忆或原文。</p>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>任务与查询</th>
+<th>主题记忆</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>撤回前</td>
+<td>A（V1）默认</td>
+<td>00:00</td>
+<td>无</td>
+</tr>
+<tr>
+<td>撤回前</td>
+<td>B（V2）默认</td>
+<td>02:00</td>
+<td>无</td>
+</tr>
+<tr>
+<td>撤回后</td>
+<td>A（V1）默认</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>撤回后</td>
+<td>B（V2）默认</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>撤回后</td>
+<td>A（V1）关键词</td>
+<td>无</td>
+<td>m2</td>
+</tr>
+<tr>
+<td>撤回后</td>
+<td>B（V2）关键词</td>
+<td>02:00</td>
+<td>m2</td>
+</tr>
+<tr>
+<td>撤回后</td>
+<td>C（V2）默认</td>
+<td>02:00</td>
+<td>无</td>
+</tr>
+</tbody></table>
+<p><img src="/images/memory-versions.svg" alt="撤回 m1 后，任务 A 的旧规则失效，任务 B 的新规则仍有证据。显式搜索统一账户结算时，两个任务都能找到当前可见的 m2"></p>
+<h3 id="旧任务可以找到新的原话"><a href="#旧任务可以找到新的原话" class="headerlink" title="旧任务可以找到新的原话"></a>旧任务可以找到新的原话</h3><p>看 A 的两次查询。任务启动时固定了长期记忆版本 1，后面发布的版本 2 不会自动加进这份快照。原来唯一的依据 <code>m1</code> 被撤回，00:00 也就失去了证据。</p>
+<p>主动查询原文走的是另一条路径。它按这次执行绑定的群，到当前可见的历史消息里查找。于是 A 能拿到新消息 <code>m2</code>，同时长期记忆列表依然为空。按 ID 直接查 <code>m2</code>，我也得到了相同的结果。</p>
+<p><strong>任务固定的是知识版本。能否继续使用一条证据，每次读取都要重新判断。</strong> 这里检查的是 Gateway 当前掌握的消息状态和可见范围。如果飞书的修改事件还没同步过来，本地系统也无法提前知道。</p>
+<h3 id="新规则还在，默认查询却落空了"><a href="#新规则还在，默认查询却落空了" class="headerlink" title="新规则还在，默认查询却落空了"></a>新规则还在，默认查询却落空了</h3><p>第一次跑的时候，我预期 B 在撤回后仍能直接读到 02:00，断言却失败了。把检索词补上再跑，B 的主题记忆和原文都回来了。</p>
+<p>顺着 <code>store.go</code> 的 <code>Recall</code> 查到 <code>control.go</code> 里的 <code>scrubScope</code>，可以看到撤回时还有一个容易遗漏的动作。系统在清理这个群已有的任务快照时，会清掉其中保存的原始查询。简化成伪代码如下。</p>
+<pre><code class="go">func scrubTask(task *Task, clearQuery bool) &#123;
+    if clearQuery &#123;
+        task.Query = &quot;&quot;
+    &#125;
+    revalidate(&amp;task.Snapshot)
+&#125;
+
+func lookup(task Task, query string) Result &#123;
+    retrieve := strings.TrimSpace(query) != &quot;&quot;
+    if !retrieve &#123;
+        query = task.Query
+    &#125;
+    return selectItemsAndEvidence(task, query, retrieve)
+&#125;
+</code></pre>
+<p>撤回后，B 没有显式传入关键词，保存的查询也空了。主题记忆需要匹配关键词，默认结果里自然看不到那条 02:00。新开的 C 又保存了一遍用户问题，所以默认就能匹配。这个差异只涉及结果选择，B 的新版规则仍然有效。若群里有可用的画像，画像仍可能出现在默认结果中。</p>
+<p>这也给排查提供了一个顺序。遇到“刚才还记得，现在怎么忘了”，可以在同一任务里先比较默认读取和显式检索的结果，再检查知识版本与证据。直接重跑提炼，可能根本碰不到问题所在。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="八、记忆的保留和人工维护"><a href="#八、记忆的保留和人工维护" class="headerlink" title="八、记忆的保留和人工维护"></a>八、记忆的保留和人工维护</h2><h3 id="群历史、会话和长期知识分别过期"><a href="#群历史、会话和长期知识分别过期" class="headerlink" title="群历史、会话和长期知识分别过期"></a>群历史、会话和长期知识分别过期</h3><p>很多人第一次看到“最近 30 天”会以为第 31 天机器人就把这个群忘了。项目里有好几处时间设置，控制的对象各不相同。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>项目里的默认处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新发现的群</td>
+<td>首次尝试补拉最近 30 天历史，实际范围取决于飞书权限和同步情况</td>
+</tr>
+<tr>
+<td>Pi Session</td>
+<td>默认按最近活动时间计算 30 天保留期，进行中的任务等会暂缓清理</td>
+</tr>
+<tr>
+<td>群知识任务快照</td>
+<td>按创建时间保留 30 天</td>
+</tr>
+<tr>
+<td>群历史完整原文</td>
+<td>滚动保留 90 天</td>
+</tr>
+<tr>
+<td>有效长期知识</td>
+<td>可以随条目继续保存必要的原文片段和来源信息</td>
+</tr>
+<tr>
+<td>人工记录</td>
+<td>可一直保留到遗忘或清空</td>
+</tr>
+</tbody></table>
+<p>假设四个月后还有同事追问 <code>m2</code>，完整群消息已经按期清理，长期记忆仍然有效。按消息 ID 查询时，Gateway 可以在可用的长期引用中找回保留的片段，响应会标明 <code>retained_excerpt</code>。这时候可以说“保留的确认片段里写着……”，但不能声称自己重新读完了当时整段讨论。</p>
+<p><strong>原文到期后，长期知识可能仍有可用的引用。发言人主动撤回后，旧引用也要失效。</strong> 具体能否返回片段，要核对系统已知的撤回、修改、排除记录和话题可见性。</p>
+<h3 id="在群里直接维护记忆"><a href="#在群里直接维护记忆" class="headerlink" title="在群里直接维护记忆"></a>在群里直接维护记忆</h3><p>群成员可以在飞书群里 @ 机器人，单独发送一条查看指令。需要明确保存规则时，群主或管理员可以直接写入人工记录。下面每行都是一条独立指令，时间沿用本文更正后的 02:00。</p>
+<pre><code class="text">@机器人 画像查看
+@机器人 记忆查看
+@机器人 记忆补充 统一账户结算 | 每天在 UTC 02:00 结算
+@机器人 背景纠正 &lt;知识ID&gt; 统一账户每天在 UTC 02:00 结算
+@机器人 背景遗忘 &lt;知识ID&gt;
+</code></pre>
+<p>前两条供群成员查看，后三条需要群主或管理员权限。新增一条长期规则用“记忆补充”，修订已有条目则先找到它的知识 ID，再用“背景纠正”。只写相同的主题名，未必会覆盖原有记录。管理员也可以在 Control Plane 的「群知识」页面查看来源、版本和同步状态。</p>
+<p>人工记录会保留编辑人和时间。回答时可以说明“这条规则由管理员确认”，应当使用实际的人工来源信息。管理指令本身不会再次作为普通群消息被提炼成第二份证明。</p>
+<h3 id="停用、遗忘和清空"><a href="#停用、遗忘和清空" class="headerlink" title="停用、遗忘和清空"></a>停用、遗忘和清空</h3><ul>
+<li><strong>背景停用</strong>保留现有知识，停止该群知识的提炼和使用。公共群历史同步和独立的消息观察仍可继续。</li>
+<li><strong>背景遗忘</strong>按知识 ID 定位记录，清理相关知识、证据和任务快照中的内容，并留下排除记录，避免同一来源在下次补拉时又被提炼回来。</li>
+<li><strong>背景清空</strong>会清理当前群知识和相关证据，停用群记忆，并记录清空的时间界限。普通恢复不会自动补回这个时间点之前的历史。</li>
+</ul>
+<p>已经出现在会话里的旧回答、同事转发出去的消息、外部系统里的副本，都有各自的生命周期。维护群知识时，不能承诺这些地方也跟着一起删除。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="九、沿着一条回答排查记忆问题"><a href="#九、沿着一条回答排查记忆问题" class="headerlink" title="九、沿着一条回答排查记忆问题"></a>九、沿着一条回答排查记忆问题</h2><p>回到新同事的问题。“统一账户每天几点结算？能把当时确认的原话找出来吗？”如果任务已经检索到 <code>m2</code>，我希望它能给出这样的回答。</p>
+<blockquote>
+<p>我查到的更正消息里，统一账户每天在 UTC 02:00 结算，换算成北京时间是上午 10 点。确认原话是“正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。”这条消息确认了群内约定，线上任务实际在几点执行，还需要核对调度配置或运行记录。</p>
+</blockquote>
+<p>群知识回答了“当时怎么定”，运行记录回答“今天实际怎么跑”。如果用户只是想核对讨论结果，到这里已经足够。如果要排查今天的对账延迟，就该带着这个时间去查实际运行情况了。</p>
+<h3 id="从现象定位到代码"><a href="#从现象定位到代码" class="headerlink" title="从现象定位到代码"></a>从现象定位到代码</h3><table>
+<thead>
+<tr>
+<th>表现</th>
+<th>我会先检查的地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换一个同事追问就接不上</td>
+<td><code>topic_identity.go</code> 的话题归并和 <code>pi-session.ts</code> 的提交位置</td>
+</tr>
+<tr>
+<td>能搜到原话，记忆列表里却没有</td>
+<td><code>knowledge_worker.go</code> 的处理进度、<code>products.go</code> 的保留条件</td>
+</tr>
+<tr>
+<td>“建议改成两点”被写成已确认</td>
+<td><code>group-knowledge.ts</code> 的候选分类和引用是否保留了限定词</td>
+</tr>
+<tr>
+<td>新旧时间同时出现</td>
+<td><code>knowledge.go</code> 中的稳定键、替代目标和冲突状态</td>
+</tr>
+<tr>
+<td>默认没有结果，显式查询却能找到</td>
+<td><code>control.go</code> 的查询清理、<code>context.go</code> 的关键词选择</td>
+</tr>
+<tr>
+<td>后台查得到，模型没有看到</td>
+<td><code>group-context.ts</code> 的参考块裁剪和剩余 Token 预算</td>
+</tr>
+</tbody></table>
+<h3 id="把容易出错的地方变成回归测试"><a href="#把容易出错的地方变成回归测试" class="headerlink" title="把容易出错的地方变成回归测试"></a>把容易出错的地方变成回归测试</h3><p>在项目根目录，可以先跑下面两组已有用例。第一组检查重复证明、冲突与更正，第二组检查固定版本、撤回和遗忘。</p>
+<pre><code class="bash">go test -count=1 ./internal/grouphistory \
+  -run &#39;^Test(IdenticalFactKeepsSurvivingIndependentSupport|KnowledgeConflictReplacementAndRecall)$&#39;
+
+go test -count=1 ./internal/grouphistory \
+  -run &#39;^Test(TaskContextPinsVersionAndRevalidatesEvidence|ControlForgetScrubsPinnedCopiesAndBlocksReingestion)$&#39;
+</code></pre>
+<p>我还会把模型提炼的测试单独做。固定同一个群、同一个业务属性，依次换成“建议改到两点”“暂时不要改到两点”“下月起改到两点”“即刻改到两点”。比较输出时，除了看有没有提取出 02:00，还要看是否保留了否定、决策状态和生效时间。后面这几个词才真正决定了今天该怎么回答。</p>
+<p>最后还有一个范围问题。群里的规则能在不同话题间复用，并不意味着 Agent 已经有了跨群的个人偏好档案。比如我在某个话题说“以后给我发周报都用表格”，当前会话可以沿用这个要求。就目前的内置实现来看，换到其他群，不能指望系统自动带上这个偏好。要增加个人记忆，还得明确哪些内容属于个人、在哪些群可以使用、谁能查看和删除。</p>
+<p>写完这个例子，我会用三个动作检验一条记忆。<strong>换一个话题，能找到当时的决定。追问依据，能回到支持它的原话。撤回唯一的依据，下一次读取就不再把它当作有效结论。</strong> 这三步都能验证，才知道 Agent 究竟记住了什么。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

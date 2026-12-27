@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="716" viewBox="0 0 880 716" role="img" aria-labelledby="title desc">
+  <title id="title">撤回旧消息后，两个任务能查到什么</title>
+  <desc id="desc">旧消息 m1 确认零点，m2 更正为两点。撤回 m1 后，两个已开始的任务都丢失了默认查询词。再次显式搜索统一账户结算时，任务 A 固定在记忆版本 1，原规则失效，任务 B 固定在版本 2，能读到两点的结论。两者均能查到原话 m2。</desc>
+  <rect width="880" height="716" rx="20" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d">
+    <text x="32" y="52" font-size="32" font-weight="600">撤回旧消息后再查一次</text>
+    <text x="848" y="51" text-anchor="end" font-size="25" fill="#425a72">结算时间均为 UTC</text>
+    <path d="M120 108H740" fill="none" stroke="#a9bdca" stroke-width="4"/>
+    <circle cx="120" cy="108" r="12" fill="#17324d"/>
+    <circle cx="440" cy="108" r="12" fill="#007b68"/>
+    <circle cx="740" cy="108" r="12" fill="#ae621c"/>
+    <g text-anchor="middle">
+      <g font-size="28" font-weight="600">
+        <text x="120" y="159">m1 确认</text>
+        <text x="440" y="159" fill="#006652">m2 更正</text>
+        <text x="740" y="159" fill="#864808">撤回 m1</text>
+      </g>
+      <text x="120" y="200" font-size="28">00:00</text>
+      <text x="440" y="200" font-size="28" fill="#006652">02:00</text>
+      <text x="740" y="200" font-size="27" fill="#864808">保留 m2</text>
+      <rect x="32" y="235" width="816" height="104" rx="13" fill="#fff5e7" stroke="#d8b280" stroke-width="2"/>
+      <text x="440" y="277" font-size="29" font-weight="600" fill="#814612">已有任务保存的查询词被清空</text>
+      <text x="440" y="316" font-size="27" fill="#70411c">A、B 默认读取时都没有匹配到这条规则</text>
+      <path d="M440 340V372" stroke="#738ea1" stroke-width="4"/>
+      <rect x="32" y="372" width="816" height="74" rx="14" fill="#17324d"/>
+      <text x="440" y="420" font-size="29" font-weight="600" fill="white">两个任务都显式搜索“统一账户结算”</text>
+      <path d="M227 446V478M653 446V478" fill="none" stroke="#738ea1" stroke-width="4"/>
+      <rect x="32" y="478" width="390" height="158" rx="14" fill="white" stroke="#b1c6d5" stroke-width="2"/>
+      <rect x="458" y="478" width="390" height="158" rx="14" fill="#dcf1ed" stroke="#79b8ad" stroke-width="2"/>
+      <text x="227" y="522" font-size="29" font-weight="600">任务 A · 记忆版本 1</text>
+      <text x="227" y="568" font-size="28">旧规则失效</text>
+      <text x="227" y="608" font-size="28">可查到原话 m2</text>
+      <g fill="#006652">
+        <text x="653" y="522" font-size="29" font-weight="600">任务 B · 记忆版本 2</text>
+        <text x="653" y="568" font-size="28">规则仍为 02:00</text>
+        <text x="653" y="608" font-size="28">可查到原话 m2</text>
+      </g>
+      <text x="440" y="686" font-size="27" font-weight="600">新任务 C 用原问题默认读取，也能找到 02:00。</text>
+    </g>
+  </g>
+</svg>
