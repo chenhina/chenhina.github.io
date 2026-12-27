@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>面试中如何讲清 1Token Claw 这个 AI Agent 项目 | HBlog</title>
+    <meta name="author" content="Hina" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>HBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;HBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>面试中如何讲清 1Token Claw 这个 AI Agent 项目</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/28
+        </span>
+        
+        <span class="category">
+            <a href="/categories/AI/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                AI
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/LLM/" style="color: #00bcd4">
+                    LLM
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>“如果 Agent 已经提交了 PR，飞书却没收到回复，你会让它再跑一遍吗？”</p>
+<p>讲 <code>1token-claw</code> 时，我喜欢从这个问题切进去。它能把两件平时很容易混在一起的事分开。代码可能早就提交成功了，失败的是最后一步消息投递。如果重试的起点选错了，用户等来的可能是第二个 PR。</p>
+<p>前面几篇分别写了提示词、上下文、记忆、召回和评估。这次把它们串成一次项目面试。先用 90 秒介绍项目，再跟着一条飞书提问走完执行流程，最后展开四个可以追问到代码和测试的开发难点。</p>
+<span id="more"></span>
+
+<style>
+.article h1, .article .content h2, .article .content h3 { word-break: normal; scroll-margin-top: 68px; }
+.article .content > h2 { margin-top: 1.6em; }
+.article .content > p > img { max-width: 100%; height: auto; }
+.article .content > table { display: block; overflow-x: auto; line-height: 1.7; }
+.article .content > table td:first-child { white-space: nowrap; }
+.article .content :is(p, li, td) code { overflow-wrap: anywhere; }
+.article .content pre > code { display: block; overflow: auto; white-space: pre; line-height: 1.7; padding: 1em; }
+@media (max-width: 650px) {
+  .article h1 { font-size: clamp(20px, 6.5vw, 30px); text-wrap: balance; }
+  .article .content > table tr :is(th, td):first-child { white-space: normal; }
+  .article .content > table { display: table; width: 100%; font-size: 14px; }
+  .article .content > table tr :is(th, td) { min-width: 0; padding: 7px 5px; overflow-wrap: anywhere; }
+  .article .content > table tr :is(th, td):first-child { min-width: 4.8em; }
+  .article .content > table tr td code { white-space: normal; font-size: 12px; padding: 2px; }
+  .article .content > table tr :is(th, td):nth-child(2) { min-width: 2.9em; }
+  .article .content > table tr :nth-child(2)[align="right"] { white-space: nowrap; }
+  .article .content > table tr :nth-child(2)[align="right"] + :last-child { white-space: nowrap; }
+  .article .content > table tr :is(th, td):nth-child(3) { min-width: 4.5em; }
+}
+</style>
+
+<h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><ul>
+<li><a href="#%E4%B8%80%E3%80%81%E7%94%A8-90-%E7%A7%92%E4%BB%8B%E7%BB%8D%E9%A1%B9%E7%9B%AE">一、用 90 秒介绍项目</a></li>
+<li><a href="#%E4%BA%8C%E3%80%81%E5%9C%A8%E7%99%BD%E6%9D%BF%E4%B8%8A%E7%94%BB%E5%87%BA%E4%B8%89%E4%B8%AA%E6%9C%8D%E5%8A%A1">二、在白板上画出三个服务</a></li>
+<li><a href="#%E4%B8%89%E3%80%81%E4%BB%8E%E4%B8%80%E5%8F%A5%E7%BE%A4%E8%81%8A%E6%8F%90%E9%97%AE%E8%B5%B0%E5%88%B0%E5%8E%9F%E8%AF%9D%E9%80%81%E8%BE%BE">三、从一句群聊提问走到原话送达</a></li>
+<li><a href="#%E5%9B%9B%E3%80%81%E7%BB%99%E9%9D%A2%E8%AF%95%E9%87%8C%E7%9A%84%E6%95%B0%E5%AD%97%E5%8A%A0%E4%B8%8A%E6%B5%8B%E8%AF%95%E6%9D%A1%E4%BB%B6">四、给面试里的数字加上测试条件</a></li>
+<li><a href="#%E4%BA%94%E3%80%81%E6%8A%95%E9%80%92%E5%A4%B1%E8%B4%A5%E5%90%8E%E6%80%8E%E6%A0%B7%E9%81%BF%E5%85%8D%E9%87%8D%E5%A4%8D%E6%89%A7%E8%A1%8C">五、投递失败后怎样避免重复执行</a></li>
+<li><a href="#%E5%85%AD%E3%80%81%E5%9B%9B%E8%BD%AE%E9%95%BF%E4%BB%BB%E5%8A%A1%E7%9A%84%E5%85%AB%E5%B0%8F%E6%97%B6%E8%8A%B1%E5%9C%A8%E5%93%AA%E9%87%8C">六、四轮长任务的八小时花在哪里</a></li>
+<li><a href="#%E4%B8%83%E3%80%81%E5%8E%9F%E6%96%87%E5%B7%B2%E7%BB%8F%E6%8E%92%E8%BF%9B%E5%89%8D%E4%BA%94%EF%BC%8C%E6%A8%A1%E5%9E%8B%E5%8D%B4%E6%B2%A1%E7%9C%8B%E5%88%B0">七、原文已经排进前五，模型却没看到</a></li>
+<li><a href="#%E5%85%AB%E3%80%81%E4%BB%A3%E7%A0%81%E6%A3%80%E7%B4%A2%E5%92%8C%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E6%81%A2%E5%A4%8D%E6%80%8E%E6%A0%B7%E6%8F%90%E9%80%9F">八、代码检索和工作空间恢复怎样提速</a></li>
+<li><a href="#%E4%B9%9D%E3%80%81%E6%8E%A5%E4%BD%8F%E8%BF%BD%E9%97%AE%EF%BC%8C%E6%8A%8A%E7%BB%8F%E5%8E%86%E5%86%99%E8%BF%9B%E7%AE%80%E5%8E%86">九、接住追问，把经历写进简历</a></li>
+</ul>
+<p>我把开场、八步流程和追问做成了<a href="/practice/1token-claw/">项目面试练习页</a>。可以先隐藏讲稿，给自己 90 秒讲一遍，再随机抽一道追问。</p>
+<h2 id="一、用-90-秒介绍项目"><a href="#一、用-90-秒介绍项目" class="headerlink" title="一、用 90 秒介绍项目"></a>一、用 90 秒介绍项目</h2><p>如果面试官问“最近做过什么 AI 项目”，我会先讲一个同事在工作里遇到的场景。</p>
+<blockquote>
+<p>我参与的 1Token Claw 是一个接入飞书群聊的企业任务助手。比如同事想查一条改过好几次的结算规则，除了知道今天几点结算，他还需要找到当时确认改动的原话。机器人可以先查群知识，再回到原始消息核对依据。遇到研发任务，它也能在授权范围内查代码、执行工具、提交 PR，把结果发回原话题。</p>
+<p>我想重点讲两件事。第一件是任务执行到一半，某个环节失败了怎么办。我们的 Go 网关负责接收消息、保存任务和调度。同一个会话按顺序执行，不同会话可以并行。TypeScript 写的 Pi Agent 负责调用模型和工具。执行完成后，网关先存下最终结果，再往飞书发。这样即使发送失败，也能单独补发。</p>
+<p>第二件是怎么判断 Agent 看过的资料有没有帮助。我们从一个群里选了 15 道问题，固定模型，在单轮、不开工具的条件下做对照。加入群背景后，完整符合预期的回答从 5 道增加到 14 道，平均每题也多用了大约 3,024 个 Token。接下来就值得研究，哪些内容应该提前放进去，哪些应该等模型需要时再查。</p>
+</blockquote>
+<p>开场说到这里就可以停一下。对方如果关注后端，通常会接着问任务如何调度、断线如何恢复。关注 Agent 效果的人，往往会问评测集怎么选、原文怎么查。</p>
+<p>这段话用“我们”描述团队的实现。轮到介绍个人职责时，我会补充自己实际做过的一项决定。例如负责过投递模块，就画出第一次发送和重试的顺序，解释为什么把保存结果放在发送之前。亲手做过的取舍，通常比完整背诵一套架构更容易讲清楚。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="二、在白板上画出三个服务"><a href="#二、在白板上画出三个服务" class="headerlink" title="二、在白板上画出三个服务"></a>二、在白板上画出三个服务</h2><p>我会先画飞书和 Gateway，再画 Pi Agent。等讲到“模型凭什么能调用这个工具”，再补上 Control Plane。这样每画一个服务，都有一个具体的问题要解释。</p>
+<p><img src="/images/claw-interview-flow.svg" alt="飞书经长连接把提问交给 Go 网关，由网关中的 Run Engine 调用 Pi Agent。Pi 根据授权选择模型与工具，网关保存最终结果再投递回飞书"></p>
+<h3 id="Go-Message-Gateway-管任务"><a href="#Go-Message-Gateway-管任务" class="headerlink" title="Go Message Gateway 管任务"></a>Go Message Gateway 管任务</h3><p>飞书 SDK 通过长连接把事件交给网关。网关处理消息、附件和身份，将受理的任务写进 SQLite 的 <code>gateway.db</code>。调度器负责选出可以开始的任务。内置的 Run Engine 负责与 Pi 通信，包括绑定会话、提交执行、消费事件和读取快照。</p>
+<p>这里要分清三个对象。用户的消息被系统接下后，形成一份持久化任务，项目里叫 Accepted Work。Agent 为这个请求做的计算叫 Agent Run。把最终结果送到飞书叫 Platform Delivery。运行结束后，还可能有一次或多次发送尝试。</p>
+<h3 id="TypeScript-Pi-Agent-管模型会话"><a href="#TypeScript-Pi-Agent-管模型会话" class="headerlink" title="TypeScript Pi Agent 管模型会话"></a>TypeScript Pi Agent 管模型会话</h3><p>Pi 保存模型对话，选择模型，准备<a href="/2026/12/26/AI-Agent-Prompt-Engineering/">系统提示词</a>、会话历史和外部知识，再驱动模型与工具交替执行。一次用户提问可能要请求模型好几次。比如第一轮模型提出查证据，第二轮看到了原文，才有条件给出最终回答。</p>
+<p>这也是两个服务都要保存状态的原因。网关要知道任务有没有做完、答案发出去没有。Pi 要知道对话走到了哪里，哪些工具已经返回，模型下一次请求需要看到什么。</p>
+<h3 id="Control-Plane-管能力和授权"><a href="#Control-Plane-管能力和授权" class="headerlink" title="Control Plane 管能力和授权"></a>Control Plane 管能力和授权</h3><p>管理员在这里维护 Skills、CLI、MCP 服务和凭证。Pi 每次执行都会重新读取可用能力。某个资源被停用或者缺少可用凭证时，对应工具可以从本轮工具集里移除。运行时在实际调用前还会检查操作权限。</p>
+<p>举个例子，同事问“这个 PR 为什么没通过”，和“修好后帮我提交”，可能都要查代码。能读代码和能向仓库写入是两项不同的权限。模型负责提出下一步操作，最终能否执行要由程序判断。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="三、从一句群聊提问走到原话送达"><a href="#三、从一句群聊提问走到原话送达" class="headerlink" title="三、从一句群聊提问走到原话送达"></a>三、从一句群聊提问走到原话送达</h2><p>沿用<a href="/2026/12/27/AI-Agent-Memory-Engineering/">群记忆那篇文章</a>里虚构的两条消息。两次讨论发生在同一个群不同的时间。</p>
+<pre><code class="text">m1  已确认，统一账户每天在 UTC 00:00 结算。
+m2  正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。
+</code></pre>
+<p>一位新同事另开话题，发来一条消息。</p>
+<blockquote>
+<p>@机器人 统一账户现在每天几点结算？把更正的那条原话也贴一下。</p>
+</blockquote>
+<p>我会把这条请求拆成八步。下面走的是普通群聊里显式提及机器人的交互路径。</p>
+<h3 id="第一步，接收消息并确定会话"><a href="#第一步，接收消息并确定会话" class="headerlink" title="第一步，接收消息并确定会话"></a>第一步，接收消息并确定会话</h3><p>Gateway 识别租户、群、发送人、话题、提及和引用。默认情况下，普通群消息可以成为群历史证据。启用群级主动回答是另一条路径，这次用户直接提到了机器人。</p>
+<p>如果另一位同事也在这个话题里追问，系统要知道两个人在接着聊同一件事，同时要保留各自的身份。把 <code>internal/access/identity.go</code> 的派生逻辑简化一下，就能看出区别。</p>
+<pre><code class="text">PrincipalID    租户 + 用户
+SessionKey     租户 + 群 + 归一化后的话题
+无话题时        租户 + 群 + 用户
+</code></pre>
+<p>实际代码还使用不同的命名空间和 HMAC 派生标识。同一话题可以共享讨论上下文，调用外部工具仍要看当前是谁发起的。</p>
+<h3 id="第二步，查重并持久化任务"><a href="#第二步，查重并持久化任务" class="headerlink" title="第二步，查重并持久化任务"></a>第二步，查重并持久化任务</h3><p>飞书可能重复投递同一个事件。网关在事务里按 <code>event_id</code> 查重，已存在就返回原任务。新事件继续做容量检查，将任务内容加密后写入数据库。写入成功，这条消息才算正式受理。</p>
+<p>两条文字完全相同的提问也可能是用户有意又问了一遍。按平台事件标识去重，可以保留这种区别。</p>
+<h3 id="第三步，调度并启动执行"><a href="#第三步，调度并启动执行" class="headerlink" title="第三步，调度并启动执行"></a>第三步，调度并启动执行</h3><p>同一个会话一次只运行一个任务。用户接着问“那之前是什么时间”，这个问题需要排在前一个回答后面。其他会话可以并行。</p>
+<p>任务被认领后，网关根据稳定的幂等键派生执行标识。在启动 Pi 之前，<code>PinTask</code> 先把这次执行绑定到应用、租户、群、原始问题和知识快照。接着 Run Engine 找到对应的 Pi Session，通过 HTTP 幂等提交执行，并用 SSE 跟踪进度。</p>
+<p>如果连接刚好在提交后中断，网关重试时沿用相同的幂等键。这样 Pi 就能识别前后两次请求指向同一次执行。</p>
+<h3 id="第四步，选择模型"><a href="#第四步，选择模型" class="headerlink" title="第四步，选择模型"></a>第四步，选择模型</h3><p>Pi 会参考当前问题、近期对话以及附件信息。查询一项明确的规则，通常属于 <code>CHAT</code>。如果换成“检查一个月的结算异常，定位根因并修复代码”，就更适合 <code>WORK</code>。</p>
+<p>简单查询也可以调用工具，复杂只读分析也可能需要 <code>WORK</code>。两个路由配置成同一个执行模型时，还能省掉分类请求。</p>
+<h3 id="第五步，准备第一轮模型输入"><a href="#第五步，准备第一轮模型输入" class="headerlink" title="第五步，准备第一轮模型输入"></a>第五步，准备第一轮模型输入</h3><p>系统把当前任务、历史对话、可用工具以及群参考放进上下文。群知识使用关键词匹配，中文按相邻双字切分。画像和主题记忆合计最多 20 条。符合条件时，再按剩余空间补充最多 3 条管理员已发布的应用 FAQ。</p>
+<p>到这里，模型可能已经看到“每天 UTC 02:00 结算”。但用户还需要更正原话。刚才那句浓缩过的知识不能直接加上引号就交给用户。</p>
+<h3 id="第六步，按需查原文"><a href="#第六步，按需查原文" class="headerlink" title="第六步，按需查原文"></a>第六步，按需查原文</h3><p>假设第一轮参考中给出了来源编号 <code>m2</code>，模型可以发起下面的工具调用。</p>
+<pre><code class="json">&#123;
+  &quot;name&quot;: &quot;search_group_evidence&quot;,
+  &quot;arguments&quot;: &#123; &quot;query&quot;: &quot;m2&quot; &#125;
+&#125;
+</code></pre>
+<p>工具先登记待查内容。下一轮构建上下文时，<code>group-context.ts</code> 才真正加载本群参考，按剩余预算裁剪，再交给模型。精确 ID 查到的是对应消息。没有 ID 时，也可以用关键词在最近最多 5,000 条候选中检索，最多保留 5 条原文。</p>
+<p>为了验证这个例子，我把两条虚构消息和对应的知识写进临时测试库，跑了项目的 <code>PinTask</code>、<code>TaskContext</code> 和 <code>Recall</code>。其中 <code>Recall</code> 在这里指消息撤回。</p>
+<table>
+<thead>
+<tr>
+<th>测试步骤</th>
+<th>读到的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>旧规则生效时启动任务 A</td>
+<td>主题记忆里是 UTC 00:00</td>
+</tr>
+<tr>
+<td>发布更正后启动任务 B</td>
+<td>默认背景给出 UTC 02:00，原文列表为空</td>
+</tr>
+<tr>
+<td>任务 B 按 <code>m2</code> 精确查询</td>
+<td>取得带“即刻生效”的完整更正消息</td>
+</tr>
+<tr>
+<td>先后撤回两条来源，再查 <code>m2</code></td>
+<td>原文列表为空</td>
+</tr>
+</tbody></table>
+<p>这个测试只验证群知识读取和撤回检查。问题和标准知识由我构造，下面的模型回复用于说明理想行为。</p>
+<h3 id="第七步，核对用户的两项要求"><a href="#第七步，核对用户的两项要求" class="headerlink" title="第七步，核对用户的两项要求"></a>第七步，核对用户的两项要求</h3><p>如果使用任务结果登记机制，<code>analyze_task_intent</code> 会列出完成标准。这里可以分别登记“核对生效时间”和“引用更正原文”。到 <code>record_task_result</code> 时，需要对每一项说明已经满足的依据，或还缺少什么。</p>
+<p>有了可用的本轮回执，才有条件核验这次外部查询。模型即使知道了结论，缺少原文时仍应说明缺口。有效登记为 <code>partial</code> 和没有可用结果登记而显示 <code>unknown</code>，含义也不同。</p>
+<h3 id="第八步，保存结果并送回原话题"><a href="#第八步，保存结果并送回原话题" class="headerlink" title="第八步，保存结果并送回原话题"></a>第八步，保存结果并送回原话题</h3><p>如果本轮资料可用，回答可以很短。</p>
+<blockquote>
+<p>统一账户现在每天 <strong>UTC 02:00</strong> 结算。群里当时的更正原话是“正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。”</p>
+</blockquote>
+<p>网关先保存完成输出，再通过飞书 CardKit 更新原话题里的卡片。内部 SSE 用来跟踪模型执行，用户侧看到的是卡片的状态和最终回答。用户随后点的反馈还要和提问人、会话、任务及本轮运行匹配。</p>
+<p>从头走完，白板右下角可以留四个位置。<strong>执行是否结束、业务要求是否满足、回答是否送达、用户是否觉得有用。</strong> <a href="/2026/12/28/AI-Agent-Evaluation-Observability/">上一篇评估与可观测性工程</a>专门讨论了这四种结果如何分别统计。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="四、给面试里的数字加上测试条件"><a href="#四、给面试里的数字加上测试条件" class="headerlink" title="四、给面试里的数字加上测试条件"></a>四、给面试里的数字加上测试条件</h2><p>我准备了两张表。第一张适合回答“你们改了什么，怎么知道有效”。第二张留给系统容量和失败恢复方面的追问。</p>
+<h3 id="能做前后对照的结果"><a href="#能做前后对照的结果" class="headerlink" title="能做前后对照的结果"></a>能做前后对照的结果</h3><table>
+<thead>
+<tr>
+<th>测量对象</th>
+<th align="right">基线</th>
+<th align="right">改动后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>群知识问答完整符合预期</td>
+<td align="right">5 &#x2F; 15</td>
+<td align="right">14 &#x2F; 15</td>
+</tr>
+<tr>
+<td>平均可用性，满分 2 分</td>
+<td align="right">0.80</td>
+<td align="right">1.93</td>
+</tr>
+<tr>
+<td>每题平均 Token，含缓存读取</td>
+<td align="right">4,467.4</td>
+<td align="right">7,491.1</td>
+</tr>
+<tr>
+<td>代码搜索中位耗时</td>
+<td align="right">121.79 ms</td>
+<td align="right">66.08 ms</td>
+</tr>
+<tr>
+<td>模拟工作空间恢复中位耗时</td>
+<td align="right">304.58 ms</td>
+<td align="right">49.72 ms</td>
+</tr>
+</tbody></table>
+<p>前三行来自同一组离线实验。选题时先从一个群的原始消息中固定 15 道题、预期答案和来源。两组模型相同，交替运行，每题开启新话题，不带近期会话，也不允许使用工具。增强组只增加首轮群背景，由独立 Agent 对照来源评分。</p>
+<p>最容易被问到的是“准确率真的有 93% 吗”。我会直接报分子和分母。</p>
+<blockquote>
+<p>这批题里，完整符合预期的回答从 5 条增加到 14 条，比例从 33.3% 提高到 93.3%，增加了 60 个百分点。样本只有一个群的 15 道题，评审也由 Agent 完成。这个结果能说明首轮群背景对这批题有帮助。要估计生产准确率，还需要跨群抽样和人工复核。</p>
+</blockquote>
+<p>接下来会主动补上成本。每题平均多了约 3,024 个 Token，含缓存读取。想决定值不值得，要看新增的 9 条完整回答解决了什么问题，以及模型对输入、输出和缓存分别怎样计价。</p>
+<p>最后两行各自对应一套本地基准，测试条件放在<a href="#%E5%85%AB%E3%80%81%E4%BB%A3%E7%A0%81%E6%A3%80%E7%B4%A2%E5%92%8C%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E6%81%A2%E5%A4%8D%E6%80%8E%E6%A0%B7%E6%8F%90%E9%80%9F">第八节</a>。它们测的是不同的操作，不能直接推算一次飞书问答快了多少。</p>
+<h3 id="当前实现里的默认值"><a href="#当前实现里的默认值" class="headerlink" title="当前实现里的默认值"></a>当前实现里的默认值</h3><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>默认值</th>
+<th>限制的对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全局运行并发</td>
+<td>32</td>
+<td>同时执行的 Agent Run</td>
+</tr>
+<tr>
+<td>单会话运行并发</td>
+<td>1</td>
+<td>同一会话内的执行顺序</td>
+</tr>
+<tr>
+<td>任务容量</td>
+<td>10,000</td>
+<td>排队和运行中的任务合计</td>
+</tr>
+<tr>
+<td>最大排队时间</td>
+<td>30 分钟</td>
+<td>尚未开始运行的任务</td>
+</tr>
+<tr>
+<td>运行期限</td>
+<td>1 小时</td>
+<td>本轮绝对截止时间，重试不刷新</td>
+</tr>
+<tr>
+<td>SSE 心跳与空闲重连</td>
+<td>15 秒、60 秒</td>
+<td>Pi 发送心跳，网关在长时间无事件后重连</td>
+</tr>
+<tr>
+<td>投递重试预算</td>
+<td>10 次、24 小时</td>
+<td>尝试数含首次，达到任一上限就停止</td>
+</tr>
+</tbody></table>
+<p>这些数字能在配置和代码里核对。比如 <code>internal/config/config.go</code> 里给出了并发和容量默认值，<code>internal/acceptedwork/store.go</code> 会把 <code>queued</code> 和 <code>running</code> 一起计数。真正回答容量问题时，后面这条 SQL 的口径和配置数字一样重要。</p>
+<p>假设 32 个并发位置一直有人用，每个任务恰好占用 8 秒，单纯按占用时间推算，理想情况下每秒可以结束约 4 个任务。任务改成平均占用 80 秒，同样的并发只有约 0.4 个任务每秒。两个数都是演算。模型限流、工具等待、同会话排队、投递重试还会改变实际吞吐。</p>
+<p>所以当对方问生产 QPS 时，我会先问清楚统计的是收到多少条消息、完成多少个任务，还是模型发出了多少次请求。没有线上时间窗口和真实样本时，我只报告能够验证的配置与测试结果。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="五、投递失败后怎样避免重复执行"><a href="#五、投递失败后怎样避免重复执行" class="headerlink" title="五、投递失败后怎样避免重复执行"></a>五、投递失败后怎样避免重复执行</h2><h3 id="从一个已经提交的-PR-讲起"><a href="#从一个已经提交的-PR-讲起" class="headerlink" title="从一个已经提交的 PR 讲起"></a>从一个已经提交的 PR 讲起</h3><p>面试开头的问题，现在可以在白板上画出重试的位置了。</p>
+<pre><code class="text">第一次     查代码 → 修改 → 提交 PR → 保存完成输出 → 飞书发送失败
+第二次                              读取完成输出 → 飞书发送成功
+</code></pre>
+<p>项目把最终正文、附件、图表和资源卡片等内容保存下来。即使飞书暂时不可用，后续也能按已保存的结果重新投递。同一个回答在两次投递之间保持一致，模型也不需要再做一遍业务操作。</p>
+<p>我最喜欢讲的验证方式，是在第一次投递失败之后，直接让测试里的 Pi 服务离线。这里用的是项目的定时日报测试，和开头的 PR 一样，验证的都是已完成结果的投递路径。</p>
+<pre><code class="go">// 简化自 completed_output_test.go，省略了任务认领和状态提交
+engine.offline = true
+publisher.fail = false
+
+if err := processor.process(ctx, retry); err != nil &#123;
+    t.Fatal(err)
+&#125;
+if engine.starts != 1 || engine.follows != 1 &#123;
+    t.Fatal(&quot;投递重试重新启动或跟随了执行&quot;)
+&#125;
+if len(publisher.publications) != 2 ||
+    !reflect.DeepEqual(publisher.publications[0], publisher.publications[1]) &#123;
+    t.Fatal(&quot;两次投递的内容不一致&quot;)
+&#125;
+</code></pre>
+<p>这个用例跑通后，能说的是 <strong>Agent 启动 1 次，投递尝试 2 次，两次内容一致</strong>。至于 Agent 内部请求了几次模型，要看这一轮的模型调用记录。</p>
+<h3 id="更难处理的是对方已经成功，本地却没收到确认"><a href="#更难处理的是对方已经成功，本地却没收到确认" class="headerlink" title="更难处理的是对方已经成功，本地却没收到确认"></a>更难处理的是对方已经成功，本地却没收到确认</h3><p>项目遇到过一种现象。管理台里任务已经失败，飞书卡片还显示“正在思考”。用户点停止，系统却说没有进行中的任务。</p>
+<p>当时没有拿到原始故障的完整线上日志。在代码里可以复现一条会造成相同现象的路径。假设双方最后确认的卡片更新序号是 7。</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>飞书实际状态</th>
+<th>本地看到的状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发出第 8 次更新</td>
+<td>已显示“正在思考”</td>
+<td>响应丢失，最后确认仍是 7</td>
+</tr>
+<tr>
+<td>本轮执行失败</td>
+<td>卡片等待更新</td>
+<td>准备发失败提示</td>
+</tr>
+<tr>
+<td>复用第 8 次的操作标识</td>
+<td>按重复请求处理</td>
+<td>误以为失败提示已送达</td>
+</tr>
+</tbody></table>
+<p>这里的关键是把“重复同一个操作”和“发送一份新内容”分开。</p>
+<p>改动后，发送前先把待发内容、UUID 和序号写进持久化检查点。只要还在重试同一份内容，就复用原操作。内容从“正在思考”变成“任务失败”时，即使第 8 次更新还没收到确认，也要给新内容分配更高的序号，例如第 9 次。确认操作生效后，才提交本地回执并清掉待发操作。</p>
+<p>回归测试把容易出错的场景展开成三个维度。</p>
+<ul>
+<li>4 种终态，失败、超时、停止、完成。</li>
+<li>3 类故障，远端响应丢失、本地检查点写入失败、平台拒绝更新。</li>
+<li>2 种恢复方式，原进程继续、模拟重启后恢复。</li>
+</ul>
+<p>我在本地重新跑了 <code>TestTerminalCardFollowsUncertainStatusUpdate</code>，<strong>24 个组合全部通过</strong>。测试还会检查原卡片上是否残留计时、加载图标或者停止按钮。</p>
+<h3 id="如果断在提交-PR-之后、保存最终结果之前"><a href="#如果断在提交-PR-之后、保存最终结果之前" class="headerlink" title="如果断在提交 PR 之后、保存最终结果之前"></a>如果断在提交 PR 之后、保存最终结果之前</h3><p>这个追问值得留出几秒想一想。此时没有已保存的完整回答可供重投，外部仓库却可能已经创建了 PR。前面的投递重试解决不了这个窗口。</p>
+<p>我会先用目标仓库、分支和可核对的操作记录查远端状态。能够确认成功，就复用已有结果。无法判断时保留不确定性，避免盲目重复写。项目对外部写入完成登记还要求成功写入和同一目标的后续回读。<strong>写后核验有助于确认结果，不能据此承诺所有外部系统都能做到恰好执行一次。</strong></p>
+<p>如果面试只有一分钟，我会讲到“飞书发送失败时关掉 Pi，依然能投递相同结果”就停。对方继续追问时，再展开第 8 次和第 9 次更新的区别。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="六、四轮长任务的八小时花在哪里"><a href="#六、四轮长任务的八小时花在哪里" class="headerlink" title="六、四轮长任务的八小时花在哪里"></a>六、四轮长任务的八小时花在哪里</h2><h3 id="用户点了三次继续，进度没有累积起来"><a href="#用户点了三次继续，进度没有累积起来" class="headerlink" title="用户点了三次继续，进度没有累积起来"></a>用户点了三次继续，进度没有累积起来</h3><p>一次历史任务需要汇总大量反馈。第一次执行超时，用户后续又发了三次“继续”。当时每轮允许执行两小时，四轮合计大约八小时。这个历史案例使用的期限和当前默认的一小时不同。</p>
+<p>如果只看工具调用数，直觉上很容易怀疑飞书接口慢。四轮一共有 362 次飞书查询。真正把时间拆开，最大的一块落在了上下文压缩。</p>
+<p><img src="/images/claw-interview-latency.svg" alt="四轮两小时任务中，上下文压缩分别占用 93.1、85.1、82.0、68.6 分钟，累计 328.8 分钟，约占总时长的 68.5%"></p>
+<h3 id="先把三类时间量准"><a href="#先把三类时间量准" class="headerlink" title="先把三类时间量准"></a>先把三类时间量准</h3><p>普通模型请求从请求完成日志中取耗时。压缩从开始事件量到摘要持久化，如果执行在压缩中超时，就量到截止时间。工具调用可能并行，先合并重叠区间再统计。</p>
+<p>在这次排查里，三类区间核对后没有重叠，合计与每轮实际耗时只差几秒。压缩约 328.8 分钟，普通模型请求约 59.7 分钟，工具和资源准备约 91.4 分钟。压缩时间包含失败尝试和重试，不能全部算成模型推理或计费时间。</p>
+<p>沿着日志再往前看，能发现两件事。</p>
+<p>第一，工具返回的文本累计约 695 万字符。大量群历史、楼内回复和卡片内容反复进入上下文。四轮一共触发 10 次压缩，触发原因都是性能软预算。当时仍有模型窗口空间，继续扩大窗口并不能解决这些原文反复被处理的问题。</p>
+<p>第二，四轮开始时读到的已提交检查点相同。超时分支里的调查进度没有完整成为下一轮可继承的状态。用户以为在接着做，系统却花了很多时间重新调查。</p>
+<h3 id="把批量数据留给程序"><a href="#把批量数据留给程序" class="headerlink" title="把批量数据留给程序"></a>把批量数据留给程序</h3><p>针对输入量，项目给托管 CLI 和 MCP 工具增加了文件输出模式。批量列表、历史和连续翻页查询从第一页开始就引导模型使用 <code>output=&quot;file&quot;</code>。下面的工具名和参数只用于说明数据流。</p>
+<pre><code class="json">&#123;
+  &quot;name&quot;: &quot;list_messages&quot;,
+  &quot;arguments&quot;: &#123;
+    &quot;page&quot;: 1,
+    &quot;output&quot;: &quot;file&quot;
+  &#125;
+&#125;
+</code></pre>
+<p><code>output</code> 控制结果怎样呈现给 Agent。它不会作为同名业务参数传给外部命令。脱敏后的原始结果保存在工作空间，模型先拿到文件路径、状态和分页摘要，再用 Python 或 jq 筛选、去重、统计，只把必要的数字与引用片段带回对话。</p>
+<p>这么做还有一条约束。程序要知道是否查完了所有分页。文件写入成功只说明数据已经保存，不能证明所有记录都经过了分析。完整性核验需要的工具回执仍由运行时单独保留。</p>
+<h3 id="为什么还有一个-32-KiB-阈值"><a href="#为什么还有一个-32-KiB-阈值" class="headerlink" title="为什么还有一个 32 KiB 阈值"></a>为什么还有一个 32 KiB 阈值</h3><p>批量请求可以显式选文件模式，普通查询大部分时候直接返回更方便。为了决定自动模式的阈值，项目分析了 1,199 条历史工具返回记录。其中对照组里有 497 条按命令参数粗分为非批量。将相同样本按不同阈值重算，结果如下。</p>
+<table>
+<thead>
+<tr>
+<th>阈值</th>
+<th align="right">预计转存条数</th>
+<th align="right">占 497 条的比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8 KiB</td>
+<td align="right">149</td>
+<td align="right">30.0%</td>
+</tr>
+<tr>
+<td>16 KiB</td>
+<td align="right">87</td>
+<td align="right">17.5%</td>
+</tr>
+<tr>
+<td>24 KiB</td>
+<td align="right">57</td>
+<td align="right">11.5%</td>
+</tr>
+<tr>
+<td>32 KiB</td>
+<td align="right">44</td>
+<td align="right">8.9%</td>
+</tr>
+<tr>
+<td>64 KiB</td>
+<td align="right">22</td>
+<td align="right">4.4%</td>
+</tr>
+</tbody></table>
+<p>这批非批量结果的体积 P90 约 27.1 KiB。选 32 KiB 可以让九成左右的普通结果直接返回。和 8 KiB 相比，同一批样本少触发 105 次文件保存。阈值再大，更多长正文又会进入模型请求。当前自动模式按 UTF-8 字节计算，超过 32 KiB 才转存，恰好等于阈值仍直接返回。</p>
+<p>我会这样结束这个案例。</p>
+<blockquote>
+<p>那次排查里，压缩占总耗时的 68.5%。我们将批量原文改为按需读取，减少反复进入上下文的数据。普通查询的阈值通过历史样本回算来选择。要验证总耗时改善多少，还得拿同一个任务做改动前后的对照。另一个问题是超时后的续跑，需要单独检查每一阶段是否留下了可以恢复的进度。</p>
+</blockquote>
+<p>这里最容易被继续追问的是“少转存 105 次能节省多少秒”。样本只统计了数量，没有给出每次文件保存需要多久。把这条边界交代清楚，比从 68.5% 推出一个未经测量的加速比例更可信。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="七、原文已经排进前五，模型却没看到"><a href="#七、原文已经排进前五，模型却没看到" class="headerlink" title="七、原文已经排进前五，模型却没看到"></a>七、原文已经排进前五，模型却没看到</h2><p>这个问题适合面试官从第一个群聊示例继续往下问。</p>
+<blockquote>
+<p>时间答对了，原话没贴出来。把原文 TopK 从 5 调到 10，有用吗？</p>
+</blockquote>
+<p>我会先在测试环境跟踪那条更正消息的 ID。它有可能在匹配时就落选，也可能是在模型请求发出前的某一步被删掉。这两种情况的修复方法不同。</p>
+<h3 id="保持查询不变，只增加正文长度"><a href="#保持查询不变，只增加正文长度" class="headerlink" title="保持查询不变，只增加正文长度"></a>保持查询不变，只增加正文长度</h3><p>在前面那篇 <a href="/2026/12/27/AI-Agent-RAG-Retrieval/">RAG 召回实践</a>的实验里，我用 20 条可以命中“统一账户结算”的模拟消息，固定查询和候选数量，只改变每条知识的正文长度。这次又跑了一遍相同的测试。</p>
+<table>
+<thead>
+<tr>
+<th>每条知识的字符数</th>
+<th align="right">返回知识数</th>
+<th align="right">返回原文数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40</td>
+<td align="right">20</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>160</td>
+<td align="right">20</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>200</td>
+<td align="right">20</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>240</td>
+<td align="right">20</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>280</td>
+<td align="right">20</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>400</td>
+<td align="right">16</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>原文从 5 条减到 0 条时，前 20 条知识还在。原因在 <code>internal/grouphistory/context.go</code>。Gateway 会把群知识、证据和其他字段一起序列化成 JSON，用 24,000 字节限制总响应大小。超出上限先从末尾移除原文，原文移完还有超额才继续减知识。</p>
+<p>到 Pi 这一侧还有第二次筛选。它会按<a href="/2026/12/26/AI-Agent-Context-Management/">上下文预算</a>计算本轮剩余空间，群参考部分最多约 2,000 Token，剩得更少时按剩余空间计算。字节和 Token 衡量的东西不同，两次裁剪都可能影响最终结果。</p>
+<h3 id="把排查顺序说出来"><a href="#把排查顺序说出来" class="headerlink" title="把排查顺序说出来"></a>把排查顺序说出来</h3><p>如果已知更正原文是 <code>m2</code>，我会按下面的顺序定位。</p>
+<ol>
+<li>按 ID 能不能在当前权限范围内取到原文？取不到就先查权限、撤回和同步覆盖范围。</li>
+<li>关键词检索时它排第几？如果排在第 6 位，调大 K 值值得试验。</li>
+<li>它已经排进前五，Gateway 发出的响应里还有没有？这里要看字节上限。</li>
+<li>响应里有，Pi 最后发给模型的输入里还有没有？这里检查历史占用与本轮预算。</li>
+<li>模型拿到了正确原文却仍然引用旧规则，再检查提示词、旧对话与新证据之间的冲突。</li>
+</ol>
+<p>针对用户明确要原话的任务，我会做一组后续实验，给原文单独保留空间，比较改动前后的原文保留率、回答完整度、耗时和 Token。现有测试已经能复现原文消失的条件，原文优先的分配策略还需要验证。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="八、代码检索和工作空间恢复怎样提速"><a href="#八、代码检索和工作空间恢复怎样提速" class="headerlink" title="八、代码检索和工作空间恢复怎样提速"></a>八、代码检索和工作空间恢复怎样提速</h2><p>如果面试官问“有没有做过能拿出优化前后数据的性能工作”，我会选下面两组基准中的一组。它们各自有明确的输入和正确性检查。</p>
+<h3 id="代码检索耗时降低-45-7"><a href="#代码检索耗时降低-45-7" class="headerlink" title="代码检索耗时降低 45.7%"></a>代码检索耗时降低 45.7%</h3><p>研发任务经常从“找到某个函数在哪里用到”开始。早期实现用 JavaScript 逐文件扫描内容。项目后来改用受限制的 ripgrep 进行字面搜索，还能一次传入多个查询词。</p>
+<p>在 Agent 场景里，引入原生命令时需要继续守住原有的文件访问边界。实现直接传递命令参数，保留根目录校验、扫描与输出限制，并覆盖特殊文件名、二进制文件、取消和结果截断等情况。</p>
+<p>项目的基准脚本生成 2,000 个文件，设置 10 个命中。新旧实现使用同一个字面查询，各预热一次，随后交替执行 5 轮。先核对完整结果集一致，再比较耗时。</p>
+<pre><code class="text">原实现中位耗时       121.790 ms
+新实现中位耗时        66.082 ms
+
+耗时降幅 = (121.790 - 66.082) / 121.790 ≈ 45.7%
+</code></pre>
+<p>这是本地热缓存下的只读代码检索。群聊原文检索走的是前面讲的另一条路径。如果模型推理要十几秒，工具快了几十毫秒，整轮任务的改善幅度自然小得多。</p>
+<h3 id="恢复-64-个小文件时，为什么上传次数没变"><a href="#恢复-64-个小文件时，为什么上传次数没变" class="headerlink" title="恢复 64 个小文件时，为什么上传次数没变"></a>恢复 64 个小文件时，为什么上传次数没变</h3><p>另一组性能工作发生在代码沙箱准备阶段。恢复一个目录下的很多小文件时，单次网络往返就可能比文件传输本身更贵。优化时可以先合并重复的目录准备操作，再限制并行上传的数量。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th align="right">原实现</th>
+<th align="right">优化后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>创建或准备目录的 API 调用</td>
+<td align="right">64</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>文件上传次数</td>
+<td align="right">64</td>
+<td align="right">64</td>
+</tr>
+<tr>
+<td>最大并行上传数</td>
+<td align="right">1</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>中位耗时</td>
+<td align="right">304.58 ms</td>
+<td align="right">49.72 ms</td>
+</tr>
+</tbody></table>
+<p>这组测试用真实的工作空间归档，文件接口则是模拟的。每次准备目录和上传单个文件都加入 2 毫秒延迟，预热后交替测 3 轮，恢复完成后逐一核对文件内容。这个条件下耗时降低约 83.7%。</p>
+<p>如果只报“快了 83.7%”，对方很难判断改动做了什么。把目录请求从 64 次降到 2 次、文件仍上传 64 次、并发从 1 提到 4 讲清楚，面试官就能接着问并行写入失败后怎么收尾、重复路径是否仍按顺序处理。真实沙箱里的网络延迟和文件分布不同，需要另外测量。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+<h2 id="九、接住追问，把经历写进简历"><a href="#九、接住追问，把经历写进简历" class="headerlink" title="九、接住追问，把经历写进简历"></a>九、接住追问，把经历写进简历</h2><h3 id="服务断开后，半段回答怎么恢复"><a href="#服务断开后，半段回答怎么恢复" class="headerlink" title="服务断开后，半段回答怎么恢复"></a>服务断开后，半段回答怎么恢复</h3><p>我会先确定断在哪里。Gateway 和 Pi 间的 SSE 中断时，可以用保存的事件游标与输出进度对齐执行快照，再从合适的位置跟随事件。项目的一个测试先模拟提交失败，再模拟 SSE 中断。两次提交使用同一个幂等键，第二次跟随从事件 1 继续，最终只发布了一次完整正文。</p>
+<p>Gateway 进程重启时，任务记录和游标仍能帮助它恢复。Pi 进程本身重启时，当时活跃的执行会被明确标记为失败。恢复事件消费和从模型内部计算位置继续推理，是两种能力。</p>
+<h3 id="为什么使用-SQLite，任务量继续增长怎么办"><a href="#为什么使用-SQLite，任务量继续增长怎么办" class="headerlink" title="为什么使用 SQLite，任务量继续增长怎么办"></a>为什么使用 SQLite，任务量继续增长怎么办</h3><p>目前的网关可以在本地事务中处理事件查重、容量检查和写入任务。对单实例部署来说，这能简化恢复路径。要判断是否需要多实例，我会先看数据库写入等待、排队时长、活跃会话数和模型服务限流。模型已经持续限流时，多启动几个网关可能只是把等待挪到了下游。</p>
+<p>如果瓶颈确实在单实例调度，我会评估共享事务存储和按会话分区消费的方案。迁移时要保住同一事件只受理一次、同一会话有序执行、投递结果可以恢复这几个条件。这属于扩展设想。</p>
+<h3 id="面试官要线上-P95，应该怎样回答"><a href="#面试官要线上-P95，应该怎样回答" class="headerlink" title="面试官要线上 P95，应该怎样回答"></a>面试官要线上 P95，应该怎样回答</h3><p>我会先确认是后台处理时间还是用户等待时间。管理台处理耗时用已经执行完成且时间戳有效的任务，取 <code>run_finished_at - first_started_at</code>。这个数不包含前面的排队和后面的飞书发送。</p>
+<p>如果关心用户体验，就要补上从消息受理到投递完成的耗时，同时看失败数、超时数和未送达数。我还会把简单问答、查资料和复杂代码任务分开。把一堆几秒钟的查询和持续几分钟的代码任务混在一条曲线里，很难解释变化来自哪里。</p>
+<h3 id="简历上怎么写出个人贡献"><a href="#简历上怎么写出个人贡献" class="headerlink" title="简历上怎么写出个人贡献"></a>简历上怎么写出个人贡献</h3><p>我会从自己真正做过的改动里选两三条，写清楚做了什么，在哪些条件下验证过。下面三种写法分别侧重后端、Agent 效果和工具性能。</p>
+<ul>
+<li><strong>任务可靠性</strong>　将 Agent 执行与消息投递分开管理，持久化完成输出和卡片更新检查点。在首次投递失败、随后模拟执行服务离线的回归测试中，两次发送尝试复用同一份结果，Agent 只启动一次。</li>
+<li><strong>群知识与评估</strong>　按群和知识版本组织长期记忆，支持来源消息回查。在单群 15 题、同模型、无工具的离线对照中，加入首轮群背景后，完整符合预期的回答由 5 道增至 14 道。</li>
+<li><strong>工具性能</strong>　将代码引用搜索改为有范围限制的原生字面搜索。在 2,000 个合成文件、10 个命中的热缓存基准下，结果集保持一致，工具耗时中位数从 121.79 毫秒降至 66.08 毫秒。</li>
+</ul>
+<p>如果只能准备一个难点，我会选投递失败。它从一个人人都遇到过的现象开始，最后落到一个很具体的判断上。<strong>如果飞书没有收到回答，先弄清楚最后一件已经确认成功的事是什么。</strong> 提交 PR、保存最终结果、更新卡片，这三个位置对应的恢复动作都不同。</p>
+<p>可以回到<a href="/practice/1token-claw/">面试练习页</a>，隐藏讲稿，试着从“第 8 次卡片更新已经成功，但响应丢失”开始，把这段经历完整讲一遍。</p>
+<p><a href="#%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">返回目录</a></p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 HBlog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Hina
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>

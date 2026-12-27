@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="704" viewBox="0 0 880 704" role="img" aria-labelledby="title desc">
+  <title id="title">四轮长任务的耗时构成</title>
+  <desc id="desc">每轮约 120 分钟。上下文压缩依次占用 93.1、85.1、82.0、68.6 分钟，普通模型请求依次为 13.0、18.0、19.1、9.6 分钟，工具和准备依次为 13.9、16.9、18.9、41.7 分钟。三类区间已去重。</desc>
+  <rect width="880" height="704" rx="19" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d" text-anchor="middle">
+    <text x="32" y="55" font-size="34" font-weight="600" text-anchor="start">四轮长任务的时间花在哪里</text>
+    <g font-size="27" text-anchor="start">
+      <text x="34" y="102" fill="#425d73">每轮约 120 分钟　·　按耗时分类，单位为分钟</text>
+      <rect x="36" y="135" width="29" height="29" rx="5" fill="#006e60"/>
+      <text x="80" y="159">上下文压缩</text>
+      <rect x="294" y="135" width="29" height="29" rx="5" fill="#193f60"/>
+      <text x="338" y="159">普通模型请求</text>
+      <rect x="586" y="135" width="29" height="29" rx="5" fill="#ffdb9f"/>
+      <text x="630" y="159">工具及资源准备</text>
+    </g>
+    <g transform="translate(0 196)">
+      <text x="95" y="43" font-size="28" text-anchor="end">第1轮</text>
+      <rect x="110.0" y="0" width="558.6" height="66" fill="#006e60"/>
+      <text x="389.3" y="43" font-size="26" font-weight="600" fill="#fff">93.1</text>
+      <rect x="668.6" y="0" width="78.0" height="66" fill="#193f60"/>
+      <text x="707.6" y="43" font-size="26" font-weight="600" fill="#fff">13.0</text>
+      <rect x="746.6" y="0" width="83.4" height="66" fill="#ffdb9f"/>
+      <text x="788.3" y="43" font-size="26" font-weight="600" fill="#593715">13.9</text>
+    </g>
+    <g transform="translate(0 290)">
+      <text x="95" y="43" font-size="28" text-anchor="end">第2轮</text>
+      <rect x="110.0" y="0" width="510.6" height="66" fill="#006e60"/>
+      <text x="365.3" y="43" font-size="26" font-weight="600" fill="#fff">85.1</text>
+      <rect x="620.6" y="0" width="108.0" height="66" fill="#193f60"/>
+      <text x="674.6" y="43" font-size="26" font-weight="600" fill="#fff">18.0</text>
+      <rect x="728.6" y="0" width="101.4" height="66" fill="#ffdb9f"/>
+      <text x="779.3" y="43" font-size="26" font-weight="600" fill="#593715">16.9</text>
+    </g>
+    <g transform="translate(0 384)">
+      <text x="95" y="43" font-size="28" text-anchor="end">第3轮</text>
+      <rect x="110.0" y="0" width="492.0" height="66" fill="#006e60"/>
+      <text x="356.0" y="43" font-size="26" font-weight="600" fill="#fff">82.0</text>
+      <rect x="602.0" y="0" width="114.6" height="66" fill="#193f60"/>
+      <text x="659.3" y="43" font-size="26" font-weight="600" fill="#fff">19.1</text>
+      <rect x="716.6" y="0" width="113.4" height="66" fill="#ffdb9f"/>
+      <text x="773.3" y="43" font-size="26" font-weight="600" fill="#593715">18.9</text>
+    </g>
+    <g transform="translate(0 478)">
+      <text x="95" y="43" font-size="28" text-anchor="end">第4轮</text>
+      <rect x="110.0" y="0" width="411.6" height="66" fill="#006e60"/>
+      <text x="315.8" y="43" font-size="26" font-weight="600" fill="#fff">68.6</text>
+      <rect x="521.6" y="0" width="57.6" height="66" fill="#193f60"/>
+      <text x="550.4" y="43" font-size="26" font-weight="600" fill="#fff">9.6</text>
+      <rect x="579.2" y="0" width="250.2" height="66" fill="#ffdb9f"/>
+      <text x="704.3" y="43" font-size="26" font-weight="600" fill="#593715">41.7</text>
+    </g>
+    <rect x="26" y="579" width="828" height="100" rx="12" fill="#d9f0eb"/>
+    <text x="440" y="622" font-size="32" font-weight="600" fill="#006352">压缩共 328.8 分钟，占总耗时的 68.5%</text>
+    <text x="440" y="660" font-size="25" fill="#225b50">含失败与重试，分项四舍五入后合计可能略有差异</text>
+  </g>
+</svg>

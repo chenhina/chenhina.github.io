@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1Token Claw · 项目面试练习 | HBlog</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f7f2;--ink:#162f35;--teal:#066758;--pale:#e2f1ea;--muted:#53696c;--line:#cfdbd6;--rust:#934520}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main,header,footer{max-width:1040px;padding:0 34px;margin:auto}
+header{padding-top:37px}
+.brand,.row,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.brand,.row{justify-content:space-between}
+.brand{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.name{font-size:21px;font-weight:700;letter-spacing:-.04em}
+.name:before{content:"";display:inline-block;background:var(--teal);width:13px;height:13px;border-radius:50%;margin-right:10px}
+small,.sub,footer{font-size:14px;color:var(--muted)}
+nav a{font-weight:600;color:var(--teal);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover{border-color:currentColor}
+nav{gap:22px;font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(30px,4.7vw,50px)/1.35 "Songti SC","STSong",serif;letter-spacing:-.025em;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:clamp(21px,3.2vw,28px);line-height:1.45}
+h3{font-size:19px;line-height:1.6}
+p+p{margin-top:14px}
+section{scroll-margin-top:15px;padding-top:38px}
+.tag{font-size:13px;letter-spacing:.08em;font-weight:700;color:var(--teal)}
+.panel{border:1px solid var(--line);border-radius:16px;padding:26px 28px;background:#fff;margin-top:16px}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) 202px;gap:32px;font-size:17px}
+.clock{background:#163b40;color:#fff;border-radius:12px;text-align:center;align-self:start;padding:20px 14px}
+.clock b{font:600 40px/1.45 ui-monospace,monospace;display:block;font-variant-numeric:tabular-nums}
+.clock small{color:#c5dfdb}
+button,select{color:var(--teal);border:1px solid #c3d7d1;background:white;border-radius:8px;font-family:inherit;font-size:14px;line-height:1.5;font-weight:600;padding:9px 14px;cursor:pointer}
+button:hover{background:#edf5f1}
+button:disabled{opacity:.43;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #cc7946;outline-offset:4px}
+.clock button{padding:7px 12px}.clock select{padding:5px;border:none;background:#204d53;color:white}
+progress{appearance:none;width:100%;height:6px;display:block;margin:12px 0 21px;border:none;background:#4b7177;border-radius:40px;overflow:hidden}
+progress::-webkit-progress-bar{background:#4b7177}
+progress::-webkit-progress-value{background:#88dac0}
+progress::-moz-progress-bar{background:#88dac0}
+.cue{margin-top:18px;background:var(--pale);border-radius:10px;padding:13px 18px;font-size:15px;color:#134b42}
+blockquote{margin:18px 0 0;padding:4px 16px;font-weight:650;font-size:18px;border-left:4px solid var(--teal)}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.statgrid .panel{margin-top:0;padding:20px}
+strong{color:var(--teal)}
+.number{font-size:clamp(23px,2.8vw,29px);line-height:1.6;font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal);margin:5px 0}
+.statgrid p{color:#344f54;font-size:15px}
+.notes{font-size:15px;color:var(--muted);margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:20px}
+.flow button{min-width:0;padding:10px 4px}.flow button span{display:block;font:500 13px/1.4 ui-monospace,monospace;margin-bottom:3px}
+[aria-current=step],.active,.active:hover,[aria-current=step]:hover{background:var(--teal);border-color:var(--teal);color:white}
+.path{padding-top:5px}
+.path h3{margin:5px 0 12px}
+.path p{margin-bottom:14px}
+code{font: .9em/1.55 ui-monospace,Menlo,monospace;color:#305a5c;background:#edf3f2;padding:2px 4px;border-radius:4px}
+.where{margin:15px 0;font-size:13px;color:var(--muted);line-height:1.65}
+.where code{font-size:13px}
+.rule{padding:14px 0 0;border-top:1px solid var(--line);margin-top:16px}
+details{border-top:1px solid var(--line);margin-top:16px}
+summary{cursor:pointer;color:#123a3d;font-size:17px;font-weight:650;padding:15px 0 10px}
+summary::marker{color:var(--teal)}
+details p{margin:0 0 12px}
+details b{color:var(--teal);margin-right:.6em}
+.q{padding:3px 25px 15px}
+.q details:first-child{border:none}
+.live{min-height:90px}.hide[hidden]{display:none}
+.risk{color:var(--rust);font-weight:600}
+footer{padding-top:25px;padding-bottom:42px}
+@media(max-width:780px){main,header,footer{padding-left:19px;padding-right:19px}header{padding-top:22px}.pitch,.statgrid{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:18px}.clock{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:14px 10px}.clock small{display:none}.clock progress{margin:4px 0;order:3}.clock b{font-size:27px}.clock button{padding:6px 8px}.pitch{font-size:16px}nav{gap:13px}.brand{margin-bottom:19px}section{padding-top:29px}.tools{gap:7px}.q{padding-top:0}}
+@media print{body{background:#fff;font-size:11pt}main,header,footer{padding:0}.clock,nav,button,.flow,.tools,.practice{display:none!important}.pitch{display:block}.panel{padding:12px 14px}.statgrid{display:block}.panel,.path,details{break-inside:avoid}section{padding-top:22px}.tag,.number,strong{color:#16453d}summary{font-size:13pt}h1{font-size:24pt}.path{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><a class="name" href="/2026/12/28/1Token-Claw-Project-Interview/" style="color:inherit;text-decoration:none">1Token Claw · 返回文章</a><nav><a href="#start">开场</a><a href="#facts">指标</a><a href="#trace">流程</a><a href="#stories">难点</a><a href="#questions">追问</a></nav></div>
+<div class="tag">后端开发 · AI AGENT　 /　项目面试练习</div>
+<h1>从一次飞书提问，讲清一次任务</h1>
+<p class="sub">先讲用户要做什么，再讲系统怎样拿到证据。遇到追问，就用一组有边界的数字和一次故障展开。</p>
+</header>
+<main>
+<section id="start">
+<div class="row"><h2>01　开场口述</h2><button class="practice" id="hideText" aria-controls="speech" aria-expanded="true">只看提纲</button></div>
+<div class="panel pitch"><div>
+<div id="speech" class="hide">
+<p>我参与的 1Token Claw 是一个接入飞书群聊的企业任务助手。比如同事在群里问“现在几点结算，能贴出更正的原话吗”，它可以先查群知识，再回到消息原文核对依据。遇到研发任务，它还可以在授权范围内检索代码、调用工具，把结果发回原来的话题。</p>
+<p>我想重点讲两个工程问题。第一个是任务执行到一半断了怎么办。我们用 Go 网关把消息持久化，同一会话串行执行，TypeScript 的 Pi Agent 负责模型和工具。执行结束后先保存完整结果，再交给飞书投递。这样即使发送失败，也能单独补发。</p>
+<p>第二个是怎样证明群知识有用。我们拿单个群的 15 道固定题做了对照，使用相同模型、单轮、不调用工具。加入群背景后，完整符合预期的回答从 5 条增加到 14 条，平均每题也多用了约 3,024 个 Token。所以我会继续检查哪些证据值得放进上下文。</p>
+</div>
+<div id="outline" hidden><h3>用自己的话串起这五点</h3><p>用户找依据 → Go 管状态 → Pi 查证据 → 发不出去怎样恢复 → 15 题的质量与成本</p></div>
+</div>
+<div class="clock"><select id="budget" aria-label="练习时长"><option value="60">60 秒</option><option value="90" selected>90 秒</option><option value="120">120 秒</option></select><b id="readout" role="timer">01:30</b><progress value="90" max="90" aria-label="剩余时间" id="left"></progress><button id="play">开始</button> <button id="reset">重置</button></div>
+</div>
+<p class="notes">把“参与”替换成自己的真实职责。可以补一句“我负责的是……，我做的关键决定是……，当时放弃另一个方案的原因是……”。团队数据保留团队口径。</p>
+</section>
+<section id="facts">
+<h2>02　三组可以展开的数字</h2>
+<div class="statgrid">
+<article class="panel"><div class="tag">回答质量 · 单群离线对照</div><div class="number">5/15 → 14/15</div><p>完整符合预期的比例提高 60 个百分点。独立 Agent 对照来源评分，平均可用性从 0.80 到 1.93，满分 2 分。</p><div class="notes">平均 Token 含缓存读取，从 4,467.4 增到 7,491.1。样本量小，未测主动搜索。</div></article>
+<article class="panel"><div class="tag">性能 · 本地代码搜索</div><div class="number">耗时降低 45.7%</div><p>2,000 个合成文件，10 个命中。一次预热后交替测 5 轮，工具耗时中位数从 121.790 降至 66.082 毫秒。</p><div class="notes">相同查询，结果集一致。仅适用于热缓存下的代码检索工具。</div></article>
+<article class="panel"><div class="tag">可靠性 · 本地故障注入</div><div class="number">24 / 24 通过</div><p>4 种终态 × 3 种故障 × 2 种恢复方式。另一个用例里，首次投递失败，模拟 Pi 离线后仍可发送已保存的结果。</p><div class="notes">2 次投递尝试，1 次 Agent 启动。一次运行可以发起多次模型请求。</div></article>
+</div>
+<div class="cue"><strong>容量要换个说法。</strong> 默认全局最多 32 个并发 Run，同会话串行。排队和运行合计容量 10,000，排队 30 分钟过期，单次 Run 默认绝对期限 1 小时。这些参数无法推出生产 QPS、日活、P95 或可用性。</div>
+</section>
+<section id="trace">
+<h2>03　从用户提问到原话送达</h2>
+<blockquote>@机器人 统一账户现在每天几点结算？把更正的那条原话也贴一下。</blockquote>
+<p class="notes">虚构消息 m1 说 UTC 00:00。m2 更正为 UTC 02:00。按顺序点开每个环节，先试着解释，再对照下面的实现。</p>
+<div class="flow" aria-label="请求阶段" id="steps"></div>
+<div class="panel"><div class="live" id="detail" aria-live="polite"></div>
+<div class="row rule"><button id="prev">← 上一步</button><small id="stepCount"></small><button id="next">下一步 →</button></div></div>
+<details><summary>本地验证了哪些步骤？</summary>
+<p>用 Go 的临时测试数据库手工发布两条带来源的知识。任务 B 默认读取到 UTC 02:00，原文数组为空。按消息 ID <code>m2</code> 查询后取到“正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。”先后撤回两条来源后，再按 ID 查询也拿不到原文。</p>
+<p>这验证的是群知识读取、证据检索和撤回检查。模型如何选择工具、飞书会收到怎样的具体措辞，属于上面流程里的示例推演。</p></details>
+</section>
+<section id="stories">
+<h2>04　选一个难点讲透</h2>
+<p class="notes">每次挑一个最贴近个人职责的例子，用“现象、定位、改动、验证”讲一分钟。后端岗优先讲投递，Agent 岗优先讲长上下文。</p>
+<div class="panel q">
+<details open><summary>后台已经结束，为什么飞书还在显示“正在思考”？</summary>
+<p><b>现象</b>后台记录已经失败，用户看到的卡片却还在运行。代码里复现了一种能造成这种现象的故障。</p>
+<p><b>定位</b>假设本地最后确认的是第 7 次更新。第 8 次“思考中”已被飞书接受，但响应丢失。终态若沿用第 8 次操作的幂等 ID，平台可能把新内容当成重复请求。</p>
+<p><b>改动</b>调用前保存待发内容、UUID 和序号。同一内容重试复用原操作，内容变化时取高于所有已准备操作的序号，例如第 9 次。确认后才提交回执。已保存的最终回答可以独立重投。</p>
+<p><b>验证</b>对失败、超时、停止、完成四种终态，分别注入响应丢失、检查点写入失败、平台拒绝，每组跑原进程与模拟重启两种场景。24 个组合均通过，检查原卡片内容和停止按钮等状态。无法仅凭这项测试承诺所有外部副作用恰好一次。</p>
+</details>
+<details><summary>一个长任务反复超时，为什么没有直接调大窗口？</summary>
+<p><b>现象</b>一次历史排查中，最初请求和三次“继续”各跑到当时的两小时期限，四轮合计约八小时。当前默认运行期限为一小时。</p>
+<p><b>定位</b>用持久化会话记录对齐模型日志，合并并发工具的重叠时间。四轮压缩合计约 328.8 分钟，占 68.5%，含失败尝试和重试。大量列表、历史和分页原文反复进入摘要，四轮也都从同一已提交检查点开始。</p>
+<p><b>改动</b>引导批量查询自首页起就用 <code>output="file"</code>，将已脱敏结果保存到工作区。用 Python 或 jq 做筛选、去重、统计，模型读取摘要和必要片段。普通工具结果自动模式超过 32 KiB 才转文件，避免把短查询也变成多次文件操作。</p>
+<p><b>验证</b>对照组中粗分为非批量的 497 条结果，8 KiB 阈值会转存 149 条，32 KiB 时为 44 条。这是相同数据的阈值回算。原任务缺少可比的改后耗时，不能宣称提速 68.5%。文件化也不自动解决跨轮续跑。</p>
+</details>
+<details><summary>怎样说明代码搜索的优化有效？</summary>
+<p><b>现象</b>代码分析需要在大量只读文件中定位少数命中，逐文件在 JavaScript 中扫描有开销。</p>
+<p><b>改动</b>改用受限的 ripgrep 字面搜索，按参数调用，避免 shell 拼接。保留目录边界、文件数量、输出量、取消和特殊文件名的检查。</p>
+<p><b>验证</b>先确认前后命中集合一致，再报告 5 轮的中位数。下降比例为 (121.790 − 66.082) / 121.790 ≈ 45.7%。若追问整轮耗时，还需单独测排队、模型、工具和投递。</p>
+</details>
+</div>
+</section>
+<section id="questions">
+<div class="row"><h2>05　追问演练</h2><button class="practice" id="randomQ">随机抽一题</button></div>
+<div class="panel q" id="prompts">
+<details><summary>同群不同人提问，会串上下文吗？</summary><p>有话题标识的普通交互按租户、群和归一化后的话题派生会话键。没有话题时按租户、群、用户派生。群知识在这个群内可以跨话题共享，用户身份与调用授权单独检查。共享讨论上下文无法授予另一位成员的权限。</p></details>
+<details><summary>为什么不把 TopK 调大一点？</summary><p>知识和原文共用 24,000 字节的响应空间，Pi 还要按群参考预算裁剪。我在本地用 20 条模拟消息固定查询和候选数，仅把每条知识正文从 40 个字符加长到 280 个，Gateway 返回的原文从 5 条降到 0。先追同一条证据在哪一步消失，再选择调整排名、裁剪优先级或预算。</p></details>
+<details><summary>断线后，已经生成的半段回答怎么处理？</summary><p>Gateway 保存已消费的事件游标与输出进度，跟随 Pi 的 SSE。连接中断后对齐快照，再按游标恢复。一个本地用例中，提交试了两次，复用同一幂等键，断线后从事件 1 接着消费，最终只发布一次。Pi 进程本身重启时，活跃任务会标为失败，无法从模型内部计算进度续算。</p></details>
+<details><summary>怎样判断模型真的完成了任务？</summary><p>先把结论和原文分成两条完成标准，再逐项检查本轮成功回执。需要外部写入时还得在写后回读同一目标。工具回执能证明操作发生过，语义正确性仍需对照来源核验。执行完成、业务结果、飞书送达和用户评价要分开记录。</p></details>
+<details><summary>如果面试官问线上吞吐和 P95 呢？</summary><p>我能确认并发上限和本地基准。生产指标需要明确统计窗口、任务类别和样本数。管理台处理耗时用执行完成且时间有效的任务，从首次开始算到运行结束。评估用户等待时间时，还应统计排队和投递，同时报告失败、超时以及未送达任务的数量。</p></details>
+<details><summary>为什么用 SQLite 持久化任务？流量增加以后怎么办？</summary><p>当前部署可以在一个事务里做事件查重、容量检查和写入任务，方便本地恢复。如果将来需要多实例水平扩展，我会先量数据库写锁等待和队列积压，再评估共享的事务存储与按会话分区的消费方案。迁移时必须保留会话顺序、幂等键和可恢复的投递记录。这是扩展设想。</p></details>
+<details><summary>模型多调用了一次工具，就要算一次新用户任务吗？</summary><p>一次飞书提问对应一份被受理的任务。Agent 在一次执行中可以多次请求模型、调用工具、做上下文压缩，最后的飞书发送还可以重试。分别统计用户任务、执行、模型请求和投递尝试，才知道成本在哪儿增加。</p></details>
+</div>
+</section>
+</main>
+<footer class="row"><span>计时在本地完成，不录音。</span><a href="#start">回到开场 ↑</a></footer>
+<script>
+const stages=[
+["接收","飞书 SDK 长连接","群消息进来，Gateway 识别发送人、群、话题、提及和引用。这里走显式 @ 机器人的普通交互。默认情况下，普通群消息可以进入群历史，不会逐条启动问答。","能接收到一条群消息，和需要为它启动一次 Agent 任务，是两个判断。","internal/platform/feishu/consumer.go"],
+["入队","确定身份，持久化去重","Gateway 按平台事件 ID 查重，生成用户身份和会话键，写入 gateway.db。写入成功才算受理。当前例子有群话题，所以同一话题里的追问可以接上。","同一个事件重复到达时复用已存在的任务。业务上相似但事件 ID 不同的两条消息仍可能分别受理。","internal/access/identity.go · internal/acceptedwork/store.go"],
+["调度","同一会话串行，跨会话并发","调度器认领任务，使用持久化的绝对期限。启动前把执行绑定到应用、租户、群、问题和知识快照。Go 内置的 Run Engine 绑定 Pi Session，用稳定幂等键发起 HTTP 请求，并通过 SSE 跟踪进度。","同会话后发的问题可能依赖前面的回答。重试不刷新原来的执行期限。","internal/execution/processor.go · internal/runengine/pi.go"],
+["路由","先判断任务复杂度","Pi 根据问题、近期对话和附件信息选择模型。查一条结算规则通常走 CHAT，跨仓库排查或写入一般走 WORK。两种配置指向同一模型时可跳过分类。Control Plane 提供已启用、可用的工具与授权策略。","用工具也可以是轻量查询。工具是否授权由程序检查。","services/pi-agent/src/model-router.ts · services/pi-agent/src/pi-execution.ts"],
+["背景","先拿到当前结论","Pi 结合系统规则、会话、当前问题和工具构建输入。Gateway 按本群知识快照做关键词匹配，群画像和主题记忆合计最多 20 条，适用时还可补最多 3 条已发布 FAQ。例子里知识指向 UTC 02:00。","先问模型有无足够依据。知道结论不代表手里已经有可以逐字引用的原文。","internal/grouphistory/context.go · services/pi-agent/src/application-faq-context.ts"],
+["取证","回到消息 m2","模型可调用 search_group_evidence。工具先登记查询，下一轮 context 回调才真正加载结果。已知来源 ID 时可精确查 m2。关键词路径最多扫描最近 5,000 条、取 5 条原文。Gateway 整份群参考上限 24,000 字节，Pi 再按剩余空间和估算 2,000 Token 上限裁剪。","取回原文才可以逐字引用。查不到时要说明哪一项仍然缺证据。","services/pi-agent/src/group-context.ts · internal/grouphistory/context.go"],
+["核验","把结论与原话分开检查","如使用任务登记机制，analyze_task_intent 列出完成标准，record_task_result 逐项登记本次执行的有效凭据或缺口。来源变更时需要复核。示例回复可以写成“现在每天 UTC 02:00 结算。群内更正原话是‘正式更正，统一账户日终结算从 UTC 00:00 改为 UTC 02:00，即刻生效。’”","缺原文时只能认定部分完成。没有有效结果登记时，管理台记作未知。","services/pi-agent/src/task-intent.ts · services/pi-agent/src/task-result.ts"],
+["送达","把最终结果送回原话题","Gateway 先保存完成输出，再更新飞书卡片。首次发送失败时，可以直接用保存的结果重投。用户反馈与任务、身份、会话及运行绑定。管理台分别看执行、业务完成、投递和反馈。","内部用 SSE 跟踪执行，用户侧通过飞书卡片看状态和最终回答。发送重试不需要再调一次 Agent。","internal/execution/processor.go · internal/acceptedwork/overview.go"]
+]
+const $=id=>document.getElementById(id)
+let index=0
+function select(i){
+  index=i
+  Array.from($('steps').children).forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
+  $('detail').innerHTML=stages.map(([short,title,body,tip,src],j)=>`<article class="path" ${j===i?'':'hidden'}><div class="tag">第 ${j+1} 步 · ${short}</div><h3>${title}</h3><p>${body}</p><div class="cue">${tip}</div><div class="where"><code>$&#123;src&#125;</code></div></article>`).join('')
+  $('stepCount').textContent=(i+1)+' / '+stages.length
+  $('prev').disabled=i===0
+  $('next').textContent=i===stages.length-1?'回到接收 ↺':'下一步 →'
+}
+stages.forEach(([label],i)=>{const b=document.createElement('button');b.innerHTML='<span>0'+(i+1)+'</span>'+label;b.onclick=()=>select(i);$('steps').appendChild(b)})
+$('next').onclick=()=>select((index+1)%stages.length)
+$('prev').onclick=()=>select(Math.max(0,index-1))
+select(0)
+$('hideText').onclick=()=>{
+ const hidden=$('speech').hidden=!$('speech').hidden
+ $('outline').hidden=!hidden
+ $('hideText').textContent=hidden?'展开口述稿':'只看提纲'
+ $('hideText').setAttribute('aria-expanded',!hidden)
+}
+let remaining=90, end=0, interval=null
+function update(){
+ const s=Math.ceil(remaining)
+ $('left').value=remaining
+ $('readout').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+}
+function pause(){clearInterval(interval);interval=null;$('play').textContent=remaining>0?'继续':'再练一次'}
+function reset(){pause();$('left').max=remaining=Number($('budget').value);$('play').textContent='开始';update()}
+$('reset').onclick=reset;$('budget').onchange=reset
+function tick(){remaining=Math.max(0,(end-Date.now())/1000);update();if(!remaining)pause()}
+$('play').onclick=()=>{
+ if(interval!==null){tick();pause();return}
+ if(!remaining)reset()
+ end=Date.now()+remaining*1000;interval=setInterval(tick,150);$('play').textContent='暂停'
+}
+let previous=-1
+$('randomQ').onclick=()=>{
+ const pool=[...$('prompts').querySelectorAll('details')]
+ let i=(previous+1+Math.floor(Math.random()*(pool.length-(previous<0?0:1))))%pool.length
+ previous=i
+ pool.forEach(d=>{d.open=false;d.style.background=''})
+ pool[i].style.background='#e2f1ea'
+ const q=pool[i].querySelector('summary');q.focus();q.scrollIntoView({block:'center'})
+}
+let printing=[]
+window.addEventListener('beforeprint',()=>{printing=[...document.querySelectorAll('details:not([open])')];printing.forEach(e=>e.open=true);document.querySelectorAll('.path').forEach(e=>e.hidden=false);$('speech').hidden=false;$('outline').hidden=true})
+window.addEventListener('afterprint',()=>{printing.forEach(e=>e.open=false);select(index);$('speech').hidden=$('hideText').getAttribute('aria-expanded')==='false';$('outline').hidden=!$('speech').hidden})
+</script></body></html>

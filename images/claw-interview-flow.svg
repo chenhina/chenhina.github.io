@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="938" viewBox="0 0 880 938" role="img" aria-labelledby="title desc">
+  <title id="title">一次飞书提问经过的三个服务</title>
+  <desc id="desc">飞书长连接向网关提交事件，网关保存任务并通过内置的执行引擎向 Pi 提交执行。Pi 使用控制台提供的可用工具与授权策略，网关跟踪执行状态并在保存最终结果后更新飞书卡片。</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0 0L18 9 0 18 4 9Z" fill="#52748a"/></marker>
+  </defs>
+  <rect width="880" height="938" rx="19" fill="#f4f7fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#17324d" text-anchor="middle">
+    <text x="35" y="55" font-size="34" font-weight="600" text-anchor="start">一次提问经过的三个服务</text>
+    <rect x="30" y="86" width="820" height="78" rx="13" fill="#17324d"/>
+    <text x="440" y="136" font-size="31" font-weight="600" fill="white">飞书群聊　·　提问和回答留在同一话题</text>
+    <g fill="none" stroke="#52748a" stroke-width="4" marker-end="url(#tip)">
+      <path d="M118 165v86"/>
+      <path d="M762 251v-84"/>
+      <path d="M118 476v88"/>
+      <path d="M762 564v-87"/>
+      <path d="M440 811v-68"/>
+    </g>
+    <g font-size="28" fill="#385970">
+      <text x="263" y="217">长连接接收事件</text>
+      <text x="621" y="217">更新飞书卡片</text>
+      <text x="261" y="531">HTTP 提交执行</text>
+      <text x="605" y="531">SSE 跟踪与快照恢复</text>
+    </g>
+    <rect x="30" y="255" width="820" height="220" rx="14" fill="white" stroke="#b6ccdc" stroke-width="2"/>
+    <text x="440" y="307" font-weight="600" font-size="32">Message Gateway　·　Go</text>
+    <path d="M56 333H824M440 351V450" stroke="#c5d5df" stroke-width="2"/>
+    <g font-size="29">
+      <text x="235" y="388" font-weight="600">受理与调度</text>
+      <text x="645" y="388" font-weight="600">保存与投递</text>
+      <text x="235" y="435">去重、入库、会话排队</text>
+      <text x="645" y="435">存好结果，按需重投</text>
+    </g>
+    <rect x="30" y="569" width="820" height="170" rx="14" fill="#dcf1ed" stroke="#78b7ac" stroke-width="2"/>
+    <text x="440" y="624" font-weight="600" font-size="32" fill="#006652">Pi Agent Service　·　TypeScript</text>
+    <text x="440" y="671" font-size="28" fill="#20584e">选择模型，准备会话上下文和本群证据</text>
+    <text x="440" y="712" font-size="28" fill="#20584e">模型与工具交替执行，按完成标准核验结果</text>
+    <text x="463" y="785" text-anchor="start" font-size="27" fill="#385970">提供能力与授权策略</text>
+    <rect x="30" y="814" width="820" height="103" rx="14" fill="#fff4e4" stroke="#d9b383" stroke-width="2"/>
+    <text x="440" y="857" font-size="30" font-weight="600" fill="#794310">Control Plane　·　管理运行时资源</text>
+    <text x="440" y="898" font-size="27" fill="#794310">Skills、CLI、MCP 服务与凭证</text>
+  </g>
+</svg>
