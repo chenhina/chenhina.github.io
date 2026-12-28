@@ -1,0 +1,827 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go 面试 200 题 · 口述速记与自测 | HBlog</title>
+  <link rel="canonical" href="https://chenhina.github.io/2026/12/29/Go-Interview-200/">
+  <style>:root {
+  --ink: #192f46;
+  --muted: #50667c;
+  --green: #086c5a;
+  --edge: #d9e3e9;
+  --paper: #fff;
+  --tint: #f0f6f7;
+  color: var(--ink);
+  background: #f6f8fa;
+  font: 17px/1.84 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+  scroll-padding-top: 28px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 850px);
+  max-width: 1220px;
+  column-gap: 48px;
+  padding: 56px 32px 120px;
+  margin: auto;
+}
+aside {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+}
+aside strong { font-size: 1.15rem; }
+nav { margin: 18px 0; border-top: 1px solid var(--edge); padding-top: 10px; }
+nav a {
+  display: block;
+  font-size: .89rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: .44rem .2rem;
+}
+a { color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:hover { color: #1848a4; }
+article { min-width: 0; }
+header { border-top: 4px solid var(--green); padding-top: 20px; }
+small { font-size: .83rem; color: var(--green); font-weight: 600; }
+.home { float: right; font-size: .83rem; }
+h1, h2, h3, summary { line-height: 1.45; }
+h1 { clear: both; font-size: clamp(1.6rem, 3.3vw, 2.15rem); margin: .5em 0; }
+h2 { font-size: 1.48rem; border-top: 1px solid var(--edge); margin: 2.4em 0 .9em; padding-top: 1.3em; }
+h3 { display: inline; margin: 0; font-size: 1.02rem; }
+p { margin: .8em 0; }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: .38em; }
+
+details { border: 1px solid var(--edge); background: var(--paper); border-radius: 10px; margin: 14px 0; }
+summary { cursor: pointer; padding: 17px 20px; font-weight: 600; }
+summary::marker { color: var(--green); }
+details[open] summary { background: var(--tint); border-radius: 10px 10px 0 0; }
+.answer { padding: 4px 22px 10px; min-width: 0; }
+.tools { margin-top: 18px; }
+button {
+  padding: 9px 15px;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  color: var(--green);
+  background: white;
+  border: 1px solid #9abdb4;
+  border-radius: 7px;
+}
+button:hover { background: #eef7f4; }
+button + button { margin-left: 8px; }
+:is(a, summary, button):focus-visible { outline: 3px solid #287e9d; outline-offset: 2px; }
+
+.scroll { overflow: auto; margin: 1em 0; }
+table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: .91rem; line-height: 1.65; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border: 1px solid var(--edge); min-width: 95px; }
+th { background: #e5eff0; font-weight: 600; }
+section:first-of-type td:first-child { width: 36%; }
+section:first-of-type :is(td, th):last-child { min-width: 60px; text-align: center; width: 65px; }
+img { display: block; width: 100%; height: auto; margin: 1em 0; }
+code { background: #ebf2f5; color: #214861; font-size: .89em; padding: .12em .24em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { overflow: auto; background: #142d40; color: #e2f5ef; padding: 15px 18px; border-radius: 8px; line-height: 1.5; }
+pre code { background: transparent; color: inherit; padding: 0; overflow-wrap: normal; }
+
+@media (max-width: 980px) {
+  main { display: block; padding: 24px 18px 70px; }
+  aside { display: none; }
+  .answer { padding: 2px 14px 10px; }
+  summary { padding: 14px; }
+  td, th { padding: 9px; }
+  body { font-size: 16px; }
+}
+@media print {
+  :root, body { background: white; font-size: 10.5pt; }
+  main { display: block; padding: 0; }
+  aside, .tools, .back, .home { display: none; }
+  details { border: 0; margin-top: 14pt; }
+  summary { padding: 0 0 5pt; break-after: avoid; }
+  summary::marker { content: ""; }
+  .answer { padding: 0; }
+  tr, pre, img { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .scroll { overflow: visible; }
+  td, th { min-width: auto; }
+  pre { white-space: pre-wrap; color: inherit; background: #eee; }
+  a { text-decoration: none; }
+}
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <main>
+    <aside>
+      <strong>HBlog · 面试笔记</strong>
+      <nav aria-label="章节">
+        
+          <a href="#复习目录">复习目录</a>
+        
+          <a href="#重点速记">重点速记</a>
+        
+          <a href="#01-类型与传参">01 类型与传参</a>
+        
+          <a href="#02-方法、接口与泛型">02 方法、接口与泛型</a>
+        
+          <a href="#03-defer、panic-与错误">03 defer、panic 与错误</a>
+        
+          <a href="#04-数组与切片">04 数组与切片</a>
+        
+          <a href="#05-map-的使用边界">05 map 的使用边界</a>
+        
+          <a href="#06-map-的新旧实现">06 map 的新旧实现</a>
+        
+          <a href="#07-协程的生命周期">07 协程的生命周期</a>
+        
+          <a href="#08-channel-与-select">08 channel 与 select</a>
+        
+          <a href="#09-锁与原子操作">09 锁与原子操作</a>
+        
+          <a href="#10-并发同步工具">10 并发同步工具</a>
+        
+          <a href="#11-context-与取消">11 context 与取消</a>
+        
+          <a href="#12-GMP-调度模型">12 GMP 调度模型</a>
+        
+          <a href="#13-调度与网络轮询">13 调度与网络轮询</a>
+        
+          <a href="#14-栈、堆与逃逸">14 栈、堆与逃逸</a>
+        
+          <a href="#15-内存分配器">15 内存分配器</a>
+        
+          <a href="#16-三色标记与写屏障">16 三色标记与写屏障</a>
+        
+          <a href="#17-GC-周期与调优">17 GC 周期与调优</a>
+        
+          <a href="#18-性能与故障排查">18 性能与故障排查</a>
+        
+          <a href="#19-HTTP-与-RPC">19 HTTP 与 RPC</a>
+        
+          <a href="#20-数据库与事务">20 数据库与事务</a>
+        
+          <a href="#21-模块、测试与设计">21 模块、测试与设计</a>
+        
+          <a href="#22-后端场景追问">22 后端场景追问</a>
+        
+          <a href="#23-读代码猜结果">23 读代码猜结果</a>
+        
+          <a href="#24-并发手写题">24 并发手写题</a>
+        
+          <a href="#25-组件手写题">25 组件手写题</a>
+        
+          <a href="#版本与参考资料">版本与参考资料</a>
+        
+      </nav>
+    </aside>
+    <article>
+      <header>
+        <small>Hina　/　后端开发　/　200 道问答</small>
+        <a class="home" href="/">返回博客首页</a>
+        <h1>Go 面试 200 题 · 口述速记与自测</h1>
+        <p>“把切片传给函数，在里面改一个元素，外面看得见吗？换成 <code>append</code> 呢？”</p>
+<p>这道题我会先说清楚两件事。<strong>切片头按值复制，底层数组可能共享。</strong> 所以改元素可能影响调用方，追加后却要接住返回值。面试官再追问，拿两个只差一个下标的例子就能讲明白。</p>
+<p>这 200 题分成 25 个专题。每题用一两句话回答，先讲结论，再补上最容易漏掉的条件。</p>
+
+
+<p><a href="#%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95">按专题复习</a> · <a href="#%E9%87%8D%E7%82%B9%E9%80%9F%E8%AE%B0">先练 20 道重点题</a> · <a href="/practice/go-200/">随机抽问与收藏</a> · <a href="/downloads/go-interview-200.pdf">下载 PDF（27 页）</a></p>
+<p>按 Go 1.26 整理。语言规则看项目启用的版本，运行时实现看具体工具链。想先试试上面的切片题，可以直接对照 <a href="#q177">177</a> 和 <a href="#q178">178</a>。</p>
+
+        <div class="tools" hidden>
+          <button type="button" id="hide">收起全部答案</button>
+          <button type="button" id="show">展开全部答案</button>
+        </div>
+      </header>
+      
+        <section>
+          <h2 id="复习目录">复习目录</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>专题</th>
+<th>先试着回答</th>
+<th>题数</th></tr>
+</thead>
+<tbody><tr>
+<td><a href="#01-%E7%B1%BB%E5%9E%8B%E4%B8%8E%E4%BC%A0%E5%8F%82">01 类型与传参</a></td>
+<td>传指针为什么仍是值传递？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#02-%E6%96%B9%E6%B3%95%E3%80%81%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B3%9B%E5%9E%8B">02 方法、接口与泛型</a></td>
+<td>空指针放进 <code>error</code> 后还等于 <code>nil</code> 吗？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#03-defer%E3%80%81panic-%E4%B8%8E%E9%94%99%E8%AF%AF">03 defer、panic 与错误</a></td>
+<td><code>return</code> 和 <code>defer</code> 谁先执行？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#04-%E6%95%B0%E7%BB%84%E4%B8%8E%E5%88%87%E7%89%87">04 数组与切片</a></td>
+<td><code>append</code> 会覆盖原数组吗？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#05-map-%E7%9A%84%E4%BD%BF%E7%94%A8%E8%BE%B9%E7%95%8C">05 map 的使用边界</a></td>
+<td>写不同的键也会竞争吗？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#06-map-%E7%9A%84%E6%96%B0%E6%97%A7%E5%AE%9E%E7%8E%B0">06 map 的新旧实现</a></td>
+<td>新旧实现怎样处理冲突？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#07-%E5%8D%8F%E7%A8%8B%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">07 协程的生命周期</a></td>
+<td>下游提前退出，上游怎么办？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#08-channel-%E4%B8%8E-select">08 channel 与 select</a></td>
+<td>关闭通道后，收到零值说明什么？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#09-%E9%94%81%E4%B8%8E%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C">09 锁与原子操作</a></td>
+<td>等待的写者怎么拿到锁？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#10-%E5%B9%B6%E5%8F%91%E5%90%8C%E6%AD%A5%E5%B7%A5%E5%85%B7">10 并发同步工具</a></td>
+<td><code>WaitGroup</code> 什么时候可能提前返回？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#11-context-%E4%B8%8E%E5%8F%96%E6%B6%88">11 context 与取消</a></td>
+<td><code>cancel</code> 能让协程立刻停下来吗？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#12-GMP-%E8%B0%83%E5%BA%A6%E6%A8%A1%E5%9E%8B">12 GMP 调度模型</a></td>
+<td><code>GOMAXPROCS</code> 限制了什么？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#13-%E8%B0%83%E5%BA%A6%E4%B8%8E%E7%BD%91%E7%BB%9C%E8%BD%AE%E8%AF%A2">13 调度与网络轮询</a></td>
+<td>网络读阻塞时，线程在做什么？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#14-%E6%A0%88%E3%80%81%E5%A0%86%E4%B8%8E%E9%80%83%E9%80%B8">14 栈、堆与逃逸</a></td>
+<td>返回局部变量的指针安全吗？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#15-%E5%86%85%E5%AD%98%E5%88%86%E9%85%8D%E5%99%A8">15 内存分配器</a></td>
+<td>小对象怎么分配？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#16-%E4%B8%89%E8%89%B2%E6%A0%87%E8%AE%B0%E4%B8%8E%E5%86%99%E5%B1%8F%E9%9A%9C">16 三色标记与写屏障</a></td>
+<td>并发标记为什么可能漏标？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#17-GC-%E5%91%A8%E6%9C%9F%E4%B8%8E%E8%B0%83%E4%BC%98">17 GC 周期与调优</a></td>
+<td>调大 <code>GOGC</code> 有什么代价？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#18-%E6%80%A7%E8%83%BD%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5">18 性能与故障排查</a></td>
+<td>CPU 不高，接口为什么还慢？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#19-HTTP-%E4%B8%8E-RPC">19 HTTP 与 RPC</a></td>
+<td>连接池到底由谁维护？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#20-%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E4%BA%8B%E5%8A%A1">20 数据库与事务</a></td>
+<td>事务中混用 <code>db</code> 和 <code>tx</code> 有什么风险？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#21-%E6%A8%A1%E5%9D%97%E3%80%81%E6%B5%8B%E8%AF%95%E4%B8%8E%E8%AE%BE%E8%AE%A1">21 模块、测试与设计</a></td>
+<td>多个依赖要求不同版本，怎么选？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#22-%E5%90%8E%E7%AB%AF%E5%9C%BA%E6%99%AF%E8%BF%BD%E9%97%AE">22 后端场景追问</a></td>
+<td>大量请求同时到达，怎么保护服务？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#23-%E8%AF%BB%E4%BB%A3%E7%A0%81%E7%8C%9C%E7%BB%93%E6%9E%9C">23 读代码猜结果</a></td>
+<td>同一个 <code>append</code>，改一个下标会怎样？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#24-%E5%B9%B6%E5%8F%91%E6%89%8B%E5%86%99%E9%A2%98">24 并发手写题</a></td>
+<td>100 个任务怎么控制到最多 10 个并发？</td>
+<td>8</td></tr>
+<tr>
+<td><a href="#25-%E7%BB%84%E4%BB%B6%E6%89%8B%E5%86%99%E9%A2%98">25 组件手写题</a></td>
+<td>怎么合并对同一个键的并发查询？</td>
+<td>8</td></tr>
+</tbody></table></div>
+
+          
+        </section>
+      
+        <section>
+          <h2 id="重点速记">重点速记</h2><p>先读左边，自己答一遍。点题号能跳到正文，带 ★ 的是这 20 题。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>题号与考点</th>
+<th>记住这一句</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#q014">014 error 里是空指针</a></td>
+<td>接口还带着具体类型，所以不等于 <code>nil</code>。</td>
+</tr>
+<tr>
+<td><a href="#q017">017 defer 执行顺序</a></td>
+<td>注册时算参数，退出前倒序执行。</td>
+</tr>
+<tr>
+<td><a href="#q027">027 切片传参</a></td>
+<td>切片头按值复制，底层数组可能共享。</td>
+</tr>
+<tr>
+<td><a href="#q039">039 map 并发写</a></td>
+<td>不同键也不安全，读写要一起保护。</td>
+</tr>
+<tr>
+<td><a href="#q041">041 map 的底层结构</a></td>
+<td>旧版用桶，Go 1.24 起默认按组探测。</td>
+</tr>
+<tr>
+<td><a href="#q054">054 协程泄漏</a></td>
+<td>任务结束了，协程却还在等，先查阻塞点。</td>
+</tr>
+<tr>
+<td><a href="#q057">057 channel 发送</a></td>
+<td>先看有没有人接，再看能不能存，最后才等。</td>
+</tr>
+<tr>
+<td><a href="#q062">062 select 如何选择</a></td>
+<td>多个通信分支就绪，等概率伪随机选一个。</td>
+</tr>
+<tr>
+<td><a href="#q066">066 Mutex 两种模式</a></td>
+<td>正常时一起竞争，饥饿时直接交给队首。</td>
+</tr>
+<tr>
+<td><a href="#q073">073 WaitGroup</a></td>
+<td>先计数，再启动，完成减一，归零放行。</td>
+</tr>
+<tr>
+<td><a href="#q077">077 sync.Pool</a></td>
+<td>复用临时对象，随时可能被清掉。</td>
+</tr>
+<tr>
+<td><a href="#q080">080 sync.Map</a></td>
+<td>早期是双表，Go 1.24 起默认用哈希前缀树。</td>
+</tr>
+<tr>
+<td><a href="#q083">083 context 取消</a></td>
+<td>取消只发信号，任务要主动响应。</td>
+</tr>
+<tr>
+<td><a href="#q089">089 GMP 调度</a></td>
+<td>G 是任务，M 是线程，P 提供执行资源。</td>
+</tr>
+<tr>
+<td><a href="#q106">106 逃逸分析</a></td>
+<td>看对象要活多久，别只看有没有取地址。</td>
+</tr>
+<tr>
+<td><a href="#q113">113 分配小对象</a></td>
+<td>先找 <code>mcache</code>，再找 <code>mcentral</code>、<code>mheap</code>。</td>
+</tr>
+<tr>
+<td><a href="#q123">123 三色标记</a></td>
+<td>白色未发现，灰色没扫完，黑色已扫完。</td>
+</tr>
+<tr>
+<td><a href="#q128">128 混合写屏障</a></td>
+<td>兼顾新旧引用，避免漏标，省去全栈重扫。</td>
+</tr>
+<tr>
+<td><a href="#q137">137 CPU 飙高</a></td>
+<td>高峰采样，<code>top</code> 找函数，<code>list</code> 定位到行。</td>
+</tr>
+<tr>
+<td><a href="#q188">188 限制并发</a></td>
+<td>固定工作协程数，发完关通道，最后等完成。</td>
+</tr>
+</tbody></table></div>
+
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="01-类型与传参">01 类型与传参</h2><details open="" id="001-Go-是值传递还是引用传递？"><summary><h3><span id="q001">001</span> Go 是值传递还是引用传递？</h3></summary><div class="answer"><p>Go 只有值传递。传指针也是复制地址，所以仍能修改同一个对象。</p>
+</div></details><details open="" id="002-new-和-make-有什么区别？"><summary><h3><span id="q002">002</span> <code>new</code> 和 <code>make</code> 有什么区别？</h3></summary><div class="answer"><p><code>new</code> 创建变量，返回指针。<code>make</code> 初始化切片、<code>map</code> 或通道，直接返回对应类型的值。</p>
+</div></details><details open="" id="003-new-int-和-new-42-有什么区别？"><summary><h3><span id="q003">003</span> <code>new(int)</code> 和 <code>new(42)</code> 有什么区别？</h3></summary><div class="answer"><p>前者指向 0，后者指向 42。Go 1.26 起，<code>new</code> 也能接收表达式。</p>
+</div></details><details open="" id="004-为什么不能直接修改字符串？"><summary><h3><span id="q004">004</span> 为什么不能直接修改字符串？</h3></summary><div class="answer"><p>字符串是不可变的字节序列。要按字节改，可以先转成 <code>[]byte</code>，改完再转回来。</p>
+</div></details><details open="" id="005-byte-和-rune-有什么区别？"><summary><h3><span id="q005">005</span> <code>byte</code> 和 <code>rune</code> 有什么区别？</h3></summary><div class="answer"><p><code>byte</code> 是 <code>uint8</code> 的别名，表示一个字节。<code>rune</code> 是 <code>int32</code> 的别名，常用来表示 Unicode 码点。</p>
+</div></details><details open="" id="006-为什么-len-中文-等于-6？"><summary><h3><span id="q006">006</span> 为什么 <code>len("中文")</code> 等于 6？</h3></summary><div class="answer"><p><code>len</code> 算字节数，这两个汉字各占 3 个 UTF-8 字节。<code>range</code> 按码点遍历，下标是 0 和 3。</p>
+</div></details><details open="" id="007-包变量和-init-函数谁先执行？"><summary><h3><span id="q007">007</span> 包变量和 <code>init</code> 函数谁先执行？</h3></summary><div class="answer"><p>先初始化依赖包，再初始化本包变量，最后执行本包的 <code>init</code>。所有包就绪后再进 <code>main</code>。</p>
+</div></details><details open="" id="008-循环里的闭包会共用同一个变量吗？"><summary><h3><span id="q008">008</span> 循环里的闭包会共用同一个变量吗？</h3></summary><div class="answer"><p>启用 Go 1.22 及以上语言版本时，循环头用 <code>:=</code> 声明的变量每轮独立。用 = 复用外部变量，闭包仍共享它。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="02-方法、接口与泛型">02 方法、接口与泛型</h2><details open="" id="009-Go-怎么实现面向对象的复用和多态？"><summary><h3><span id="q009">009</span> Go 怎么实现面向对象的复用和多态？</h3></summary><div class="answer"><p>用结构体和方法封装行为，用组合复用代码，用接口实现多态。</p>
+</div></details><details open="" id="010-值接收者和指针接收者怎么选？"><summary><h3><span id="q010">010</span> 值接收者和指针接收者怎么选？</h3></summary><div class="answer"><p>小对象只读时可以用值接收者。要改原对象、避免大对象拷贝，或对象里有锁，就用指针。</p>
+</div></details><details open="" id="011-T-和-T-的方法集有什么区别？"><summary><h3><span id="q011">011</span> T 和 <code>*T</code> 的方法集有什么区别？</h3></summary><div class="answer"><p>不考虑嵌入时，T 只有值接收者的方法，<code>*T</code> 还包括指针接收者的方法。</p>
+</div></details><details open="" id="012-为什么值能调用指针方法，却不满足接口？"><summary><h3><span id="q012">012</span> 为什么值能调用指针方法，却不满足接口？</h3></summary><div class="answer"><p>值可寻址时，编译器可以自动取地址调用指针方法。赋给接口时只看方法集，缺指针方法就得传指针。</p>
+</div></details><details open="" id="013-接口值里存的是什么？"><summary><h3><span id="q013">013</span> 接口值里存的是什么？</h3></summary><div class="answer"><p>可以理解为动态类型和动态值。调用接口方法时，根据动态类型找到对应实现。</p>
+</div></details><details open="" id="014-★-为什么返回了空指针，error-却不等于-nil？"><summary><h3><span id="q014">014</span> ★ 为什么返回了空指针，<code>error</code> 却不等于 <code>nil</code>？</h3></summary><div class="answer"><p>接口里还有指针的具体类型，所以不等于 <code>nil</code>。只有类型和值都为空，接口才是 <code>nil</code>。</p>
+</div></details><details open="" id="015-反射能做什么？有什么代价？"><summary><h3><span id="q015">015</span> 反射能做什么？有什么代价？</h3></summary><div class="answer"><p>反射能在运行时查类型、读字段、调方法。代价是有额外开销，部分错误到运行时才暴露。</p>
+</div></details><details open="" id="016-泛型和接口分别适合什么场景？"><summary><h3><span id="q016">016</span> 泛型和接口分别适合什么场景？</h3></summary><div class="answer"><p>同一算法适配多种类型，用泛型和类型约束。调用方只关心对象能做什么，用接口表达行为。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="03-defer、panic-与错误">03 defer、panic 与错误</h2><details open="" id="017-★-defer-什么时候执行？参数什么时候求值？"><summary><h3><span id="q017">017</span> ★ <code>defer</code> 什么时候执行？参数什么时候求值？</h3></summary><div class="answer"><p>注册时算好函数和实参，函数退出前再调用。多个 <code>defer</code> 后进先出。</p>
+</div></details><details open="" id="018-defer-能改返回值吗？"><summary><h3><span id="q018">018</span> <code>defer</code> 能改返回值吗？</h3></summary><div class="answer"><p>能，<code>return</code> 先给返回值赋值，再执行 <code>defer</code>。延迟函数可以在这时修改具名返回值。</p>
+</div></details><details open="" id="019-为什么不宜在长循环里反复-defer-关文件？"><summary><h3><span id="q019">019</span> 为什么不宜在长循环里反复 <code>defer</code> 关文件？</h3></summary><div class="answer"><p><code>defer</code> 要等函数退出才执行，文件会越积越多。把每轮处理单独封装成函数就能及时关闭。</p>
+</div></details><details open="" id="020-panic-之后程序会怎样？"><summary><h3><span id="q020">020</span> <code>panic</code> 之后程序会怎样？</h3></summary><div class="answer"><p>当前协程沿调用栈逐层执行 <code>defer</code>。如果没人恢复，整个进程就会退出。</p>
+</div></details><details open="" id="021-recover-放在哪里才有效？"><summary><h3><span id="q021">021</span> <code>recover</code> 放在哪里才有效？</h3></summary><div class="answer"><p>让同一协程里由 <code>defer</code> 注册的函数直接调用 <code>recover</code>。恢复后，注册它的函数会返回，不会从出错处继续。</p>
+</div></details><details open="" id="022-什么时候返回-error，什么时候用-panic？"><summary><h3><span id="q022">022</span> 什么时候返回 <code>error</code>，什么时候用 <code>panic</code>？</h3></summary><div class="answer"><p>超时、参数错误等可预期的失败返回 <code>error</code>。关键约束被破坏，程序无法正常继续时才考虑 <code>panic</code>。</p>
+</div></details><details open="" id="023-errors-New-和-fmt-Errorf-怎么选？"><summary><h3><span id="q023">023</span> <code>errors.New</code> 和 <code>fmt.Errorf</code> 怎么选？</h3></summary><div class="answer"><p>固定错误用 <code>errors.New</code>，要补充信息用 <code>fmt.Errorf</code>。<code>%w</code> 保留原错误，<code>%v</code> 只留文本。</p>
+</div></details><details open="" id="024-errors-Is-和-errors-As-有什么区别？"><summary><h3><span id="q024">024</span> <code>errors.Is</code> 和 <code>errors.As</code> 有什么区别？</h3></summary><div class="answer"><p><code>Is</code> 判断是否匹配某个错误，<code>As</code> 取出匹配某种类型的错误。两者都能查被包装的错误。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="04-数组与切片">04 数组与切片</h2><details open="" id="025-数组和切片有什么区别？"><summary><h3><span id="q025">025</span> 数组和切片有什么区别？</h3></summary><div class="answer"><p>数组长度是类型的一部分，赋值会复制整个数组。切片描述底层数组的一段，赋值后仍共享底层数组。</p>
+</div></details><details open="" id="026-切片由哪三部分组成？"><summary><h3><span id="q026">026</span> 切片由哪三部分组成？</h3></summary><div class="answer"><p>指针、长度、容量。指针指向底层数组，长度是现在能访问多少，容量是不换数组能放多少。</p>
+</div></details><details open="" id="027-★-函数里改切片，调用方能看到吗？"><summary><h3><span id="q027">027</span> ★ 函数里改切片，调用方能看到吗？</h3></summary><div class="answer"><p>共享底层数组时，改元素看得见。<code>append</code> 返回长度更新后的切片，还可能换数组，所以要接住返回值。</p>
+</div></details><details open="" id="028-append-为什么会覆盖另一个切片的值？"><summary><h3><span id="q028">028</span> <code>append</code> 为什么会覆盖另一个切片的值？</h3></summary><div class="answer"><p>两个切片共享数组且容量足够时，追加可能覆盖另一个切片。先复制或限制容量就能避免。</p>
+</div></details><details open="" id="029-切片扩容一定是原来的两倍吗？"><summary><h3><span id="q029">029</span> 切片扩容一定是原来的两倍吗？</h3></summary><div class="answer"><p>不一定。逐个追加时，小切片通常翻倍，大切片逐渐接近 1.25 倍，还要考虑内存对齐。</p>
+</div></details><details open="" id="030-nil-切片和非-nil-的空切片有何区别？"><summary><h3><span id="q030">030</span> <code>nil</code> 切片和非 <code>nil</code> 的空切片有何区别？</h3></summary><div class="answer"><p>都能追加，长度都是零。用 <code>encoding/json</code> 默认编码整数切片，前者是 <code>null</code>，后者是 <code>[]</code>。</p>
+</div></details><details open="" id="031-copy-是深拷贝还是浅拷贝？"><summary><h3><span id="q031">031</span> <code>copy</code> 是深拷贝还是浅拷贝？</h3></summary><div class="answer"><p>浅拷贝。<code>copy</code> 按值复制元素，数量取两边长度的较小值，元素里的指针仍指向原对象。</p>
+</div></details><details open="" id="032-小切片为什么会占住大块内存？"><summary><h3><span id="q032">032</span> 小切片为什么会占住大块内存？</h3></summary><div class="answer"><p>只要还引用大数组的一部分，整个数组就不能回收。把要用的部分复制出来，再放掉旧引用。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="05-map-的使用边界">05 map 的使用边界</h2><details open="" id="033-哪些类型能做-map-的键？"><summary><h3><span id="q033">033</span> 哪些类型能做 <code>map</code> 的键？</h3></summary><div class="answer"><p>键必须可比较。整数、字符串、指针都行，切片、<code>map</code> 和函数不行，结构体要看每个字段。</p>
+</div></details><details open="" id="034-nil-map-能读、写、删除吗？"><summary><h3><span id="q034">034</span> <code>nil</code> <code>map</code> 能读、写、删除吗？</h3></summary><div class="answer"><p>读会得到元素类型的零值，删除也安全，写入会 <code>panic</code>。写之前先用 <code>make</code> 或字面量初始化。</p>
+</div></details><details open="" id="035-怎么区分键不存在和对应的值为零？"><summary><h3><span id="q035">035</span> 怎么区分键不存在和对应的值为零？</h3></summary><div class="answer"><p>用 <code>v, ok := m[k]</code>，看 <code>ok</code> 就能判断键是否存在，哪怕 <code>v</code> 恰好是零值。</p>
+</div></details><details open="" id="036-怎样让-map-按固定顺序输出？"><summary><h3><span id="q036">036</span> 怎样让 <code>map</code> 按固定顺序输出？</h3></summary><div class="answer"><p>Go 不保证 <code>map</code> 的遍历顺序。可以先把键收集到切片里，排序后再依次取值。</p>
+</div></details><details open="" id="037-遍历-map-时能增删元素吗？"><summary><h3><span id="q037">037</span> 遍历 <code>map</code> 时能增删元素吗？</h3></summary><div class="answer"><p>在同一个协程里可以。还没遍历到的键被删除就会跳过，新加的键这轮可能出现，也可能不出现。</p>
+</div></details><details open="" id="038-为什么不能对-map-元素直接取地址？"><summary><h3><span id="q038">038</span> 为什么不能对 <code>map</code> 元素直接取地址？</h3></summary><div class="answer"><p><code>map</code> 元素的位置可能随扩容而改变，语言规定它不可寻址。要修改结构体字段，可以取出、修改、再写回。</p>
+</div></details><details open="" id="039-★-不同协程写-map-的不同键安全吗？"><summary><h3><span id="q039">039</span> ★ 不同协程写 <code>map</code> 的不同键安全吗？</h3></summary><div class="answer"><p>不安全，不同键也共享内部结构。纯读可以并发，有并发写就要同步，或交给单个协程管理。</p>
+</div></details><details open="" id="040-删除-map-元素后，内存会马上释放吗？"><summary><h3><span id="q040">040</span> 删除 <code>map</code> 元素后，内存会马上释放吗？</h3></summary><div class="answer"><p>不会马上释放。删除会解除对键和值的引用，但底层表通常不缩小，需要缩容可以重建小表。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="06-map-的新旧实现">06 map 的新旧实现</h2><details open="" id="041-★-Go-1-24-的-map-实现改了什么？"><summary><h3><span id="q041">041</span> ★ Go 1.24 的 <code>map</code> 实现改了什么？</h3></summary><div class="answer"><p>旧版用哈希桶和溢出桶。Go 1.24 起默认用 Swiss Table，按组筛选候选键，用开放寻址处理冲突。</p>
+</div></details><details open="" id="042-旧版-map-如何查找一个键？"><summary><h3><span id="q042">042</span> 旧版 <code>map</code> 如何查找一个键？</h3></summary><div class="answer"><p>哈希低位选桶，高位筛选桶内候选项，再比较完整的键。当前桶找不到时，继续查溢出桶。</p>
+</div></details><details open="" id="043-旧版-map-什么时候扩容？"><summary><h3><span id="q043">043</span> 旧版 <code>map</code> 什么时候扩容？</h3></summary><div class="answer"><p>装得太满时，桶数通常翻倍。若只是溢出桶过多，就保持桶数不变，重新整理数据。</p>
+</div></details><details open="" id="044-旧版-map-怎样做到渐进式迁移？"><summary><h3><span id="q044">044</span> 旧版 <code>map</code> 怎样做到渐进式迁移？</h3></summary><div class="answer"><p>先分配新桶，后续写入或删除时顺带迁移一部分旧桶。读取时按迁移进度决定查新桶还是旧桶。</p>
+</div></details><details open="" id="045-Swiss-Table-的控制字节有什么用？"><summary><h3><span id="q045">045</span> Swiss Table 的控制字节有什么用？</h3></summary><div class="answer"><p>每组 8 个槽，每个槽用一个字节记录状态。已占用时还存 7 位哈希值，用来快速筛选。</p>
+</div></details><details open="" id="046-新版-map-怎么查找和处理冲突？"><summary><h3><span id="q046">046</span> 新版 <code>map</code> 怎么查找和处理冲突？</h3></summary><div class="answer"><p>哈希定位组，控制字节筛选，再比较完整的键。没找到且组内没有空槽，就继续探测下一组。</p>
+</div></details><details open="" id="047-为什么删除槽位有时要留个标记？"><summary><h3><span id="q047">047</span> 为什么删除槽位有时要留个标记？</h3></summary><div class="answer"><p>查找遇到空槽就能停止。如果直接清空会让后面的键找不到，就保留删除标记，让查找继续。</p>
+</div></details><details open="" id="048-新版-map-如何控制扩容的开销？"><summary><h3><span id="q048">048</span> 新版 <code>map</code> 如何控制扩容的开销？</h3></summary><div class="answer"><p>大 <code>map</code> 拆成多张小表，每次只扩容有需要的那张表。单表容量达到上限后再增长，就拆成两张表。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="07-协程的生命周期">07 协程的生命周期</h2><details open="" id="049-goroutine-为什么比线程轻量？"><summary><h3><span id="q049">049</span> <code>goroutine</code> 为什么比线程轻量？</h3></summary><div class="answer"><p>初始栈小，还能按需增长。运行时让很多协程复用一批线程，减少线程开销。</p>
+</div></details><details open="" id="050-goroutine-的栈怎么伸缩？"><summary><h3><span id="q050">050</span> <code>goroutine</code> 的栈怎么伸缩？</h3></summary><div class="answer"><p>空间不够时，运行时把栈复制到更大的空间并调整指针。利用率低时，栈也可以缩小。</p>
+</div></details><details open="" id="051-goroutine-有哪些常见状态？"><summary><h3><span id="q051">051</span> <code>goroutine</code> 有哪些常见状态？</h3></summary><div class="answer"><p>常见的有就绪、运行、等待和系统调用。比如等待通道数据时会挂起，收到数据后重新就绪。</p>
+</div></details><details open="" id="052-main-返回时会等其他-goroutine-吗？"><summary><h3><span id="q052">052</span> <code>main</code> 返回时会等其他 <code>goroutine</code> 吗？</h3></summary><div class="answer"><p>不会，<code>main</code> 返回后进程就退出。需要等后台任务，就在返回前调用 <code>WaitGroup.Wait</code>。</p>
+</div></details><details open="" id="053-父协程退出后，子协程会跟着退出吗？"><summary><h3><span id="q053">053</span> 父协程退出后，子协程会跟着退出吗？</h3></summary><div class="answer"><p>不会。普通协程彼此独立，想让它们一起退出，就传 <code>context</code> 并让任务响应取消。</p>
+</div></details><details open="" id="054-★-什么是-goroutine-泄漏？常见原因有哪些？"><summary><h3><span id="q054">054</span> ★ 什么是 <code>goroutine</code> 泄漏？常见原因有哪些？</h3></summary><div class="answer"><p>任务结束了，协程却没退出。常见原因是通道没人收发、等不到锁，或循环没留退出条件。</p>
+</div></details><details open="" id="055-下游提前返回，怎么避免上游卡住？"><summary><h3><span id="q055">055</span> 下游提前返回，怎么避免上游卡住？</h3></summary><div class="answer"><p>下游退出时发取消信号。上游用 <code>select</code> 同时等发送和取消，收到取消就退出。</p>
+</div></details><details open="" id="056-如何限制-goroutine-的数量？"><summary><h3><span id="q056">056</span> 如何限制 <code>goroutine</code> 的数量？</h3></summary><div class="answer"><p>用固定数量的工作协程，或先拿到名额再启动协程。启动后才等名额，协程数仍可能暴涨。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="08-channel-与-select">08 channel 与 select</h2><details open="" id="057-★-向打开的非-nil-通道发送数据时，内部怎么做？"><summary><h3><span id="q057">057</span> ★ 向打开的非 <code>nil</code> 通道发送数据时，内部怎么做？</h3></summary><div class="answer"><p>运行时用锁保护缓冲区和等待队列。有接收者就直接交付，否则先入缓冲区，没空间才阻塞。</p>
+</div></details><details open="" id="058-有缓冲和无缓冲的通道有何区别？"><summary><h3><span id="q058">058</span> 有缓冲和无缓冲的通道有何区别？</h3></summary><div class="answer"><p>无缓冲要收发双方同时就绪。有缓冲能暂存数据，通道开着时，满了再发、空了再读都要等。</p>
+</div></details><details open="" id="059-对-nil-通道收发或关闭会怎样？"><summary><h3><span id="q059">059</span> 对 <code>nil</code> 通道收发或关闭会怎样？</h3></summary><div class="answer"><p>直接收发会永久阻塞，关闭会 <code>panic</code>。在 <code>select</code> 里，可以把某个通道设为 <code>nil</code> 来停用对应分支。</p>
+</div></details><details open="" id="060-通道关闭后还能读写吗？"><summary><h3><span id="q060">060</span> 通道关闭后还能读写吗？</h3></summary><div class="answer"><p>能读完缓冲数据，之后接收立即返回零值和 <code>false</code>。继续发送或再次关闭都会 <code>panic</code>。</p>
+</div></details><details open="" id="061-多个发送者如何安全关闭通道？"><summary><h3><span id="q061">061</span> 多个发送者如何安全关闭通道？</h3></summary><div class="answer"><p>用 <code>WaitGroup</code> 等所有发送者完成，再由一个协调者关通道。这样既不会重复关，也不会关了再发。</p>
+</div></details><details open="" id="062-★-多个-case-同时就绪，select-怎么选？"><summary><h3><span id="q062">062</span> ★ 多个 <code>case</code> 同时就绪，<code>select</code> 怎么选？</h3></summary><div class="answer"><p>从就绪的通信分支里等概率伪随机选一个。都没就绪时，有 <code>default</code> 就执行它，否则阻塞。</p>
+</div></details><details open="" id="063-select-在阻塞时怎么等多个通道？"><summary><h3><span id="q063">063</span> <code>select</code> 在阻塞时怎么等多个通道？</h3></summary><div class="answer"><p>运行时把当前协程登记到各个相关通道的等待队列。一个分支成功后，再移除其他分支的等待记录。</p>
+</div></details><details open="" id="064-channel-和-Mutex-怎么选？"><summary><h3><span id="q064">064</span> <code>channel</code> 和 <code>Mutex</code> 怎么选？</h3></summary><div class="answer"><p>传任务、交接数据或通知退出，用通道比较直接。多个协程要修改同一份状态，用锁通常更简单。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="09-锁与原子操作">09 锁与原子操作</h2><details open="" id="065-Mutex-怎么加锁？什么是自旋？"><summary><h3><span id="q065">065</span> <code>Mutex</code> 怎么加锁？什么是自旋？</h3></summary><div class="answer"><p>先用 CAS 尝试加锁。竞争时可能短暂循环重试，这叫自旋，仍拿不到锁就排队等待。</p>
+</div></details><details open="" id="066-★-Mutex-正常模式和饥饿模式有何区别？"><summary><h3><span id="q066">066</span> ★ <code>Mutex</code> 正常模式和饥饿模式有何区别？</h3></summary><div class="answer"><p>正常模式下，被唤醒的协程要和新来的竞争。饥饿模式下，解锁时把锁直接交给队首，避免久等。</p>
+</div></details><details open="" id="067-Mutex-支持同一协程重复加锁吗？"><summary><h3><span id="q067">067</span> <code>Mutex</code> 支持同一协程重复加锁吗？</h3></summary><div class="answer"><p>不支持。再次加锁会阻塞，如果只能靠自己解锁，就会死锁。</p>
+</div></details><details open="" id="068-RWMutex-怎么避免写者一直等？"><summary><h3><span id="q068">068</span> <code>RWMutex</code> 怎么避免写者一直等？</h3></summary><div class="answer"><p>读锁可共享，写锁要独占。写者开始等老读者退出时，会挡住新读者。</p>
+</div></details><details open="" id="069-读多写少时，RWMutex-一定更快吗？"><summary><h3><span id="q069">069</span> 读多写少时，<code>RWMutex</code> 一定更快吗？</h3></summary><div class="answer"><p>不一定。读者计数也有开销，读操作很短时 <code>Mutex</code> 可能更快，要用实际负载测试。</p>
+</div></details><details open="" id="070-atomic-和-Mutex-怎么选？"><summary><h3><span id="q070">070</span> <code>atomic</code> 和 <code>Mutex</code> 怎么选？</h3></summary><div class="answer"><p>单个计数器或状态位适合原子操作。多个字段要一起变化，或者要保护一段逻辑，通常用互斥锁。</p>
+</div></details><details open="" id="071-CAS-是怎么更新数据的？"><summary><h3><span id="q071">071</span> CAS 是怎么更新数据的？</h3></summary><div class="answer"><p>原子地比较当前值和预期值，相等才写入新值。失败时可以重新读取、计算，再决定是否重试。</p>
+</div></details><details open="" id="072-happens-before-是什么？"><summary><h3><span id="q072">072</span> <code>happens-before</code> 是什么？</h3></summary><div class="answer"><p>它是程序顺序和同步操作建立的先后关系。比如解锁前的写入，对随后拿到同一把锁的协程可见。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="10-并发同步工具">10 并发同步工具</h2><details open="" id="073-★-WaitGroup-怎么等一组任务结束？"><summary><h3><span id="q073">073</span> ★ <code>WaitGroup</code> 怎么等一组任务结束？</h3></summary><div class="answer"><p>靠计数器。<code>Add</code> 加计数，<code>Done</code> 减一，<code>Wait</code> 等计数归零才返回。</p>
+</div></details><details open="" id="074-为什么手动计数时要先-Add-再启动协程？"><summary><h3><span id="q074">074</span> 为什么手动计数时要先 <code>Add</code> 再启动协程？</h3></summary><div class="answer"><p>在新协程里才 <code>Add</code>，<code>Wait</code> 可能提前返回。Go 1.25 起也可用 <code>wg.Go</code>，传入的函数不能 <code>panic</code>。</p>
+</div></details><details open="" id="075-sync-Once-怎么保证只执行一次？"><summary><h3><span id="q075">075</span> <code>sync.Once</code> 怎么保证只执行一次？</h3></summary><div class="answer"><p>先查原子标记，没完成就加锁再检查。首个调用执行完才标记完成，其他调用会等它结束。</p>
+</div></details><details open="" id="076-WaitGroup-复用或复制有什么坑？"><summary><h3><span id="q076">076</span> <code>WaitGroup</code> 复用或复制有什么坑？</h3></summary><div class="answer"><p>用过就不能复制，上轮 <code>Wait</code> 返回后再复用。<code>Done</code> 调多了，计数变负会 <code>panic</code>。</p>
+</div></details><details open="" id="077-★-sync-Pool-里的对象会一直保留吗？"><summary><h3><span id="q077">077</span> ★ <code>sync.Pool</code> 里的对象会一直保留吗？</h3></summary><div class="answer"><p>不会。它按 P 缓存临时对象来减少重复分配，池里的对象随时可能被清掉。</p>
+</div></details><details open="" id="078-为什么-sync-Cond-Wait-要放在循环里？"><summary><h3><span id="q078">078</span> 为什么 <code>sync.Cond.Wait</code> 要放在循环里？</h3></summary><div class="answer"><p><code>Wait</code> 会释放锁并等待，醒来后重新加锁。这时条件可能又变了，所以要在锁内循环检查。</p>
+</div></details><details open="" id="079-什么时候适合用-sync-Map？"><summary><h3><span id="q079">079</span> 什么时候适合用 <code>sync.Map</code>？</h3></summary><div class="answer"><p>同一键写一次读多次，或各协程操作不同键时适合。多个键要一起更新，用普通 <code>map</code> 加锁更方便。</p>
+</div></details><details open="" id="080-★-sync-Map-的底层实现变过吗？"><summary><h3><span id="q080">080</span> ★ <code>sync.Map</code> 的底层实现变过吗？</h3></summary><div class="answer"><p>早期用只读表和脏表配合。Go 1.24 起默认改用哈希前缀树，修改不同分支时能减少锁竞争。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="11-context-与取消">11 context 与取消</h2><details open="" id="081-context-主要解决什么问题？"><summary><h3><span id="q081">081</span> <code>context</code> 主要解决什么问题？</h3></summary><div class="answer"><p>它沿调用链传递取消信号、截止时间和请求级数据，让同一个请求下的任务能协调退出。</p>
+</div></details><details open="" id="082-父-Context-取消时，子任务会怎样？"><summary><h3><span id="q082">082</span> 父 <code>Context</code> 取消时，子任务会怎样？</h3></summary><div class="answer"><p>可取消的上下文形成父子树。取消父节点会通知其下的子节点，单独取消子节点不会反向取消父节点。</p>
+</div></details><details open="" id="083-★-调用-cancel-能立刻终止协程吗？"><summary><h3><span id="q083">083</span> ★ 调用 <code>cancel</code> 能立刻终止协程吗？</h3></summary><div class="answer"><p>不能。<code>cancel</code> 发出取消信号，协程要监听 <code>ctx.Done()</code> 或调用支持取消的函数，才能及时退出。</p>
+</div></details><details open="" id="084-WithCancel、WithTimeout-和-WithDeadline-怎么选？"><summary><h3><span id="q084">084</span> <code>WithCancel</code>、<code>WithTimeout</code> 和 <code>WithDeadline</code> 怎么选？</h3></summary><div class="answer"><p>手动取消用 <code>WithCancel</code>，设时长用 <code>WithTimeout</code>，设截止时刻用 <code>WithDeadline</code>。</p>
+</div></details><details open="" id="085-设置了超时，为什么还要调用-cancel？"><summary><h3><span id="q085">085</span> 设置了超时，为什么还要调用 <code>cancel</code>？</h3></summary><div class="answer"><p>任务可能提前完成。通常创建后就写 <code>defer cancel()</code>，以便返回时停掉计时器、释放资源。</p>
+</div></details><details open="" id="086-同一个-Context-能被多个协程共用吗？"><summary><h3><span id="q086">086</span> 同一个 <code>Context</code> 能被多个协程共用吗？</h3></summary><div class="answer"><p>可以，标准库保证 <code>Context</code> 的方法可并发调用。但放进去的 <code>map</code> 等可变数据仍需自行同步。</p>
+</div></details><details open="" id="087-Context-Value-适合放什么？"><summary><h3><span id="q087">087</span> <code>Context.Value</code> 适合放什么？</h3></summary><div class="answer"><p>适合请求 ID 这类跨层数据。取值要沿父链查，类型也不直观，普通参数直接传更清楚。</p>
+</div></details><details open="" id="088-客户端断开后，怎么停止下游请求？"><summary><h3><span id="q088">088</span> 客户端断开后，怎么停止下游请求？</h3></summary><div class="answer"><p>把 <code>r.Context()</code> 传给下游 HTTP 请求或 <code>QueryContext</code>，让下游响应取消。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="12-GMP-调度模型">12 GMP 调度模型</h2><details open="" id="089-★-G、M、P-分别是什么？"><summary><h3><span id="q089">089</span> ★ G、M、P 分别是什么？</h3></summary><div class="answer"><p>G 是 <code>goroutine</code>，M 是操作系统线程，P 是调度资源。M 拿到 P 才能运行用户的 Go 代码。</p>
+</div></details><details open="" id="090-为什么要从-GM-引入-P？"><summary><h3><span id="q090">090</span> 为什么要从 GM 引入 P？</h3></summary><div class="answer"><p>原先多个线程频繁争用全局队列的锁。引入 P 后，每个 P 有自己的运行队列，减少了锁竞争。</p>
+</div></details><details open="" id="091-GOMAXPROCS-限制的是线程数吗？"><summary><h3><span id="q091">091</span> <code>GOMAXPROCS</code> 限制的是线程数吗？</h3></summary><div class="answer"><p>它决定 P 的数量，限制同时执行用户 Go 代码的并行度。算上阻塞的线程，线程总数可以更多。</p>
+</div></details><details open="" id="092-新建的-goroutine-怎么被调度？"><summary><h3><span id="q092">092</span> 新建的 <code>goroutine</code> 怎么被调度？</h3></summary><div class="answer"><p>运行时为任务准备好栈和执行入口，通常放到当前 P 的本地队列里，等调度器安排线程执行。</p>
+</div></details><details open="" id="093-多个协程就绪后，会按启动顺序执行吗？"><summary><h3><span id="q093">093</span> 多个协程就绪后，会按启动顺序执行吗？</h3></summary><div class="answer"><p>不保证，就绪只代表可以运行。要保证顺序，得用通道等同步手段明确约束。</p>
+</div></details><details open="" id="094-什么是工作窃取？"><summary><h3><span id="q094">094</span> 什么是工作窃取？</h3></summary><div class="answer"><p>当一个 P 找不到可运行的任务时，可以从其他 P 的本地队列拿走一部分任务，通常会尝试拿一半。</p>
+</div></details><details open="" id="095-阻塞系统调用时，什么是-P-的移交？"><summary><h3><span id="q095">095</span> 阻塞系统调用时，什么是 P 的移交？</h3></summary><div class="answer"><p>线程可能被系统调用阻塞。运行时可以让其他线程接手它的 P，继续调度就绪任务，这叫 <code>handoff</code>。</p>
+</div></details><details open="" id="096-runtime-Gosched-会让当前协程睡眠吗？"><summary><h3><span id="q096">096</span> <code>runtime.Gosched()</code> 会让当前协程睡眠吗？</h3></summary><div class="answer"><p>不会。它让出执行机会，但协程仍然就绪，可能很快又被调度。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="13-调度与网络轮询">13 调度与网络轮询</h2><details open="" id="097-系统调用结束后，原来的协程怎么恢复？"><summary><h3><span id="q097">097</span> 系统调用结束后，原来的协程怎么恢复？</h3></summary><div class="answer"><p>线程先尝试继续使用原来的 P，或者拿一个空闲的 P。实在拿不到，就把协程放回运行队列，等待重新调度。</p>
+</div></details><details open="" id="098-本地运行队列满了怎么办？"><summary><h3><span id="q098">098</span> 本地运行队列满了怎么办？</h3></summary><div class="answer"><p>运行时把本地约一半的任务，连同当前待入队的任务，一起移到全局队列。</p>
+</div></details><details open="" id="099-本地一直有任务，全局队列会饿死吗？"><summary><h3><span id="q099">099</span> 本地一直有任务，全局队列会饿死吗？</h3></summary><div class="answer"><p>调度器会定期优先检查全局队列，避免全局任务久等，但不保证严格的先来先服务。</p>
+</div></details><details open="" id="100-sysmon-负责做什么？"><summary><h3><span id="q100">100</span> <code>sysmon</code> 负责做什么？</h3></summary><div class="answer"><p>它是运行时的监控线程，负责检查网络事件、协助抢占、收回被系统调用占住的 P。</p>
+</div></details><details open="" id="101-网络读不到数据时，会卡住整个线程吗？"><summary><h3><span id="q101">101</span> 网络读不到数据时，会卡住整个线程吗？</h3></summary><div class="answer"><p>对接入 <code>netpoll</code> 的非阻塞连接，运行时挂起等数据的 G，线程可以执行其他 G。数据就绪后再唤醒它。</p>
+</div></details><details open="" id="102-netpoll-怎么监控大量连接？"><summary><h3><span id="q102">102</span> <code>netpoll</code> 怎么监控大量连接？</h3></summary><div class="answer"><p>靠操作系统的多路复用机制，一次等很多连接。Linux 用 <code>epoll</code>，macOS 用 <code>kqueue</code>。</p>
+</div></details><details open="" id="103-运行中的-G-怎么被抢占？"><summary><h3><span id="q103">103</span> 运行中的 G 怎么被抢占？</h3></summary><div class="answer"><p>运行时可以设置抢占标志，让协程主动检查。支持异步抢占的平台还可以发信号，让它在安全点暂停。</p>
+</div></details><details open="" id="104-GOMAXPROCS-设成-1-还会有数据竞争吗？"><summary><h3><span id="q104">104</span> <code>GOMAXPROCS</code> 设成 1 还会有数据竞争吗？</h3></summary><div class="answer"><p>会。它只限制并行度，多个协程仍能交错执行，共享读写依然需要同步。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="14-栈、堆与逃逸">14 栈、堆与逃逸</h2><details open="" id="105-栈和堆的内存怎么回收？"><summary><h3><span id="q105">105</span> 栈和堆的内存怎么回收？</h3></summary><div class="answer"><p>函数返回后，栈帧占用的空间就能复用。堆对象失去所有可达引用后，由 GC 回收。</p>
+</div></details><details open="" id="106-★-Go-的逃逸分析有什么用？"><summary><h3><span id="q106">106</span> ★ Go 的逃逸分析有什么用？</h3></summary><div class="answer"><p>编译器会追踪指针的去向。如果对象可能比当前栈帧活得更久，就得考虑把它放到堆上。</p>
+</div></details><details open="" id="107-返回局部变量的指针安全吗？"><summary><h3><span id="q107">107</span> 返回局部变量的指针安全吗？</h3></summary><div class="answer"><p>安全，编译器会保证对象存活足够久。函数内联后，对象还有可能留在调用方的栈上。</p>
+</div></details><details open="" id="108-用-new-创建的对象一定在堆上吗？"><summary><h3><span id="q108">108</span> 用 <code>new</code> 创建的对象一定在堆上吗？</h3></summary><div class="answer"><p>不一定。对象足够小又没有逃逸时，编译器可以把它放在栈上，甚至省掉分配。</p>
+</div></details><details open="" id="109-闭包捕获的变量一定会逃逸吗？"><summary><h3><span id="q109">109</span> 闭包捕获的变量一定会逃逸吗？</h3></summary><div class="answer"><p>不一定，立即调用的闭包通常能留在栈上。长期保存的闭包可能让它引用的变量逃逸。</p>
+</div></details><details open="" id="110-怎么确认变量有没有逃逸？"><summary><h3><span id="q110">110</span> 怎么确认变量有没有逃逸？</h3></summary><div class="answer"><p>用 <code>go build -gcflags=-m .</code> 看编译器报告，<code>moved to heap</code> 表示移到了堆上。</p>
+</div></details><details open="" id="111-调整结构体字段顺序为什么能省内存？"><summary><h3><span id="q111">111</span> 调整结构体字段顺序为什么能省内存？</h3></summary><div class="answer"><p>编译器会在字段间补空隙来满足对齐要求。把对齐要求相近的字段放在一起，往往能减少填充。</p>
+</div></details><details open="" id="112-有-GC-为什么还会内存泄漏？"><summary><h3><span id="q112">112</span> 有 GC 为什么还会内存泄漏？</h3></summary><div class="answer"><p>只要对象还可达，GC 就会保留它。比如缓存只增不删，或阻塞的协程一直持有大对象。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="15-内存分配器">15 内存分配器</h2><details open="" id="113-★-Go-分配小对象要经过哪几层？"><summary><h3><span id="q113">113</span> ★ Go 分配小对象要经过哪几层？</h3></summary><div class="answer"><p>先从当前 P 的 <code>mcache</code> 取，用完找 <code>mcentral</code> 补，再不够就由 <code>mheap</code> 提供内存页。</p>
+</div></details><details open="" id="114-mspan-是什么？"><summary><h3><span id="q114">114</span> <code>mspan</code> 是什么？</h3></summary><div class="answer"><p>它记录一段连续的堆内存页。分配小对象时，这段空间会切成等大的槽位，用位图记录占用情况。</p>
+</div></details><details open="" id="115-为什么每个-P-都有自己的-mcache？"><summary><h3><span id="q115">115</span> 为什么每个 P 都有自己的 <code>mcache</code>？</h3></summary><div class="answer"><p>让 P 在本地就能分配大多数小对象，避免每次都抢全局锁。用完再成批补充。</p>
+</div></details><details open="" id="116-mcentral-和-mheap-怎么分工？"><summary><h3><span id="q116">116</span> <code>mcentral</code> 和 <code>mheap</code> 怎么分工？</h3></summary><div class="answer"><p><code>mcentral</code> 按规格管理可用的 <code>span</code>，<code>mheap</code> 统一管理堆内存页，必要时向操作系统申请。</p>
+</div></details><details open="" id="117-Go-怎么给微小对象分配内存？"><summary><h3><span id="q117">117</span> Go 怎么给微小对象分配内存？</h3></summary><div class="answer"><p>小于 16 字节且不含指针的微小对象，可以共享一个 16 字节块。整块都不用了才能回收。</p>
+</div></details><details open="" id="118-大对象也走小对象缓存吗？"><summary><h3><span id="q118">118</span> 大对象也走小对象缓存吗？</h3></summary><div class="answer"><p>大对象绕过 <code>mcache</code> 和 <code>mcentral</code>，直接向 <code>mheap</code> 申请连续内存页，独占一个 <code>span</code>。</p>
+</div></details><details open="" id="119-为什么要把含指针和无指针的对象分开？"><summary><h3><span id="q119">119</span> 为什么要把含指针和无指针的对象分开？</h3></summary><div class="answer"><p>GC 只需要沿着指针找其他对象。把无指针的对象单独存放，标记后就能跳过内容扫描。</p>
+</div></details><details open="" id="120-为什么-GC-后进程内存没立刻下降？"><summary><h3><span id="q120">120</span> 为什么 GC 后进程内存没立刻下降？</h3></summary><div class="answer"><p>收回的空间先留给程序复用。运行时再根据内存压力等情况，把空闲页还给操作系统。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="16-三色标记与写屏障">16 三色标记与写屏障</h2><details open="" id="121-Go-用什么算法回收垃圾？"><summary><h3><span id="q121">121</span> Go 用什么算法回收垃圾？</h3></summary><div class="answer"><p>Go 采用并发标记清除。从根出发沿指针标记可达对象，再清理没被标记的对象。</p>
+</div></details><details open="" id="122-GC-从哪些根开始找对象？"><summary><h3><span id="q122">122</span> GC 从哪些根开始找对象？</h3></summary><div class="answer"><p>常见的根包括协程栈上的活跃指针、全局变量里的指针，以及运行时自己保存的指针。</p>
+</div></details><details open="" id="123-★-三色标记里的白、灰、黑各代表什么？"><summary><h3><span id="q123">123</span> ★ 三色标记里的白、灰、黑各代表什么？</h3></summary><div class="answer"><p>白色没发现，灰色没扫完，黑色已扫完。标记结束后，剩下的白色对象可以回收。</p>
+</div></details><details open="" id="124-并发标记为什么会漏掉存活对象？"><summary><h3><span id="q124">124</span> 并发标记为什么会漏掉存活对象？</h3></summary><div class="answer"><p>比如黑色对象刚指向一个白色对象，灰色对象到它的路径又全断了。没有写屏障，GC 就可能错过它。</p>
+</div></details><details open="" id="125-强、弱三色不变式有什么区别？"><summary><h3><span id="q125">125</span> 强、弱三色不变式有什么区别？</h3></summary><div class="answer"><p>强规则禁止黑对象直接指向白对象。弱规则允许，但这个白对象还得能从灰对象沿白色路径到达。</p>
+</div></details><details open="" id="126-写屏障是怎么防止漏标的？"><summary><h3><span id="q126">126</span> 写屏障是怎么防止漏标的？</h3></summary><div class="answer"><p>并发标记时，修改堆里的指针会触发额外的记录操作，让 GC 有机会追踪被改动的引用。</p>
+</div></details><details open="" id="127-插入屏障和删除屏障分别保护谁？"><summary><h3><span id="q127">127</span> 插入屏障和删除屏障分别保护谁？</h3></summary><div class="answer"><p>插入屏障保护新指针指向的对象，删除屏障保护被覆盖的旧指针指向的对象。</p>
+</div></details><details open="" id="128-★-Go-为什么用混合写屏障？"><summary><h3><span id="q128">128</span> ★ Go 为什么用混合写屏障？</h3></summary><div class="answer"><p>它兼顾新旧引用，避免引用在栈和堆之间转移时漏标，还省去了标记结束时的全栈重扫。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="17-GC-周期与调优">17 GC 周期与调优</h2><details open="" id="129-一次-GC-分为哪几个阶段？"><summary><h3><span id="q129">129</span> 一次 GC 分为哪几个阶段？</h3></summary><div class="answer"><p>先结束上轮清扫，再并发标记，接着结束标记，最后并发清扫。</p>
+</div></details><details open="" id="130-并发-GC-为什么还需要-STW？"><summary><h3><span id="q130">130</span> 并发 GC 为什么还需要 STW？</h3></summary><div class="answer"><p>STW 就是短暂停下业务协程。标记开始和结束时，各个 P 要同步切换状态，比如开启写屏障。</p>
+</div></details><details open="" id="131-什么情况下会触发-GC？"><summary><h3><span id="q131">131</span> 什么情况下会触发 GC？</h3></summary><div class="answer"><p>堆增长到触发点，或距上次 GC 过久，都可能启动新一轮。也可以主动调用 <code>runtime.GC()</code>。</p>
+</div></details><details open="" id="132-GOGC-调大后会怎样？"><summary><h3><span id="q132">132</span> <code>GOGC</code> 调大后会怎样？</h3></summary><div class="answer"><p>它控制堆的目标增长比例，默认是 100。调大通常能降低 GC 频率，但会占用更多内存。</p>
+</div></details><details open="" id="133-GOMEMLIMIT-能保证进程不超内存吗？"><summary><h3><span id="q133">133</span> <code>GOMEMLIMIT</code> 能保证进程不超内存吗？</h3></summary><div class="answer"><p>不能。它是 Go 运行时管理内存的软上限，允许超出，也不包含 <code>C</code> 代码自行申请的内存。</p>
+</div></details><details open="" id="134-GC-Assist-为什么会拖慢请求？"><summary><h3><span id="q134">134</span> GC Assist 为什么会拖慢请求？</h3></summary><div class="answer"><p>并发标记赶不上分配速度时，申请内存的业务协程也要帮忙做标记，请求就可能变慢。</p>
+</div></details><details open="" id="135-怎么减少-GC-对接口延迟的影响？"><summary><h3><span id="q135">135</span> 怎么减少 GC 对接口延迟的影响？</h3></summary><div class="answer"><p>先用 <code>pprof</code> 找出分配最多的代码，预分配容量、减少临时对象，再对比 GC 频率和请求尾延迟。</p>
+</div></details><details open="" id="136-Green-Tea-GC-改进了什么？"><summary><h3><span id="q136">136</span> Green Tea GC 改进了什么？</h3></summary><div class="answer"><p>Go 1.26 默认启用 Green Tea。它把同一块内存里的小对象集中扫描，提高 CPU 缓存利用率。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="18-性能与故障排查">18 性能与故障排查</h2><details open="" id="137-★-线上-CPU-突然升高，先查什么？"><summary><h3><span id="q137">137</span> ★ 线上 CPU 突然升高，先查什么？</h3></summary><div class="answer"><p>高峰时采集 CPU <code>profile</code>。用 <code>pprof</code> 的 <code>top</code> 找热点函数，<code>list</code> 定位到具体代码行。</p>
+</div></details><details open="" id="138-内存持续上涨，怎么区分分配多和没释放？"><summary><h3><span id="q138">138</span> 内存持续上涨，怎么区分分配多和没释放？</h3></summary><div class="answer"><p>对比两次 GC 后的采样。<code>alloc_space</code> 涨得快说明分配多，<code>inuse_space</code> 持续涨就查谁还在引用。</p>
+</div></details><details open="" id="139-goroutine-数量越积越多，怎么定位？"><summary><h3><span id="q139">139</span> <code>goroutine</code> 数量越积越多，怎么定位？</h3></summary><div class="answer"><p>对比不同时间的协程堆栈，找数量一直增加的阻塞点，再查谁该接收、解锁或取消。</p>
+</div></details><details open="" id="140-block-和-mutex-两种采样怎么选？"><summary><h3><span id="q140">140</span> <code>block</code> 和 <code>mutex</code> 两种采样怎么选？</h3></summary><div class="answer"><p><code>block</code> 看大家在哪里等，<code>mutex</code> 看哪些持锁路径让别人等。排查前要先开启对应的采样。</p>
+</div></details><details open="" id="141-CPU-不高，接口却很慢，怎么查？"><summary><h3><span id="q141">141</span> CPU 不高，接口却很慢，怎么查？</h3></summary><div class="answer"><p>先查请求链路，把排队、数据库、下游调用的耗时分开。再用 <code>go tool trace</code> 看协程在等什么。</p>
+</div></details><details open="" id="142-怎么检测数据竞争？"><summary><h3><span id="q142">142</span> 怎么检测数据竞争？</h3></summary><div class="answer"><p>运行 <code>go test -race ./...</code>，让测试覆盖并发路径。它只能发现实际执行中触发的竞争。</p>
+</div></details><details open="" id="143-怎么比较两种写法的性能？"><summary><h3><span id="q143">143</span> 怎么比较两种写法的性能？</h3></summary><div class="answer"><p>用 <code>go test -bench=. -benchmem</code> 多跑几轮，比耗时、分配字节数和分配次数。</p>
+</div></details><details open="" id="144-怎么减少热点路径上的内存分配？"><summary><h3><span id="q144">144</span> 怎么减少热点路径上的内存分配？</h3></summary><div class="answer"><p>先用采样找到分配最多的位置，再试预分配切片、复用缓冲区或减少拷贝。最后用基准测试验证。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="19-HTTP-与-RPC">19 HTTP 与 RPC</h2><details open="" id="145-net-http-怎么并发处理请求？"><summary><h3><span id="q145">145</span> <code>net/http</code> 怎么并发处理请求？</h3></summary><div class="answer"><p>HTTP/1.x 通常每条连接一个协程，依次处理请求。HTTP/2 一条连接能并发处理多个流。</p>
+</div></details><details open="" id="146-为什么建议复用-http-Client？"><summary><h3><span id="q146">146</span> 为什么建议复用 <code>http.Client</code>？</h3></summary><div class="answer"><p><code>Transport</code> 管连接池，复用它和 <code>Client</code> 可以少建连接，减少 TCP 和 TLS 握手。</p>
+</div></details><details open="" id="147-HTTP-连接池的上限怎么设置？"><summary><h3><span id="q147">147</span> HTTP 连接池的上限怎么设置？</h3></summary><div class="answer"><p><code>MaxConnsPerHost</code> 限单个目标的总连接数，<code>MaxIdleConnsPerHost</code> 限空闲连接数。</p>
+</div></details><details open="" id="148-拿到-HTTP-响应后，为什么要关-Body？"><summary><h3><span id="q148">148</span> 拿到 HTTP 响应后，为什么要关 <code>Body</code>？</h3></summary><div class="answer"><p>关闭响应体能释放资源。要复用 HTTP/1.x 连接，通常还要先读到 EOF，再关闭。</p>
+</div></details><details open="" id="149-HTTP-超时应该设在哪？"><summary><h3><span id="q149">149</span> HTTP 超时应该设在哪？</h3></summary><div class="answer"><p><code>Client.Timeout</code> 管整个请求，包括读响应体。单次请求还可以用 <code>context</code> 设更短的期限。</p>
+</div></details><details open="" id="150-如何让-HTTP-服务优雅退出？"><summary><h3><span id="q150">150</span> 如何让 HTTP 服务优雅退出？</h3></summary><div class="answer"><p>先停新流量，给 <code>Server.Shutdown</code> 传入带超时的 <code>context</code>。主协程要等它返回再退出。</p>
+</div></details><details open="" id="151-Gin-的路由和中间件怎么工作？"><summary><h3><span id="q151">151</span> Gin 的路由和中间件怎么工作？</h3></summary><div class="answer"><p>Gin 按请求方法选路由树，再按路径找到处理链。中间件调用 <code>c.Next()</code> 执行后续处理，返回后再收尾。</p>
+</div></details><details open="" id="152-一次-gRPC-调用是怎么完成的？"><summary><h3><span id="q152">152</span> 一次 <code>gRPC</code> 调用是怎么完成的？</h3></summary><div class="answer"><p>客户端调用生成的代理方法，通常用 <code>Protobuf</code> 编码，通过 HTTP/2 发送。服务端解码后调用对应方法。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="20-数据库与事务">20 数据库与事务</h2><details open="" id="153-sql-DB-是一条数据库连接吗？"><summary><h3><span id="q153">153</span> <code>sql.DB</code> 是一条数据库连接吗？</h3></summary><div class="answer"><p><code>sql.DB</code> 管理一个并发安全的连接池。执行查询时借连接，用完后归还，所以通常全局复用。</p>
+</div></details><details open="" id="154-MaxOpenConns-和-MaxIdleConns-有什么区别？"><summary><h3><span id="q154">154</span> <code>MaxOpenConns</code> 和 <code>MaxIdleConns</code> 有什么区别？</h3></summary><div class="answer"><p>前者限制打开的连接总数，包含使用中和空闲的连接。后者只限制保留多少空闲连接。</p>
+</div></details><details open="" id="155-数据库连接池耗尽，先排查什么？"><summary><h3><span id="q155">155</span> 数据库连接池耗尽，先排查什么？</h3></summary><div class="answer"><p>先看 <code>DB.Stats()</code> 的占用、等待次数和等待时间，再查慢 SQL、没关的 <code>Rows</code> 和迟迟没结束的事务。</p>
+</div></details><details open="" id="156-查询多行数据时怎样避免泄漏？"><summary><h3><span id="q156">156</span> 查询多行数据时怎样避免泄漏？</h3></summary><div class="answer"><p>查询成功就 <code>defer</code> <code>rows.Close()</code>，遍历时检查 <code>Scan</code> 错误，结束再查 <code>rows.Err()</code>。</p>
+</div></details><details open="" id="157-事务怎么写，才能兼顾提交和回滚？"><summary><h3><span id="q157">157</span> 事务怎么写，才能兼顾提交和回滚？</h3></summary><div class="answer"><p>开启事务后先 <code>defer</code> <code>tx.Rollback()</code>，所有操作都走 <code>tx</code>。最后 <code>Commit</code> 并检查错误。</p>
+</div></details><details open="" id="158-事务里混用-db-和-tx-会怎样？"><summary><h3><span id="q158">158</span> 事务里混用 <code>db</code> 和 <code>tx</code> 会怎样？</h3></summary><div class="answer"><p><code>db</code> 可能另借一条连接，操作会跑到事务外。连接池太小时，还可能卡在等连接这一步。</p>
+</div></details><details open="" id="159-什么是-N-1-查询？GORM-怎么解决？"><summary><h3><span id="q159">159</span> 什么是 <code>N</code>+1 查询？GORM 怎么解决？</h3></summary><div class="answer"><p>先查列表，再为每行单独查关联数据，就有了 <code>N</code>+1 次查询。可以用 <code>Preload</code> 批量加载，或按需做联表查询。</p>
+</div></details><details open="" id="160-GORM-查询慢，怎么优化？"><summary><h3><span id="q160">160</span> GORM 查询慢，怎么优化？</h3></summary><div class="answer"><p>先看生成的 SQL 和执行计划，再查索引和查询次数。只取需要的列，大结果集分页读取。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="21-模块、测试与设计">21 模块、测试与设计</h2><details open="" id="161-Go-module-和-package-有什么区别？"><summary><h3><span id="q161">161</span> Go <code>module</code> 和 <code>package</code> 有什么区别？</h3></summary><div class="answer"><p>包是一起编译的一组 Go 源文件。模块用 <code>go.mod</code> 定义路径和依赖，可以包含多个包，按版本发布。</p>
+</div></details><details open="" id="162-go-mod-和-go-sum-分别记录什么？"><summary><h3><span id="q162">162</span> <code>go.mod</code> 和 <code>go.sum</code> 分别记录什么？</h3></summary><div class="answer"><p><code>go.mod</code> 声明模块路径、Go 版本和依赖要求。<code>go.sum</code> 保存校验值，供下载模块时核对内容。</p>
+</div></details><details open="" id="163-同一个依赖出现多个版本，Go-怎么选？"><summary><h3><span id="q163">163</span> 同一个依赖出现多个版本，Go 怎么选？</h3></summary><div class="answer"><p>同一模块路径取各方最低要求里的最高版本。比如分别至少需要 1.2 和 1.5，就选 1.5。</p>
+</div></details><details open="" id="164-go-mod-tidy-会改什么？"><summary><h3><span id="q164">164</span> <code>go mod tidy</code> 会改什么？</h3></summary><div class="answer"><p>它会补上构建和测试所需的缺失依赖，移除不再需要的依赖，并整理 <code>go.sum</code>。</p>
+</div></details><details open="" id="165-如何让业务代码方便单元测试？"><summary><h3><span id="q165">165</span> 如何让业务代码方便单元测试？</h3></summary><div class="answer"><p>让调用方定义小接口，通过构造函数传入依赖。测试时传入替身，就能控制返回值和错误。</p>
+</div></details><details open="" id="166-怎么写表驱动测试？"><summary><h3><span id="q166">166</span> 怎么写表驱动测试？</h3></summary><div class="answer"><p>把输入、预期结果和用例名放到表里，用 <code>t.Run</code> 逐个执行。正常、边界、失败三类情况都要覆盖。</p>
+</div></details><details open="" id="167-什么时候用-go-vet，什么时候写模糊测试？"><summary><h3><span id="q167">167</span> 什么时候用 <code>go vet</code>，什么时候写模糊测试？</h3></summary><div class="answer"><p><code>go vet</code> 用静态分析找可疑写法。模糊测试会自动变换输入，适合找解析器崩溃或边界处理错误。</p>
+</div></details><details open="" id="168-业务错误码怎么和底层错误分开？"><summary><h3><span id="q168">168</span> 业务错误码怎么和底层错误分开？</h3></summary><div class="answer"><p>内部保留原错误和上下文，在接口边界统一映射成稳定的业务码。客户端只看业务码，排查时再看日志。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="22-后端场景追问">22 后端场景追问</h2><details open="" id="169-突然来了大量请求，怎样保护服务？"><summary><h3><span id="q169">169</span> 突然来了大量请求，怎样保护服务？</h3></summary><div class="answer"><p>入口限流，内部限制并发和排队长度。超过容量就快速拒绝，别让请求一直堆在内存里。</p>
+</div></details><details open="" id="170-下游调用超时，应该直接重试吗？"><summary><h3><span id="q170">170</span> 下游调用超时，应该直接重试吗？</h3></summary><div class="answer"><p>先看操作能否安全重复、错误是否暂时、时间还够不够。重试要限制次数，逐次延长等待并加随机抖动。</p>
+</div></details><details open="" id="171-请求总期限是-500-毫秒，三个下游怎么分时间？"><summary><h3><span id="q171">171</span> 请求总期限是 500 毫秒，三个下游怎么分时间？</h3></summary><div class="answer"><p>用父 <code>context</code> 管住总时间，子调用按剩余时间和各自预算设上限。还要给结果合并和返回留时间。</p>
+</div></details><details open="" id="172-多个协程并行查数据，任一失败就停，怎么做？"><summary><h3><span id="q172">172</span> 多个协程并行查数据，任一失败就停，怎么做？</h3></summary><div class="answer"><p>用 <code>errgroup.WithContext</code> 建组，<code>g.Go</code> 启动任务。首个错误触发取消，任务要响应，<code>g.Wait</code> 等全部退出。</p>
+</div></details><details open="" id="173-并发写同一个切片，什么情况下安全？"><summary><h3><span id="q173">173</span> 并发写同一个切片，什么情况下安全？</h3></summary><div class="answer"><p>预先分好长度，每个协程只写自己独占的元素，最后统一等待再读。别并发修改同一个切片头。</p>
+</div></details><details open="" id="174-缓存中一个热点键刚好过期，怎么防止打爆数据库？"><summary><h3><span id="q174">174</span> 缓存中一个热点键刚好过期，怎么防止打爆数据库？</h3></summary><div class="answer"><p>用 <code>singleflight</code> 合并同一进程内的同键请求，一个去数据库查，其余等结果。多实例还要控制总回源量。</p>
+</div></details><details open="" id="175-维护一个共享计数表，为什么加了锁还可能算错？"><summary><h3><span id="q175">175</span> 维护一个共享计数表，为什么加了锁还可能算错？</h3></summary><div class="answer"><p>读和写分别加锁，两个协程仍可能读到同一个旧值。要把读取、计算、写回放在同一个临界区。</p>
+</div></details><details open="" id="176-服务退出时，后台任务如何收尾？"><summary><h3><span id="q176">176</span> 服务退出时，后台任务如何收尾？</h3></summary><div class="answer"><p>先停止接收新任务，再通知后台协程退出或处理完剩余任务。等它们结束后，最后关闭数据库等共享资源。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="23-读代码猜结果">23 读代码猜结果</h2><p>先看代码猜结果，再点开答案。每段代码单独运行，省略包声明、导入和外层调用。</p>
+<details open="" id="177-追加后，a-的内容是什么？-a-int-1-2-3-4-b-append-a-2-9-b"><summary><h3><span id="q177">177</span> 追加后，<code>a</code> 的内容是什么？ <br> <code>a := []int{1,2,3,4}; b := append(a[:2], 9); _ = b</code></h3></summary><div class="answer"><p>[1 2 9 4]。子切片还有容量，追加时直接改了共享数组的第三个元素。</p>
+</div></details><details open="" id="178-限制容量后，a-还会变吗？-a-int-1-2-3-4-b-append-a-2-2-9-b"><summary><h3><span id="q178">178</span> 限制容量后，<code>a</code> 还会变吗？ <br> <code>a := []int{1,2,3,4}; b := append(a[:2:2], 9); _ = b</code></h3></summary><div class="answer"><p>不会，<code>a</code> 仍是 [1 2 3 4]。第三个下标把容量限制为 2，追加时必须换数组。</p>
+</div></details><details open="" id="179-下面的函数返回几？-func-f-n-int-defer-func-n-return-1"><summary><h3><span id="q179">179</span> 下面的函数返回几？ <br> <code>func f() (n int) { defer func(){ n++ }(); return 1 }</code></h3></summary><div class="answer"><p>返回 2。先把 1 赋给具名返回值 <code>n</code>，<code>defer</code> 再把 <code>n</code> 加一。</p>
+</div></details><details open="" id="180-下面的-defer-会打印几？-n-1-defer-fmt-Println-n-n-2"><summary><h3><span id="q180">180</span> 下面的 <code>defer</code> 会打印几？ <br> <code>n := 1; defer fmt.Println(n); n = 2</code></h3></summary><div class="answer"><p>打印 1。注册 <code>defer</code> 时参数已经算好，之后改 <code>n</code> 不会改变保存的实参。</p>
+</div></details><details open="" id="181-这里的-x-等于-nil-吗？-var-p-int-var-x-any-p"><summary><h3><span id="q181">181</span> 这里的 <code>x</code> 等于 <code>nil</code> 吗？ <br> <code>var p *int; var x any = p</code></h3></summary><div class="answer"><p>不等。<code>x</code> 里还有动态类型 *<code>int</code>，只有里面的指针值是 <code>nil</code>。</p>
+</div></details><details open="" id="182-读一个没有初始化的-map-会怎样？-var-m-map-string-int-v-ok-m-go"><summary><h3><span id="q182">182</span> 读一个没有初始化的 <code>map</code> 会怎样？ <br> <code>var m map[string]int; v, ok := m["go"]</code></h3></summary><div class="answer"><p><code>v</code> 是 0，<code>ok</code> 是 <code>false</code>。读 <code>nil</code> <code>map</code> 和读不存在的键一样，写入才会 <code>panic</code>。</p>
+</div></details><details open="" id="183-这次接收的-v-和-ok-分别是什么？-c-make-chan-int-1-c"><summary><h3><span id="q183">183</span> 这次接收的 <code>v</code> 和 <code>ok</code> 分别是什么？ <br> <code>c := make(chan int, 1); c &lt;- 0; close(c); v, ok := &lt;-c</code></h3></summary><div class="answer"><p><code>v</code> 是 0，<code>ok</code> 是 <code>true</code>。收到的是关闭前发出的零值，再接收一次才会得到 0 和 <code>false</code>。</p>
+</div></details><details open="" id="184-会执行哪个分支？-var-c-chan-int-select-case"><summary><h3><span id="q184">184</span> 会执行哪个分支？ <br> <code>var c chan int; select { case &lt;-c: fmt.Print(1); default: fmt.Print(2) }</code></h3></summary><div class="answer"><p>执行 <code>default</code>，打印 2。<code>nil</code> 通道上的接收永远不会就绪，又没有其他可用的通信分支。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="24-并发手写题">24 并发手写题</h2><p>手写题先说清谁启动、谁退出、谁关通道，再写代码。</p>
+<details open="" id="185-两个协程如何交替打印奇偶数？"><summary><h3><span id="q185">185</span> 两个协程如何交替打印奇偶数？</h3></summary><div class="answer"><p>两个协程分别按奇偶数遍历到上限，用两个通道交替传令牌。奇数方先拿，打印最后一个数后不再发送。</p>
+</div></details><details open="" id="186-三个协程如何循环打印-ABC？"><summary><h3><span id="q186">186</span> 三个协程如何循环打印 <code>ABC</code>？</h3></summary><div class="answer"><p>三个通道连成环，令牌按 <code>A</code>、<code>B</code>、<code>C</code> 的顺序传递。限定轮数，最后一轮的 <code>C</code> 不再向 <code>A</code> 发送。</p>
+</div></details><details open="" id="187-怎样写一个生产者和消费者？"><summary><h3><span id="q187">187</span> 怎样写一个生产者和消费者？</h3></summary><div class="answer"><p>生产者往有界通道发任务，消费者用 <code>range</code> 取任务。生产结束后由发送端关闭通道，让消费者自然退出。</p>
+</div></details><details open="" id="188-★-100-个任务最多同时跑-10-个，怎么写？"><summary><h3><span id="q188">188</span> ★ 100 个任务最多同时跑 10 个，怎么写？</h3></summary><div class="answer"><p>开 10 个协程读同一任务通道。发完 100 个任务后关通道，再用 <code>WaitGroup</code> 等它们退出。</p>
+</div></details><details open="" id="189-怎样写一个能优雅关闭的协程池？"><summary><h3><span id="q189">189</span> 怎样写一个能优雅关闭的协程池？</h3></summary><div class="answer"><p>固定工作协程数和队列容量。先停新提交，等发送者退出后关队列，最后等工作协程处理完剩余任务。</p>
+</div></details><details open="" id="190-怎么把多个输入通道合成一个输出通道？"><summary><h3><span id="q190">190</span> 怎么把多个输入通道合成一个输出通道？</h3></summary><div class="answer"><p>每个输入启动一个转发协程，统一写到输出。等所有转发都结束，再由一个协调者关闭输出。</p>
+</div></details><details open="" id="191-Fan-out-和-Fan-in-怎么配合？"><summary><h3><span id="q191">191</span> Fan-out 和 Fan-in 怎么配合？</h3></summary><div class="answer"><p>Fan-out 把一份输入流分给多个协程，Fan-in 再把结果汇到一个通道。要保序就带上序号。</p>
+</div></details><details open="" id="192-如何给一个耗时函数加超时？"><summary><h3><span id="q192">192</span> 如何给一个耗时函数加超时？</h3></summary><div class="answer"><p>让函数接收 <code>context</code> 并响应取消。只在外层用 <code>select</code> 等超时，后台任务可能还在运行。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="25-组件手写题">25 组件手写题</h2><p>写共享组件时，先想好哪些操作要一起完成，哪些资源必须设上限。</p>
+<details open="" id="193-如何写一个并发安全的计数器？"><summary><h3><span id="q193">193</span> 如何写一个并发安全的计数器？</h3></summary><div class="answer"><p>单个计数用 <code>atomic.Int64</code> 的 <code>Add</code> 和 <code>Load</code>。多个字段要一起变化，就用同一把锁。</p>
+</div></details><details open="" id="194-怎么用-sync-Once-实现单例？"><summary><h3><span id="q194">194</span> 怎么用 <code>sync.Once</code> 实现单例？</h3></summary><div class="answer"><p>共享实例和 <code>Once</code>，用 <code>once.Do</code> 初始化后返回实例。即使初始化时 <code>panic</code>，<code>Once</code> 也不会重试。</p>
+</div></details><details open="" id="195-怎么封装并发安全的-map？"><summary><h3><span id="q195">195</span> 怎么封装并发安全的 <code>map</code>？</h3></summary><div class="answer"><p>用结构体包住 <code>map</code> 和锁，读写都通过方法完成。像先查再写这样的操作，要在同一次加锁里完成。</p>
+</div></details><details open="" id="196-并发请求多个接口，怎么返回第一个成功的结果？"><summary><h3><span id="q196">196</span> 并发请求多个接口，怎么返回第一个成功的结果？</h3></summary><div class="answer"><p>结果通道容量设为请求数，每个请求只发一次。首个成功就取消其余请求，全部失败或超时也要返回错误。</p>
+</div></details><details open="" id="197-怎么实现令牌桶限流？"><summary><h3><span id="q197">197</span> 怎么实现令牌桶限流？</h3></summary><div class="answer"><p>按经过的时间和速率补令牌，最多补到桶容量。请求来了就扣令牌，不够就拒绝或限时等待，更新过程要同步。</p>
+</div></details><details open="" id="198-如何实现带过期时间的本地缓存？"><summary><h3><span id="q198">198</span> 如何实现带过期时间的本地缓存？</h3></summary><div class="answer"><p>每项记录值和过期时间，读取时先判断是否过期。再定期清理没人访问的过期项，并限制总容量。</p>
+</div></details><details open="" id="199-怎么实现并发安全的-LRU？"><summary><h3><span id="q199">199</span> 怎么实现并发安全的 LRU？</h3></summary><div class="answer"><p><code>map</code> 找节点，双向链表记顺序。命中就移到表头，超限删表尾，用同一把锁保护两个结构。</p>
+</div></details><details open="" id="200-怎么写一个简化版-singleflight？"><summary><h3><span id="q200">200</span> 怎么写一个简化版 <code>singleflight</code>？</h3></summary><div class="answer"><p>用锁保护任务表，同一个键只让首个调用执行。它保存结果、关闭完成通道来唤醒等待者，最后清理记录。</p>
+</div></details>
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+        <section>
+          <h2 id="版本与参考资料">版本与参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://go.dev/ref/spec">Go 语言规范</a>和<a target="_blank" rel="noopener" href="https://go.dev/doc/faq#nil_error">接口里的 nil</a>可以核对值传递、接口和通道的边界条件。</li>
+<li><a target="_blank" rel="noopener" href="https://go.dev/blog/loopvar-preview">Go 1.22 的循环变量</a>、<a target="_blank" rel="noopener" href="https://go.dev/blog/swisstable">Go 1.24 的 map</a> 和 <a target="_blank" rel="noopener" href="https://go.dev/doc/go1.24#sync">sync.Map</a>、<a target="_blank" rel="noopener" href="https://go.dev/doc/go1.25#sync">Go 1.25 的 WaitGroup.Go</a>、<a target="_blank" rel="noopener" href="https://go.dev/doc/go1.26">Go 1.26 的 new 和 Green Tea GC</a> 是几处容易把新旧版本混在一起的地方。</li>
+<li>并发与运行时可以对照 <a target="_blank" rel="noopener" href="https://go.dev/ref/mem">Go 内存模型</a>、<a target="_blank" rel="noopener" href="https://go.dev/src/runtime/HACKING">调度器说明</a>、<a target="_blank" rel="noopener" href="https://go.dev/doc/gc-guide">GC 指南</a> 和 <a target="_blank" rel="noopener" href="https://pkg.go.dev/context">context 包</a>。</li>
+<li>排查线上问题时，可以查 <a target="_blank" rel="noopener" href="https://pkg.go.dev/runtime/pprof">pprof</a>、<a target="_blank" rel="noopener" href="https://go.dev/doc/articles/race_detector">数据竞争检测</a> 和 <a target="_blank" rel="noopener" href="https://go.dev/doc/diagnostics">Go 诊断工具</a>。</li>
+<li>工程题可以从 <a target="_blank" rel="noopener" href="https://pkg.go.dev/net/http">net/http</a>、<a target="_blank" rel="noopener" href="https://go.dev/doc/database/manage-connections">数据库连接池</a>、<a target="_blank" rel="noopener" href="https://pkg.go.dev/golang.org/x/sync/errgroup">errgroup</a> 和 <a target="_blank" rel="noopener" href="https://pkg.go.dev/golang.org/x/sync/singleflight">singleflight</a> 的用法开始。</li>
+</ul>
+<p>还想练跨组件的追问，可以接着看<a href="/interview/">后端面试题汇总（Go、MySQL、Redis）</a>，或回到<a href="/practice/go-200/">随机抽问页</a>专练刚才没说清的题。</p>
+
+          
+            <p class="back"><a href="#复习目录">回到复习目录</a></p>
+          
+        </section>
+      
+    </article>
+  </main>
+  <script>
+    const questions = Array.from(document.querySelectorAll('article details'));
+    const setOpen = open => questions.forEach(question => question.open = open);
+    document.getElementById('hide').onclick = () => setOpen(false);
+    document.getElementById('show').onclick = () => setOpen(true);
+    document.querySelector('.tools').hidden = false;
+    if (location.protocol === 'file:') {
+      document.querySelector('.home').href = "https://chenhina.github.io";
+    }
+
+    // Print all answers without changing the reader's current revision state.
+    let wasOpen;
+    window.addEventListener('beforeprint', () => {
+      if (!wasOpen) wasOpen = questions.map(question => question.open);
+      setOpen(true);
+    });
+    window.addEventListener('afterprint', () => {
+      if (wasOpen) questions.forEach((question, i) => question.open = wasOpen[i]);
+      wasOpen = null;
+    });
+  </script>
+</body>
+</html>
